@@ -8,7 +8,7 @@
   'use strict';
 
   var VERSION = '0.3.86';
-  var BUILD = '5f663c7101';
+  var BUILD = 'bada4355b5';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -63,7 +63,7 @@
     'Sheets (estimate incl. 15% waste)': 'Tableros (estimado con 15% de desperdicio)', 'Toe kick bars (4 m)': 'Barras de zócalo (4 m)',
     'bars': 'barras', 'bar': 'barra', 'pieces': 'piezas', 'Saved': 'Guardado', 'Added to the site': 'Agregado a la obra',
     'Deleted': 'Eliminado', 'Delete this site and its modules?': '¿Eliminar esta obra y sus módulos?',
-    'Delete this module?': '¿Eliminar este módulo?', 'Discard your changes?': '¿Descartar los cambios?',
+    'Delete this module?': '¿Eliminar este módulo?', 'How many': 'Cantidad', 'Discard your changes?': '¿Descartar los cambios?',
     'This file is not a PanelPro project.': 'Este archivo no es un proyecto PanelPro.',
     'Opened': 'Abierto', 'This site is already on the phone. Replace it with the file?': 'Esta obra ya está en el teléfono. ¿Reemplazarla con el archivo?',
     'Language': 'Idioma', 'English': 'English', 'Español': 'Español', 'Back': 'Atrás', 'More': 'Más',
@@ -1579,6 +1579,43 @@
     $('#wsAdd2').onclick = function () { go('#/site/' + encodeURIComponent(s.id) + '/pick'); };
   }
 
+  // Slide a list row left to show the Delete button behind it (touch and mouse); a tap closes it again.
+  var SWIPE_W = 92;
+  function closeSwipes(except) {
+    document.querySelectorAll('.swipe.open').forEach(function (w) {
+      if (w === except) { return; }
+      w.classList.remove('open'); w.querySelector('.row-card').style.transform = '';
+    });
+  }
+  function swipeRow(card) {
+    var wrap = card.parentNode, x0 = 0, y0 = 0, dx = 0, base = 0, on = false, horiz = null;
+    card.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) { return; }
+      on = true; horiz = null; x0 = e.clientX; y0 = e.clientY; dx = 0;
+      base = wrap.classList.contains('open') ? -SWIPE_W : 0;
+    });
+    card.addEventListener('pointermove', function (e) {
+      if (!on) { return; }
+      var mx = e.clientX - x0, my = e.clientY - y0;
+      if (horiz === null && Math.abs(mx) + Math.abs(my) > 8) { horiz = Math.abs(mx) > Math.abs(my); if (horiz) { closeSwipes(wrap); try { card.setPointerCapture(e.pointerId); } catch (er) { /* */ } } }
+      if (!horiz) { return; }
+      dx = mx;
+      card.style.transition = 'none';
+      card.style.transform = 'translateX(' + Math.max(-SWIPE_W * 1.4, Math.min(0, base + dx)) + 'px)';
+    });
+    var end = function () {
+      if (!on) { return; }
+      on = false;
+      card.style.transition = '';
+      if (!horiz) { return; }
+      card._swiped = true;
+      var open = base + dx < -SWIPE_W / 2;
+      wrap.classList.toggle('open', open);
+      card.style.transform = open ? 'translateX(' + (-SWIPE_W) + 'px)' : '';
+    };
+    card.addEventListener('pointerup', end);
+    card.addEventListener('pointercancel', end);
+  }
   function renderSite(s) {
     if (desk()) { return renderSiteDesk(s); }
     var codes = codesOf(s);
@@ -1590,11 +1627,13 @@
       '<div class="page page-wide">' +
       (s.notes ? '<p class="meta-line">' + esc(s.notes) + '</p>' : '') +
       (mods.length ? '<div class="list">' + mods.map(function (m) {
-        return '<button type="button" class="row-card" data-mod="' + esc(m.id) + '">' +
+        // slide a row to the left to show its Delete button
+        return '<div class="swipe"><button type="button" class="swipe-del" data-del="' + esc(m.id) + '">' + menuIcon('trash') + '<span>' + esc(t('Delete')) + '</span></button>' +
+          '<button type="button" class="row-card" data-mod="' + esc(m.id) + '">' +
           '<span class="code">' + esc(codes[m.id] || '?') + '</span>' +
           '<img class="thumb" alt="" data-thumb="' + esc(m.id) + '">' +
-          '<span class="grow"><span class="t1">' + esc(m.params.name || presetLabel(m.params.type)) + '</span>' +
-          '<span class="t2 dims">' + dimsOf(m.params) + '</span></span></button>';
+          '<span class="grow"><span class="t1">' + esc(m.params.name || presetLabel(m.params.type)) + (m.qty > 1 ? ' <span class="qx">× ' + m.qty + '</span>' : '') + '</span>' +
+          '<span class="t2 dims">' + dimsOf(m.params) + '</span></span></button></div>';
       }).join('') + '</div>' +
       // project tools: icon tiles with a one-line label (the full name on hover / for screen readers)
       '<div class="tool-tiles">' + [['compBtn', 'layout', 'Composition', 'Composition'], ['cutBtn', 'cut', lang === 'es' ? 'Corte' : 'Cut list', 'Cut list'],
@@ -1622,7 +1661,24 @@
       };
     }
     screen.querySelectorAll('[data-mod]').forEach(function (b) {
-      b.onclick = function () { go('#/site/' + encodeURIComponent(s.id) + '/m/' + encodeURIComponent(b.getAttribute('data-mod'))); };
+      b.onclick = function () {
+        if (b._swiped) { b._swiped = false; return; }
+        if (b.parentNode.classList.contains('open')) { closeSwipes(); return; }
+        go('#/site/' + encodeURIComponent(s.id) + '/m/' + encodeURIComponent(b.getAttribute('data-mod')));
+      };
+      swipeRow(b);
+    });
+    screen.querySelectorAll('[data-del]').forEach(function (b) {
+      b.onclick = function () {
+        var mod = s.modules.filter(function (x) { return x.id === b.getAttribute('data-del'); })[0];
+        if (!mod) { return; }
+        ask({ title: t('Delete this module?'), text: mod.params.name || presetLabel(mod.params.type) || '', ok: t('Delete'), danger: true }).then(function (ok) {
+          if (!ok) { closeSwipes(); return; }
+          s.modules = s.modules.filter(function (x) { return x !== mod; });
+          if (window.PPCompose) { window.PPCompose.refresh(s); }
+          touch(s); persist(); toast(t('Deleted')); renderSite(s);
+        });
+      };
     });
     $('#moreBtn').onclick = function () { siteMenu(s); };
     // thumbnails one by one, so the list shows at once
@@ -1811,7 +1867,7 @@
       try { params = mod ? Engine.call('normalize', { params: mod.params }) : presetParams(presetKey); }
       catch (e) { go('#/site/' + encodeURIComponent(s.id), true); return; }
       // a new module goes step by step through the tabs (Save & next); an edited one saves in place
-      E = { site: s, mod: mod, presetKey: mod ? mod.preset || null : presetKey, params: params, dirty: !mod, changed: {}, wizard: !mod };
+      E = { site: s, mod: mod, presetKey: mod ? mod.preset || null : presetKey, params: params, dirty: !mod, changed: {}, wizard: !mod, qty: mod && mod.qty > 1 ? mod.qty : 1 };
       E.hist = [JSON.stringify(params)]; E.hi = 0;   // undo / redo (Ctrl+Z, Ctrl+Shift+Z / Ctrl+Y, the ↶ ↷ buttons)
       if (!mod) { editTab = 'box'; }
     }
@@ -2411,6 +2467,9 @@
     var scrollY = body.scrollTop;
     // the name, with the size chips beside it on a phone (the 3D view stays clear)
     var html = (desk() ? '<input class="ed-name" data-text="name" value="' + esc(p.name || '') + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '">' : '') +
+      // how many of this module the project has (cut list, manual and estimate count them all)
+      '<div class="qtyrow"><span>' + esc(t('How many')) + '</span><div class="qstep"><button type="button" data-qty="-1" aria-label="−">−</button>' +
+      '<b id="qtyVal">' + (E.qty || 1) + '</b><button type="button" data-qty="1" aria-label="+">+</button></div></div>' +
       '<div class="measure">' + (p.panel ? panelDims(p).map(function (d) {
       // a loose panel: Length (the grain) × Width × Thickness, whichever way it stands
       return '<button type="button" data-pdim="' + d[0] + '" class="' + (E.changed[d[1]] ? 'changed' : '') + '"><span class="lbl">' + esc(t(d[2])) + '</span>' +
@@ -2443,6 +2502,12 @@
     if (E.res) { html += '<p class="meta-line">' + E.res.parts.filter(function (x) { return x.cut; }).length + ' ' + esc(t('parts')) + '</p>'; }
     body.innerHTML = html;
     body.scrollTop = scrollY;
+    body.querySelectorAll('[data-qty]').forEach(function (b) {
+      b.onclick = function () {
+        E.qty = Math.max(1, Math.min(99, (E.qty || 1) + Number(b.getAttribute('data-qty'))));
+        $('#qtyVal').textContent = E.qty; E.dirty = true;
+      };
+    });
     E.tabs = tabs.map(function (x) { return x[0]; });
     E.tab = tab[0];
     var nav = body.querySelector('.etabs'), on = nav && nav.querySelector('[aria-selected="true"]');
@@ -2717,9 +2782,11 @@
     if (E.mod) {
       if (E.mod.params && E.mod.params.edges) { E.params.edges = clone(E.mod.params.edges); } else { delete E.params.edges; }
       E.mod.params = clone(E.params); E.mod.updated = now();
+      if (E.qty > 1) { E.mod.qty = E.qty; } else { delete E.mod.qty; }
       if (window.PPCompose && s.comps && s.comps.length) { window.PPCompose.refresh(s); }   // its composition's pieces follow
     } else {
       E.mod = { id: uid(), order: s.next_order++, created: now(), updated: now(), params: clone(E.params), preset: E.presetKey || null };
+      if (E.qty > 1) { E.mod.qty = E.qty; }
       s.modules.push(E.mod);
       // the address follows (without leaving the editor)
       try { history.replaceState(null, '', '#/site/' + encodeURIComponent(s.id) + '/m/' + encodeURIComponent(E.mod.id)); } catch (e) { /* */ }
