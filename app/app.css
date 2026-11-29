@@ -975,7 +975,7 @@ body.desk .dk-table .td-name small.cli { display: block; font-size: 13px; color:
 body.desk .dk-table th.th-plain { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); text-align: left; }
 
 /* dashboard */
-.dash-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+.dash-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
 .dash-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .dash-card h3 { margin: 0; font-size: 15.5px; display: flex; align-items: baseline; gap: 8px; }
 .dash-card h3 small { font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }

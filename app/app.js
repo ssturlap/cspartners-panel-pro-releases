@@ -8,7 +8,7 @@
   'use strict';
 
   var VERSION = '0.3.86';
-  var BUILD = '06f1cc246e';
+  var BUILD = '5f663c7101';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -1040,18 +1040,12 @@
     var mods = u.mods.length ? u.mods.map(function (x) {
       return '<li><img class="dpic" alt="" data-pk="' + esc(x[0]) + '"><span><b>' + esc(presetLabel(x[0]) || x[0]) + '</b><small>' + esc(t('used') + ' ' + x[1] + ' ' + t(x[1] === 1 ? 'time' : 'times')) + '</small></span></li>';
     }).join('') : empty(t('No modules yet'));
-    var hw = u.hw.length ? u.hw.map(function (x) {
-      var item = hwFor(x[0]);
-      return '<li><i class="dhw">' + (item && item.photo ? '<img alt="" src="' + esc(item.photo) + '">' : hwIcon(item ? item.type : hwTypeOf(x[0]), x[0])) + '</i><span><b>' + esc(item ? item.name : u.hwName[x[0]] || x[0]) + '</b><small>' + x[1] + ' ' + esc(t('units')) +
-        (item && item.price ? ' · ' + esc(money(item.price)) : '') + '</small></span></li>';
-    }).join('') : (u.pending ? '' : empty(t('No hardware used yet.')));
     var card = function (cls, title, list, btnId, btn) {
       return '<section class="dash-card ' + cls + '"><h3>' + esc(title) + '<small>' + esc(t('most used')) + '</small></h3><ul>' + list + '</ul>' + (list ? '' : wait) +
         '<button type="button" class="btn small ghost" id="' + btnId + '">' + esc(btn) + '</button></section>';
     };
     return card('dc-mat', t('Materials'), mats, 'dAddMat', '+ ' + t('Add material to the catalog')) +
-      card('dc-mod', t('Modules'), mods, 'dCatalog', '▦ ' + t('Quick view: module catalog')) +
-      card('dc-hw', t('Accessories'), hw, 'dAddHw', '+ ' + t('Quick add hardware'));
+      card('dc-mod', t('Modules'), mods, 'dCatalog', '▦ ' + t('Quick view: module catalog'));
   }
   // The welcome banner on top of the dashboard: hello with the user's name, a line of numbers and the
   // big "start a new project" button.
@@ -1102,7 +1096,7 @@
     function wireCards() {
       $('#dAddMat').onclick = function () { if (window.PPMaterials && PPMaterials.newMaterial) { PPMaterials.newMaterial(); } else { go('#/materials'); } };
       $('#dCatalog').onclick = function () { go('#/catalog'); };
-      $('#dAddHw').onclick = function () { go('#/hardware/new'); };
+      if ($('#dAddHw')) { $('#dAddHw').onclick = function () { go('#/hardware/new'); }; }
       var imgs = Array.prototype.slice.call(document.querySelectorAll('#dashCards img[data-pk]'));
       imgs.forEach(function (img) { var url = presetThumb(img.getAttribute('data-pk')); if (url) { img.src = url; } });
     }
