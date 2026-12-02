@@ -11,18 +11,18 @@
   'use strict';
 
   var CSS = [
-    '.rp{display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--ink,#24221f)}',
+    '.rp{display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--ink,#1f2328)}',
     '.rp h3{margin:0;font-size:15px}.rp .rp-sub{color:var(--muted,#7a756c);font-size:12px}',
     '.rp-card{border:1px solid var(--line,#e3dfd6);border-radius:10px;background:var(--panel,#fff);overflow:hidden}',
     '.rp-card>label.rp-head{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:700;cursor:pointer}',
-    '.rp-card>label.rp-head input{width:18px;height:18px;accent-color:var(--accent,#b5652e)}',
+    '.rp-card>label.rp-head input{width:18px;height:18px;accent-color:var(--accent,#1e6edc)}',
     '.rp-card>label.rp-head small{font-weight:400;color:var(--muted,#7a756c);margin-left:auto;text-align:right}',
     '.rp-body{padding:4px 12px 12px;display:grid;gap:8px;border-top:1px solid var(--line,#e3dfd6)}',
     '.rp-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rp-row>span.rp-l{min-width:110px;color:var(--muted,#7a756c)}',
     '.rp-seg{display:inline-flex;border:1px solid var(--line,#e3dfd6);border-radius:8px;overflow:hidden}',
     '.rp-seg button{font:inherit;font-size:12px;border:0;background:transparent;padding:6px 9px;cursor:pointer;color:inherit}',
     '.rp-seg button+button{border-left:1px solid var(--line,#e3dfd6)}',
-    '.rp-seg button.on{background:var(--accent,#b5652e);color:#fff}',
+    '.rp-seg button.on{background:var(--accent,#1e6edc);color:#fff}',
     '.rp input.rp-n{width:74px;font:inherit;padding:5px 7px;border:1px solid var(--line,#d5d0c6);border-radius:7px;text-align:right}',
     '.rp input.rp-m{flex:1;min-width:140px;font:inherit;padding:5px 7px;border:1px solid var(--line,#d5d0c6);border-radius:7px}',
     '.rp select{font:inherit;padding:5px 6px;border:1px solid var(--line,#d5d0c6);border-radius:7px;background:#fff}',
@@ -32,7 +32,7 @@
     '@media (max-width:480px){.rp-row>span.rp-l{min-width:100%}.rp input.rp-n{width:62px}.rp-card>label.rp-head small{display:none}}',
     '.rp-card>label.rp-head input{flex:none}',
     '.rp-btns{display:flex;gap:8px;justify-content:flex-end}.rp-btns button{font:inherit;font-weight:650;padding:9px 16px;border-radius:9px;border:1px solid var(--line,#d5d0c6);background:#fff;cursor:pointer}',
-    '.rp-btns button.rp-go{background:var(--accent,#b5652e);border-color:var(--accent,#b5652e);color:#fff}.rp-btns button:disabled{opacity:.5;cursor:default}'
+    '.rp-btns button.rp-go{background:var(--accent,#1e6edc);border-color:var(--accent,#1e6edc);color:#fff}.rp-btns button:disabled{opacity:.5;cursor:default}'
   ].join('\n');
 
   var KINDS = [

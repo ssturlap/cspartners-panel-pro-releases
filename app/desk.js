@@ -48,7 +48,7 @@
     var h = location.hash.replace(/^#\/?/, ''), p = h.split('/').map(decodeURIComponent);
     var C = cloud(), sp = C && C.space && C.space(), u = C && C.user && C.user();
     var site = p[0] === 'site' && p[1] ? A.site(p[1]) : null;
-    var out = '<div class="dk-brand"><span class="dk-mark"><i></i><i></i><i></i></span><b>PanelPro</b></div>';
+    var out = '<div class="dk-brand"><span class="dk-mark"><i></i><i></i><i></i></span><span><b>CS<span class="acc">Partners</span></b> · Panel Pro</span></div>';
     if (sp) { out += '<button type="button" class="dk-space" id="dkSpace"><small>' + esc(t('Projects')) + '</small><span>' + esc(sp.name) + '</span><em>▾</em></button>'; }
     out += '<nav class="dk-navs">' + navItem('#/', 'home', t('Dashboard'), !p[0]) +
       navItem('#/projects', 'projects', t('Projects'), p[0] === 'projects' || (p[0] === 'site' && !site));

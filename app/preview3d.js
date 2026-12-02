@@ -35,7 +35,7 @@
       renderer = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });   // alpha: a photo can show behind (renders)
     } catch (e) { P3D.ok = false; return false; }
     renderer.setPixelRatio(window.devicePixelRatio || 1);
-    renderer.setClearColor(0xffffff, 1);
+    renderer.setClearColor(0xffffff, clearA);
     host.appendChild(renderer.domElement);
     scene = new T.Scene();
     persp = new T.PerspectiveCamera(FOV, 1, 1, 100000);
@@ -57,13 +57,16 @@
   // A photo of the room behind the 3D view (url or null): the background goes see-through and the
   // photo fills the view (CSS cover, centred) so the furniture can be placed on it.
   var backdrop = null;
+  // The view's own background: 1 = white (default), 0 = see-through (the page's background shows).
+  var clearA = 1;
+  P3D.setClear = function (a) { clearA = a; if (renderer) { renderer.setClearColor(0xffffff, backdrop ? 0 : clearA); dirty = true; } };
   P3D.setBackdrop = function (url) {
     backdrop = url || null;
     if (!renderer || !host) { return; }
     host.style.backgroundImage = backdrop ? 'url("' + backdrop + '")' : '';
     host.style.backgroundSize = backdrop ? 'cover' : '';
     host.style.backgroundPosition = backdrop ? 'center' : '';
-    renderer.setClearColor(0xffffff, backdrop ? 0 : 1);
+    renderer.setClearColor(0xffffff, backdrop ? 0 : clearA);
     dirty = true;
   };
   // The view as it is now (same camera, no dimension lines), w px wide: a canvas. transparent:

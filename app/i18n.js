@@ -208,6 +208,9 @@
     'Pick a scope to build the cut list. Sizes are finished part sizes (edge banding not deducted).': 'Elija un alcance para la lista de corte. Medidas finales de pieza (sin descontar canto).',
     'No CSPARTNERS PANEL PRO modules in this model yet.': 'Aún no hay módulos CSPARTNERS PANEL PRO en este modelo.',
     'Select one or more modules first (or use Whole model).': 'Seleccione uno o más módulos (o use Todo el modelo).',
+    // wide Configurator: checks / parts column and summary chips
+    'Checks': 'Comprobaciones', 'No warnings': 'Sin avisos', 'The module builds with these settings.': 'El módulo se construye con estos ajustes.',
+    'door': 'puerta', 'doors': 'puertas', 'drawer': 'gaveta', 'drawers': 'gavetas',
     'Code': 'Código', 'Panel': 'Pieza', 'Hardware': 'Herrajes', 'Item': 'Artículo', 'Edge banding': 'Canto', 'Material': 'Material',
     'Metres': 'Metros', 'Sheet estimate (+15% waste)': 'Estimado de tableros (+15% desperdicio)', 'Sheet (mm)': 'Tablero (mm)', 'Sheets': 'Tableros',
     'module': 'módulo', 'modules': 'módulos', 'sizes in': 'medidas en', 'X = edge banded': 'X = con canto', 'click to switch': 'clic para cambiar', 'All': 'Todo',

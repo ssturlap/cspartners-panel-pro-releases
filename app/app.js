@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.86';
-  var BUILD = 'bada4355b5';
+  var VERSION = '0.3.87';
+  var BUILD = 'fed9c62278';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -220,6 +220,7 @@
     has3d = !!(window.P3D && window.P3D.ok && window.P3D.init(viewer));
     if (window.P3D && window.P3D.speed) { window.P3D.speed.orbit = 0.5; window.P3D.speed.zoom = 0.45; }   // calmer turning and zooming on the web
     if (has3d) { P3D.onPartMenu = function (p) { partMatMenu(p); }; P3D.setDiag(load('panelpro.web.diag', false)); }
+    if (has3d && P3D.setClear) { P3D.setClear(0); }   // the soft backdrop of .view3d shows through
     return viewer;
   }
   function snapshot(res, w, h) {
@@ -1632,7 +1633,7 @@
           '<button type="button" class="row-card" data-mod="' + esc(m.id) + '">' +
           '<span class="code">' + esc(codes[m.id] || '?') + '</span>' +
           '<img class="thumb" alt="" data-thumb="' + esc(m.id) + '">' +
-          '<span class="grow"><span class="t1">' + esc(m.params.name || presetLabel(m.params.type)) + (m.qty > 1 ? ' <span class="qx">× ' + m.qty + '</span>' : '') + '</span>' +
+          '<span class="grow"><span class="t1' + (m.qty > 1 ? ' hasqx' : '') + '"><span class="nm">' + esc(m.params.name || presetLabel(m.params.type)) + '</span>' + (m.qty > 1 ? '<span class="qx">× ' + m.qty + '</span>' : '') + '</span>' +
           '<span class="t2 dims">' + dimsOf(m.params) + '</span></span></button></div>';
       }).join('') + '</div>' +
       // project tools: icon tiles with a one-line label (the full name on hover / for screen readers)
