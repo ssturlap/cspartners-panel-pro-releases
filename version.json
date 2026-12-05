@@ -1,13 +1,13 @@
 {
-  "version": "0.3.98",
+  "version": "0.3.99",
   "date": "2026-12-04",
-  "title": "Full panel top as a tick",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.98.rbz",
+  "title": "Compact number boxes",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.99.rbz",
   "notes": [
-    "Box › Top: \"Full panel top (no stretchers)\" is a tick instead of a list. When it is ticked the stretcher settings stay in place, greyed."
+    "Configurator: number boxes (sizes, angles, percentages) are about four characters wide with the unit, everywhere — settings, quick picks, thickness lines,…"
   ],
-  "title_es": "Tapa completa como casilla",
+  "title_es": "Casillas de números compactas",
   "notes_es": [
-    "Caja › Techo: \"Tapa completa (sin travesaños)\" es una casilla en lugar de una lista. Cuando está marcada, los ajustes de los travesaños quedan en su lugar,…"
+    "Configurador: las casillas de números (medidas, ángulos, porcentajes) tienen unos cuatro caracteres de ancho con la unidad, en todas partes — ajustes,…"
   ]
 }
