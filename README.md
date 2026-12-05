@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.97** — Panel thickness quick picks  
-Download [cspartners_panel_pro_0.3.97.rbz](releases/cspartners_panel_pro_0.3.97.rbz) and install it in SketchUp:
+**Latest: 0.3.98** — Full panel top as a tick  
+Download [cspartners_panel_pro_0.3.98.rbz](releases/cspartners_panel_pro_0.3.98.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.98 | [cspartners_panel_pro_0.3.98.rbz](releases/cspartners_panel_pro_0.3.98.rbz) |
 | 0.3.97 | [cspartners_panel_pro_0.3.97.rbz](releases/cspartners_panel_pro_0.3.97.rbz) |
 | 0.3.96 | [cspartners_panel_pro_0.3.96.rbz](releases/cspartners_panel_pro_0.3.96.rbz) |
 | 0.3.95 | [cspartners_panel_pro_0.3.95.rbz](releases/cspartners_panel_pro_0.3.95.rbz) |

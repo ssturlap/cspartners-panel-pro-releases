@@ -222,6 +222,7 @@
     'Drag to share the space between the preview and the settings (double-click: back to the default)': 'Arrastre para repartir el espacio entre la vista previa y los ajustes (doble clic: volver al reparto inicial)',
     'Undermount runners': 'Correderas ocultas', 'Side-mount slides': 'Correderas laterales',
     'Toe kick frame': 'Bastidor de zócalo', 'Front recess': 'Retiro al frente', 'Side recess (each side)': 'Retiro a los lados (cada lado)', 'Back recess': 'Retiro atrás',
+    'Full panel top (no stretchers)': 'Tapa completa (sin travesaños)',
     'Replace': 'Reemplazar', 'Don’t ask me again': 'No volver a preguntar', 'Not now': 'Ahora no', 'Add to catalog': 'Agregar al catálogo',
     'Checks': 'Comprobaciones', 'No warnings': 'Sin avisos', 'The module builds with these settings.': 'El módulo se construye con estos ajustes.',
     'door': 'puerta', 'doors': 'puertas', 'drawer': 'gaveta', 'drawers': 'gavetas',
