@@ -1,15 +1,13 @@
 {
-  "version": "0.3.95",
+  "version": "0.3.96",
   "date": "2026-12-04",
-  "title": "Settings that stay in place",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.95.rbz",
+  "title": "Toolbar icons in the new colours",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.96.rbz",
   "notes": [
-    "Configurator: ticking an option no longer moves the other settings. A setting that does not apply right now shows greyed in its place instead of going away…",
-    "Box › Decorative panels in fixed lines: Right · Left · Top · Back; the side panel thickness and \"Add to the width\"; then one line per edge — Front (flush…"
+    "The toolbar and menu icons use the CSPartners colours: dark lines with the blue accent instead of brown."
   ],
-  "title_es": "Ajustes que no se mueven",
+  "title_es": "Íconos de la barra con los nuevos colores",
   "notes_es": [
-    "Configurador: marcar una opción ya no mueve los demás ajustes. Un ajuste que no aplica en ese momento se ve en gris en su lugar en vez de desaparecer…",
-    "Caja › Paneles decorativos en líneas fijas: Derecho · Izquierdo · Tapa · Trasero; el espesor de los costados y \"Sumar al ancho\"; luego una línea por borde —…"
+    "Los íconos de la barra de herramientas y de los menús usan los colores CSPartners: líneas oscuras con el azul de acento en lugar del marrón."
   ]
 }
