@@ -1,13 +1,13 @@
 {
-  "version": "0.3.93",
+  "version": "0.3.94",
   "date": "2026-12-04",
-  "title": "Ticks four to a line",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.93.rbz",
+  "title": "Thickness quick picks",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.94.rbz",
   "notes": [
-    "Configurator, settings under the preview: yes / no ticks sit four to a line (e.g. Decorative panels: Right, Left, Top, Back on one line); a tick whose name…"
+    "Configurator: the \"Same as panel thickness\" ticks (back, fronts, decorative top and side panels, crown, face frame, drawer boxes) are now one line of quick…"
   ],
-  "title_es": "Casillas de cuatro en cuatro",
+  "title_es": "Espesores con botones rápidos",
   "notes_es": [
-    "Configurador, ajustes debajo de la vista previa: las casillas de sí / no van de cuatro en cuatro (p. ej. Paneles decorativos: Derecho, Izquierdo, Tapa,…"
+    "Configurador: las casillas \"Igual al espesor del tablero\" (respaldo, frentes, tapa y paneles decorativos, corona, marco frontal, cajas de gaveta) son ahora…"
   ]
 }
