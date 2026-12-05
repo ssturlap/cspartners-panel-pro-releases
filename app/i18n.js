@@ -216,6 +216,8 @@
     'Right|deco': 'Derecho', 'Left|deco': 'Izquierdo', 'Top|deco': 'Tapa', 'Back|deco': 'Trasero',
     'Column': 'Columna', 'Row': 'Fila', 'Kneehole': 'Hueco', 'L|hinge': 'Izq.', 'R|hinge': 'Der.', 'T|hinge': 'Arriba', 'B|hinge': 'Abajo',
     'Hinge on the left': 'Bisagra a la izquierda', 'Hinge on the right': 'Bisagra a la derecha', 'Lift-up (hinged at the top)': 'Elevable (bisagra arriba)', 'Drop-down flap (hinged at the bottom)': 'Abatible (bisagra abajo)',
+    'Library': 'Biblioteca', 'Show the library (modules and materials)': 'Mostrar la biblioteca (módulos y materiales)',
+    'Keep the library open': 'Mantener la biblioteca abierta', 'Let the library hide itself': 'Dejar que la biblioteca se oculte sola',
     'Replace': 'Reemplazar', 'Don’t ask me again': 'No volver a preguntar', 'Not now': 'Ahora no', 'Add to catalog': 'Agregar al catálogo',
     'Checks': 'Comprobaciones', 'No warnings': 'Sin avisos', 'The module builds with these settings.': 'El módulo se construye con estos ajustes.',
     'door': 'puerta', 'doors': 'puertas', 'drawer': 'gaveta', 'drawers': 'gavetas',

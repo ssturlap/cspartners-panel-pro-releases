@@ -1,15 +1,17 @@
 {
-  "version": "0.3.89",
+  "version": "0.3.90",
   "date": "2026-12-04",
-  "title": "Layout tab: tap the drawing",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.89.rbz",
+  "title": "The library hides itself",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.90.rbz",
   "notes": [
-    "Layout tab (Columns and rows): a front drawing of the module sits on the left — columns side by side, rows stacked, each with its front and size. Tap a row…",
-    "Nothing is cut off any more: each setting has its own full-width line."
+    "The library (modules and materials) folds into a narrow Library tab on the Configurator's left edge. Click the tab (or ▦ / the materials button) and it…",
+    "The pin at the top of the library keeps it open beside the Configurator (the window grows, as before); click it again to let it hide itself.",
+    "Fixed: Materials › Board library › Refresh did nothing (it refreshed the module library instead)."
   ],
-  "title_es": "Pestaña Distribución: toque el dibujo",
+  "title_es": "La biblioteca se oculta sola",
   "notes_es": [
-    "Pestaña Distribución (Columnas y filas): a la izquierda hay un dibujo del frente del módulo — columnas lado a lado, filas una sobre otra, cada una con su…",
-    "Ya nada queda cortado: cada ajuste tiene su propia línea a todo lo ancho."
+    "La biblioteca (módulos y materiales) se pliega en una pestaña estrecha \"Biblioteca\" en el borde izquierdo del Configurador. Haga clic en la pestaña (o en ▦…",
+    "El alfiler arriba de la biblioteca la mantiene abierta junto al Configurador (la ventana se ensancha, como antes); haga clic otra vez para que se oculte sola.",
+    "Corregido: Materiales › Biblioteca de tableros › Actualizar no hacía nada (actualizaba la biblioteca de módulos)."
   ]
 }
