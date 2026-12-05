@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.101';
-  var BUILD = 'ab9286f79e';
+  var VERSION = '0.3.102';
+  var BUILD = 'cea82dd4af';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -1924,7 +1924,8 @@
       '<div class="view-tools"><button type="button" id="dimBtn" class="vt vt-txt" data-label="2D / 3D" aria-label="2D / 3D"><b class="vt-t">' + (view.mode === '3d' ? '2D' : '3D') + '</b>' + vtTip('2D / 3D') + '</button>' +
       vtBtn('dimsBtn', 'sizes', t('Sizes'), ' aria-pressed="' + dimsShown() + '"') + vtBtn('viewBtn', 'view', t('View'), ' aria-pressed="' + visHidden() + '"') +
       vtBtn('openAll', 'open', t('Open all'), ' aria-pressed="false"') + diagBtn() + vtBtn('manualV', 'doc', t('Module manual')) + vtBtn('undoV', 'undo', t('Undo') + ' (Ctrl+Z)') + vtBtn('redoV', 'redo', t('Redo') + ' (Ctrl+Shift+Z)') + vtBtn('renderV', 'render', t('Render (AI)')) + vtBtn('shareV', 'share', t('Share 3D view')) + vtBtn('fitBtn', 'fit', t('Fit')) + '</div></div>' +
-      '<div class="ed-drag" id="edDrag" title="' + esc(t('Drag to share the space between the view and the settings (double-click: back to the default)')) + '"><i></i></div>' +
+      // the bar between the view and the settings: computer only (a phone scrolls the settings under the view)
+      (desk() ? '<div class="ed-drag" id="edDrag" title="' + esc(t('Drag to share the space between the view and the settings (double-click: back to the default)')) + '"><i></i></div>' : '') +
       '<div class="edit-side"><div class="page" id="editBody"></div>' +
       '<div class="dock"><span class="steps" id="steps"></span><button type="button" class="btn primary" id="saveMod">' + esc(mod ? t('Save') : t('Add to site')) + '</button></div></div>' +
       (desk() ? '<aside class="ed-checks" id="edChecks"></aside>' : '') +

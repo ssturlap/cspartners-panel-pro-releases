@@ -1358,7 +1358,7 @@ body.desk.ed-on .dk-nav, body.desk.ed-on .dk-nav.sub { justify-content: center; 
 body.desk.ed-on .dk-user { justify-content: center; padding: 6px 0; }
 
 /* phone */
-body:not(.desk) .ed2 > .view3d { height: var(--pvh, 36vh); }
+body:not(.desk) .ed2 > .view3d { height: 36vh; }
 body:not(.desk) .ed2 > .ed-drag { position: sticky; top: calc(48px + var(--safe-t) + var(--pvh, 36vh)); z-index: 4; height: 20px; border-bottom: 1px solid var(--line); }
 .ed-secbar { margin: 10px 0 4px; }
 .ed-secbtn { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 6px 12px; font: inherit; text-align: left; color: inherit; }

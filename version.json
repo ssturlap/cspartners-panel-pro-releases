@@ -1,13 +1,13 @@
 {
-  "version": "0.3.101",
+  "version": "0.3.102",
   "date": "2026-12-04",
-  "title": "Navy and gold again",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.101.rbz",
+  "title": "PanelPro Web on phones: no drag bar",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.102.rbz",
   "notes": [
-    "The plugin and PanelPro Web are back to the navy and gold colours: a navy header (plugin) and side bar (web), gold for the main action (Place new, Save) and…"
+    "PanelPro Web on a phone: the drag bar under the 3D view is gone; the view keeps its size and the settings scroll under it. On a computer the bar stays."
   ],
-  "title_es": "De nuevo azul marino y dorado",
+  "title_es": "PanelPro Web en el teléfono: sin barra para arrastrar",
   "notes_es": [
-    "El plugin y PanelPro Web vuelven a los colores azul marino y dorado: barra superior (plugin) y menú lateral (web) azul marino, dorado para la acción…"
+    "PanelPro Web en el teléfono: ya no hay barra para arrastrar bajo la vista 3D; la vista mantiene su tamaño y los ajustes se desplazan debajo. En la…"
   ]
 }
