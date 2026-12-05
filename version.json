@@ -1,13 +1,15 @@
 {
-  "version": "0.3.99",
+  "version": "0.3.100",
   "date": "2026-12-04",
-  "title": "Compact number boxes",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.99.rbz",
+  "title": "PanelPro Web: full width editor",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.100.rbz",
   "notes": [
-    "Configurator: number boxes (sizes, angles, percentages) are about four characters wide with the unit, everywhere — settings, quick picks, thickness lines,…"
+    "PanelPro Web on a computer: the module editor's settings use the whole width under the 3D view, also on very wide screens, and the Save button sits centred.",
+    "PanelPro Web: the welcome banner on the start page has its coloured background again."
   ],
-  "title_es": "Casillas de números compactas",
+  "title_es": "PanelPro Web: editor a todo lo ancho",
   "notes_es": [
-    "Configurador: las casillas de números (medidas, ángulos, porcentajes) tienen unos cuatro caracteres de ancho con la unidad, en todas partes — ajustes,…"
+    "PanelPro Web en la computadora: los ajustes del editor de módulos usan todo el ancho bajo la vista 3D, también en pantallas muy anchas, y el botón Guardar…",
+    "PanelPro Web: el cartel de bienvenida del inicio vuelve a tener su fondo de color."
   ]
 }
