@@ -42,7 +42,7 @@
   };
   function ico(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>'; }
   function navItem(href, key, label, active, sub) {
-    return '<a class="dk-nav' + (active ? ' on' : '') + (sub ? ' sub' : '') + '" href="' + href + '">' + ico(key) + '<span>' + esc(label) + '</span></a>';
+    return '<a class="dk-nav' + (active ? ' on' : '') + (sub ? ' sub' : '') + '" href="' + href + '" title="' + esc(label) + '">' + ico(key) + '<span>' + esc(label) + '</span></a>';
   }
   function sidebar() {
     var h = location.hash.replace(/^#\/?/, ''), p = h.split('/').map(decodeURIComponent);

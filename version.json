@@ -1,17 +1,17 @@
 {
-  "version": "0.3.91",
+  "version": "0.3.92",
   "date": "2026-12-04",
-  "title": "Settings under the preview",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.91.rbz",
+  "title": "Toe kick frame; PanelPro Web laid out like the plugin",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.92.rbz",
   "notes": [
-    "Wide window: a slim menu on the left lists the sections (Module, Box, Layout, Fronts, Drawers, Materials), each with a one-line summary; the selected one is…",
-    "The settings of the selected part show under the preview, three to a line. Drag the bar between the preview and the settings to share the space…",
-    "Snapped to the screen edge (narrow), the Configurator keeps its one column with tabs."
+    "Box › Base / toe kick › Base type › Toe kick frame: a square frame of its own — front and back rails the full width, the two sides butt-jointed between them…",
+    "PanelPro Web on a computer: the module editor has the plugin's layout — a slim menu of sections (Module, Box, Layout, Fronts, Drawers, Materials) that opens…",
+    "PanelPro Web on a phone: the 3D view on top with a grip to drag; under it a button with the section — tap it for every section and its parts — and the parts…"
   ],
-  "title_es": "Ajustes debajo de la vista previa",
+  "title_es": "Bastidor de zócalo; PanelPro Web como el plugin",
   "notes_es": [
-    "Ventana ancha: un menú estrecho a la izquierda muestra las secciones (Módulo, Caja, Distribución, Frentes, Gavetas, Materiales), cada una con un resumen de…",
-    "Los ajustes de la parte seleccionada aparecen debajo de la vista previa, de tres en tres. Arrastre la barra entre la vista previa y los ajustes para…",
-    "Pegado al borde de la pantalla (estrecho), el Configurador mantiene su columna única con pestañas."
+    "Caja › Base / zócalo › Tipo de base › Bastidor de zócalo: un cuadro propio — zócalos travesaños al frente y atrás a ancho completo, los dos zócalos costados…",
+    "PanelPro Web en la computadora: el editor de módulos tiene el diseño del plugin — un menú estrecho de secciones (Módulo, Caja, Distribución, Frentes,…",
+    "PanelPro Web en el teléfono: la vista 3D arriba con un asa para arrastrar; debajo un botón con la sección — tóquelo para ver todas las secciones y sus…"
   ]
 }

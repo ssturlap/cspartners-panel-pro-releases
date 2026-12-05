@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.91** — Settings under the preview  
-Download [cspartners_panel_pro_0.3.91.rbz](releases/cspartners_panel_pro_0.3.91.rbz) and install it in SketchUp:
+**Latest: 0.3.92** — Toe kick frame; PanelPro Web laid out like the plugin  
+Download [cspartners_panel_pro_0.3.92.rbz](releases/cspartners_panel_pro_0.3.92.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.92 | [cspartners_panel_pro_0.3.92.rbz](releases/cspartners_panel_pro_0.3.92.rbz) |
 | 0.3.91 | [cspartners_panel_pro_0.3.91.rbz](releases/cspartners_panel_pro_0.3.91.rbz) |
 | 0.3.90 | [cspartners_panel_pro_0.3.90.rbz](releases/cspartners_panel_pro_0.3.90.rbz) |
 | 0.3.89 | [cspartners_panel_pro_0.3.89.rbz](releases/cspartners_panel_pro_0.3.89.rbz) |

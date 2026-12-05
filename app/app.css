@@ -1384,3 +1384,74 @@ body.desk .top .icon-btn:hover, body.desk .top .text-btn:hover { background: var
 /* the 3D view sits on a soft backdrop */
 .view3d { background: radial-gradient(circle at 50% 35%, #fbfaf8, #e9e7e2); }
 .dk-brand { white-space: nowrap; font-size: 14px; }
+
+/* ================================================================ module editor, 0.3.92: the plugin's layout
+   computer: slim menu (sections, the open one showing its parts) | the view over the settings of the
+   open part, a drag bar between | Checks, Pieces and Hardware. The app's sidebar shrinks to icons.
+   phone: the view, a grip to drag, the section button (sheet with every section) and its parts. */
+.ed2 h3.grp { display: none; }
+.ed-drag { display: grid; place-items: center; cursor: row-resize; background: var(--card); touch-action: none; user-select: none; }
+.ed-drag i { width: 44px; height: 4px; border-radius: 4px; background: #c9c6bf; display: block; }
+.ed-drag:hover i, body.ed-dragging .ed-drag i { background: var(--accent); }
+body.ed-dragging { cursor: row-resize; user-select: none; }
+body.ed-dragging canvas { pointer-events: none; }
+.ed-mi { display: block; width: 100%; text-align: left; border: 0; border-left: 3px solid transparent; background: none; padding: 9px 14px 9px 13px; cursor: pointer; font: inherit; color: inherit; }
+.ed-mi b { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 700; }
+.ed-mi small { display: block; color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.ed-mi:hover { background: var(--hover); }
+.ed-mi.on { background: var(--accent-soft); border-left-color: var(--accent); }
+.ed-mi.on b { color: var(--accent); }
+.ed-sub { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 7px 12px 7px 30px; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ed-sub:hover { background: var(--hover); }
+.ed-sub.on { color: var(--accent); font-weight: 600; background: #e4edfa; }
+.ed-checks h4 { margin: 14px 0 6px; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.ed-checks h4:first-child { margin-top: 2px; }
+.ed-checks .ck { display: grid; grid-template-columns: 12px 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.ed-checks .ck i { width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; }
+.ed-checks .ck-ok { background: #1f9d55; } .ed-checks .ck-warn { background: #d48a00; } .ed-checks .ck-fail { background: #d64545; }
+.ed-checks .ck small { display: block; color: var(--muted); font-size: 11.5px; }
+.ed-checks p { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.ed-checks p em { font-style: normal; color: var(--muted); white-space: nowrap; }
+
+/* computer */
+body.desk .edit-layout.ed2 { display: grid; grid-template-columns: 210px minmax(0, 1fr) 280px; grid-template-rows: var(--pvh, 52%) 8px minmax(0, 1fr);
+  grid-template-areas: "menu view side" "menu drag side" "menu form side"; height: 100%; }
+body.desk .ed2 > .ed-menu { grid-area: menu; overflow-y: auto; background: var(--card); border-right: 1px solid var(--line); padding: 8px 0 16px; }
+body.desk .ed2 > .view3d { grid-area: view; border-right: 0; min-height: 0; }
+body.desk .ed2 > .ed-drag { grid-area: drag; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+body.desk .ed2 > .edit-side { grid-area: form; min-height: 0; }
+body.desk .ed2 > .ed-checks { grid-area: side; overflow-y: auto; background: var(--card); border-left: 1px solid var(--line); padding: 12px 14px 20px; }
+body.desk .ed2 .edit-side .page { padding: 0 18px 18px; }
+body.desk .ed-ptitle { position: sticky; top: 0; z-index: 3; background: var(--ground); margin: 0 -18px 4px; padding: 12px 18px 9px; border-bottom: 1px solid var(--line);
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+/* two settings a line when there is room; pictures, cards and readouts keep the whole line */
+body.desk .ed2 .tabbody .box.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2px 18px; align-items: end; }
+body.desk .ed2 .tabbody .box.fields > :is(.measure, .qtyrow, .ed-name, .readout, .lay, .lmode, .warn, .fbtn, #nkHost, .frow-f.stack:has(.cards, .pics, .mrow, .matrow)),
+body.desk .ed2 .tabbody .box.fields > :not(.frow-f):not(.ed-name):not(.qtyrow):not(.measure), body.desk .ed2 .tabbody .box.fields > .frow-f.wide { grid-column: 1 / -1; }
+body.desk .ed2 .frow-f .flbl { white-space: nowrap; overflow: hidden; }
+body.desk .ed2 .frow-f.wide .flbl { white-space: normal; }
+/* the app's sidebar: icons only while a module is open */
+body.desk.ed-on .dk { grid-template-columns: 56px minmax(0, 1fr); }
+body.desk.ed-on .dk-side { padding: 12px 6px; align-items: stretch; }
+body.desk.ed-on .dk-brand > span:last-child, body.desk.ed-on .dk-nav span, body.desk.ed-on .dk-proj-name, body.desk.ed-on .dk-upd,
+body.desk.ed-on .dk-user span, body.desk.ed-on .dk-space { display: none; }
+body.desk.ed-on .dk-brand { justify-content: center; padding: 2px 0 10px; }
+body.desk.ed-on .dk-nav, body.desk.ed-on .dk-nav.sub { justify-content: center; padding: 8px 0; }
+body.desk.ed-on .dk-user { justify-content: center; padding: 6px 0; }
+
+/* phone */
+body:not(.desk) .ed2 > .view3d { height: var(--pvh, 36vh); }
+body:not(.desk) .ed2 > .ed-drag { position: sticky; top: calc(48px + var(--safe-t) + var(--pvh, 36vh)); z-index: 4; height: 20px; border-bottom: 1px solid var(--line); }
+.ed-secbar { margin: 10px 0 4px; }
+.ed-secbtn { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 6px 12px; font: inherit; text-align: left; color: inherit; }
+.ed-secbtn b { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.ed-secbtn small { flex: 1; min-width: 0; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ed-secbtn i { font-style: normal; color: var(--muted); }
+.ed-pcs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ed-pcs button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13.5px; color: var(--ink); }
+.ed-pcs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sec-sheet { position: fixed; inset: 0; z-index: 80; background: rgba(20, 18, 15, .35); display: flex; align-items: flex-end; }
+.sec-sheet .ss-box { width: 100%; max-height: 80vh; overflow-y: auto; background: var(--card); border-radius: 16px 16px 0 0; padding: 4px 0 calc(14px + var(--safe-b)); box-shadow: 0 -10px 30px rgba(0,0,0,.2); }
+.sec-sheet .ss-h { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 16px; }
+.sec-sheet .ed-mi { padding: 11px 16px 11px 13px; }
+.sec-sheet .ed-sub { padding: 9px 16px 9px 32px; font-size: 14.5px; }

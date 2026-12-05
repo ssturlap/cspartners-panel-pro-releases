@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.91';
-  var BUILD = '8284c7ddde';
+  var VERSION = '0.3.92';
+  var BUILD = '6bff9ef460';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -53,7 +53,7 @@
     'Tap the modules of the composition, then Next.': 'Toque los módulos de la composición y luego Siguiente.',
     'Tap the modules of the composition (on every wall it covers), then Next.': 'Toque los módulos de la composición (en cada pared que cubre) y luego Siguiente.',
     'The modules of this composition are no longer in the site.': 'Los módulos de esta composición ya no están en la obra.', 'From the left': 'Desde la izquierda', 'From the wall': 'Desde la pared', 'Turn 90°': 'Girar 90°', 'Turned 90°.': 'Girado 90°.', 'Turned: it now stands on another wall.': 'Girado: ahora está en otra pared.', 'The modules of a run must face the same way.': 'Los módulos de un tramo deben mirar hacia el mismo lado.', 'Drag modules to arrange them: they snap to the floor, the wall, side by side and on top of each other. Switch the view (front, sides, back, top) to line them up. Tap one to type its position or turn it.': 'Arrastre los módulos para acomodarlos: se ajustan al piso, a la pared, uno al lado del otro y uno encima del otro. Cambie la vista (frente, lados, atrás, arriba) para alinearlos. Toque uno para escribir su posición o girarlo.', 'Edit module': 'Editar módulo',
-    'Put on the floor': 'Poner en el piso', 'Flat (over a module)': 'Acostado (sobre un módulo)', 'On edge (beside a module)': 'De canto (al costado de un módulo)', 'Upright (front / gap)': 'De pie (frente / hueco)', 'Arrange again side by side': 'Acomodar de nuevo uno al lado del otro', 'Whole room': 'Espacio completo', 'Move up': 'Subir', 'Move down': 'Bajar', 'Length ↔ grain': 'Largo ↔ veta', 'Length': 'Largo', 'Thickness': 'Espesor', 'Choose…': 'Elegir…', 'Pieces': 'Piezas', 'Dashboard': 'Inicio', 'Recent projects': 'Proyectos recientes', 'Welcome to PanelPro': 'Bienvenido a PanelPro', 'Good morning': 'Buenos días', 'Good afternoon': 'Buenas tardes', 'Good evening': 'Buenas noches', 'Get started on a new project': 'Empezar un proyecto nuevo', 'modules': 'módulos', 'Account': 'Cuenta', 'Let’s build something beautiful today.': 'Hoy construyamos algo hermoso.', 'Measure twice, cut once — we’ll do the counting.': 'Medir dos veces, cortar una — las cuentas las hacemos nosotros.', 'Your workshop is open. Sawdust optional.': 'Su taller está abierto. El aserrín es opcional.', 'Fresh boards, sharp blades, great ideas.': 'Tableros nuevos, sierras afiladas, grandes ideas.', 'Every great kitchen starts with one box.': 'Toda gran cocina empieza con una caja.', 'All projects': 'Todos los proyectos', 'most used': 'más usados', 'Add material to the catalog': 'Agregar material al catálogo', 'Quick view: module catalog': 'Ver catálogo de módulos', 'Quick add hardware': 'Agregar accesorio', 'Colour / finish': 'Color / acabado', 'Hinge type': 'Tipo de bisagra', 'Slide type': 'Tipo de corredera', 'Pull type': 'Tipo de jaladera', 'Type / model': 'Tipo / modelo', 'Length (mm)': 'Largo (mm)', 'Size / hole centres (mm)': 'Medida / entre centros (mm)', 'Height (mm)': 'Alto (mm)', 'Size': 'Medida', 'Hardware': 'Accesorios', 'Accessories': 'Accesorios', 'Project manual': 'Manual del proyecto', 'Manual for this module': 'Manual de este módulo', 'Close': 'Cerrar', 'Diagnostic view': 'Vista de diagnóstico', 'Full-extension slide, soft-close': 'Corredera extensión total, cierre suave', 'Full-extension slide, push to open': 'Corredera extensión total, push to open', 'Full-extension slide, regular': 'Corredera extensión total, normal', 'Concealed hinge, full overlay': 'Bisagra oculta, parche completo', 'Concealed hinge, half overlay': 'Bisagra oculta, medio parche', 'Concealed hinge, no overlay (inset)': 'Bisagra oculta, embutida (sin parche)', 'T-bar pull': 'Jaladera de barra (T-bar)', 'Face pull': 'Jaladera de frente', 'Edge pull': 'Jaladera de canto', 'Shelf pin': 'Soporte de entrepaño', 'Hinges': 'Bisagras', 'Drawer slides & systems': 'Correderas y sistemas de gaveta', 'Pulls & handles': 'Jaladeras y tiradores', 'Lift-ups & flap stays': 'Abatibles y compases', 'Legs & plinth': 'Patas y zócalo', 'Supports & brackets': 'Soportes y escuadras', 'Wardrobe rails': 'Tubos de closet', 'Lift-up / flap fitting': 'Abatible / compás', '— (not linked)': '— (sin vincular)', '— automatic (matching hardware)': '— automático (herrajes que coinciden)', 'Used for (what the modules ask for)': 'Se usa para (lo que piden los módulos)', 'Link each one to an item of your catalog: its price then goes into the project estimate.': 'Vincule cada uno con un artículo de su catálogo: su precio entra en el estimado del proyecto.', 'pieces': 'piezas', 'project': 'proyecto', 'projects': 'proyectos', 'used': 'usado', 'time': 'vez', 'times': 'veces', 'units': 'unidades', 'No materials used yet.': 'Aún no hay materiales usados.', 'No hardware used yet.': 'Aún no hay accesorios usados.', 'Counting your projects…': 'Contando sus proyectos…', 'Module catalog': 'Catálogo de módulos', 'Add to which project?': '¿Agregar a qué proyecto?', 'Open a project first': 'Abra primero un proyecto', 'Hinge': 'Bisagra', 'Drawer slide': 'Corredera', 'Pull / handle': 'Jaladera / tirador', 'Leg / plinth': 'Pata / zócalo', 'Shelf support': 'Soporte de entrepaño', 'Hanging rail': 'Tubo de closet', 'Other': 'Otro', 'piece': 'pieza', 'pair': 'par', 'set': 'juego', 'metre': 'metro', 'New hardware': 'Accesorio nuevo', 'No hardware listed yet': 'Aún no hay accesorios en su catálogo', 'Add the hinges, slides and pulls you buy, with their price.': 'Agregue las bisagras, correderas y jaladeras que compra, con su precio.', 'Used in your projects': 'Usados en sus proyectos', 'Photo (optional)': 'Foto (opcional)', 'Type': 'Tipo', 'Brand': 'Marca', 'Code': 'Código', 'Price': 'Precio', 'Per': 'Por', 'Enter a name': 'Escriba un nombre', 'Name': 'Nombre', 'Add': 'Agregar', 'Modules': 'Módulos', 'Estimated': 'Estimado', 'Totals': 'Totales', 'copy': 'copia', 'Project duplicated.': 'Proyecto duplicado.', 'Leg space': 'Hueco para piernas', 'W': 'An', 'H': 'Al', 'D': 'Fo', 'T': 'Es', 'Save': 'Guardar', 'Save & finish': 'Guardar y terminar', 'Save & next: ': 'Guardar y seguir: ', 'Step ': 'Paso ', ' of ': ' de ', 'Reset materials': 'Restablecer materiales', 'Copy materials from…': 'Copiar materiales de…', 'Materials reset.': 'Materiales restablecidos.', 'Materials copied.': 'Materiales copiados.', 'No other module in this site yet.': 'Todavía no hay otro módulo en esta obra.', 'Split below': 'Dividir debajo', 'As the module (Distribution)': 'Como el módulo (Distribución)', 'Stretchers': 'Travesaños', 'Full panel': 'Tablero completo', 'boxes stacked in this module.': 'cajas apiladas en este módulo.', 'Separate into modules': 'Separar en módulos', 'Separated into modules.': 'Separado en módulos.', 'This module has no splits.': 'Este módulo no tiene divisiones.', 'Top of the lower boxes (split module)': 'Techo de las cajas de abajo (módulo dividido)', 'Installation': 'Instalación', 'wall': 'pared', 'walls': 'paredes', 'Plan from above': 'Planta vista desde arriba', 'Elevation': 'Elevación', 'Seen from the front, left to right': 'Vista de frente, de izquierda a derecha', 'Floor': 'Piso', 'Wall cabinets': 'Alacenas', 'Open wall': 'Ver pared', 'Open a wall first.': 'Abrí una pared primero.', 'The whole room as placed in SketchUp. Open a wall to move its modules along it.': 'El espacio completo tal como está en SketchUp. Abrí una pared para mover sus módulos a lo largo de ella.', 'Room plan': 'Planta del espacio', 'Wall': 'Pared', 'Front view': 'Vista frontal', 'Column': 'Columna', 'Empty': 'Vacío',
+    'Put on the floor': 'Poner en el piso', 'Flat (over a module)': 'Acostado (sobre un módulo)', 'On edge (beside a module)': 'De canto (al costado de un módulo)', 'Upright (front / gap)': 'De pie (frente / hueco)', 'Arrange again side by side': 'Acomodar de nuevo uno al lado del otro', 'Whole room': 'Espacio completo', 'Move up': 'Subir', 'Move down': 'Bajar', 'Length ↔ grain': 'Largo ↔ veta', 'Length': 'Largo', 'Thickness': 'Espesor', 'Choose…': 'Elegir…', 'Pieces': 'Piezas', 'Dashboard': 'Inicio', 'Sections': 'Secciones', 'Drag to share the space between the view and the settings (double-click: back to the default)': 'Arrastre para repartir el espacio entre la vista y los ajustes (doble clic: volver al reparto inicial)', 'Recent projects': 'Proyectos recientes', 'Welcome to PanelPro': 'Bienvenido a PanelPro', 'Good morning': 'Buenos días', 'Good afternoon': 'Buenas tardes', 'Good evening': 'Buenas noches', 'Get started on a new project': 'Empezar un proyecto nuevo', 'modules': 'módulos', 'Account': 'Cuenta', 'Let’s build something beautiful today.': 'Hoy construyamos algo hermoso.', 'Measure twice, cut once — we’ll do the counting.': 'Medir dos veces, cortar una — las cuentas las hacemos nosotros.', 'Your workshop is open. Sawdust optional.': 'Su taller está abierto. El aserrín es opcional.', 'Fresh boards, sharp blades, great ideas.': 'Tableros nuevos, sierras afiladas, grandes ideas.', 'Every great kitchen starts with one box.': 'Toda gran cocina empieza con una caja.', 'All projects': 'Todos los proyectos', 'most used': 'más usados', 'Add material to the catalog': 'Agregar material al catálogo', 'Quick view: module catalog': 'Ver catálogo de módulos', 'Quick add hardware': 'Agregar accesorio', 'Colour / finish': 'Color / acabado', 'Hinge type': 'Tipo de bisagra', 'Slide type': 'Tipo de corredera', 'Pull type': 'Tipo de jaladera', 'Type / model': 'Tipo / modelo', 'Length (mm)': 'Largo (mm)', 'Size / hole centres (mm)': 'Medida / entre centros (mm)', 'Height (mm)': 'Alto (mm)', 'Size': 'Medida', 'Hardware': 'Accesorios', 'Accessories': 'Accesorios', 'Project manual': 'Manual del proyecto', 'Manual for this module': 'Manual de este módulo', 'Close': 'Cerrar', 'Diagnostic view': 'Vista de diagnóstico', 'Full-extension slide, soft-close': 'Corredera extensión total, cierre suave', 'Full-extension slide, push to open': 'Corredera extensión total, push to open', 'Full-extension slide, regular': 'Corredera extensión total, normal', 'Concealed hinge, full overlay': 'Bisagra oculta, parche completo', 'Concealed hinge, half overlay': 'Bisagra oculta, medio parche', 'Concealed hinge, no overlay (inset)': 'Bisagra oculta, embutida (sin parche)', 'T-bar pull': 'Jaladera de barra (T-bar)', 'Face pull': 'Jaladera de frente', 'Edge pull': 'Jaladera de canto', 'Shelf pin': 'Soporte de entrepaño', 'Hinges': 'Bisagras', 'Drawer slides & systems': 'Correderas y sistemas de gaveta', 'Pulls & handles': 'Jaladeras y tiradores', 'Lift-ups & flap stays': 'Abatibles y compases', 'Legs & plinth': 'Patas y zócalo', 'Supports & brackets': 'Soportes y escuadras', 'Wardrobe rails': 'Tubos de closet', 'Lift-up / flap fitting': 'Abatible / compás', '— (not linked)': '— (sin vincular)', '— automatic (matching hardware)': '— automático (herrajes que coinciden)', 'Used for (what the modules ask for)': 'Se usa para (lo que piden los módulos)', 'Link each one to an item of your catalog: its price then goes into the project estimate.': 'Vincule cada uno con un artículo de su catálogo: su precio entra en el estimado del proyecto.', 'pieces': 'piezas', 'project': 'proyecto', 'projects': 'proyectos', 'used': 'usado', 'time': 'vez', 'times': 'veces', 'units': 'unidades', 'No materials used yet.': 'Aún no hay materiales usados.', 'No hardware used yet.': 'Aún no hay accesorios usados.', 'Counting your projects…': 'Contando sus proyectos…', 'Module catalog': 'Catálogo de módulos', 'Add to which project?': '¿Agregar a qué proyecto?', 'Open a project first': 'Abra primero un proyecto', 'Hinge': 'Bisagra', 'Drawer slide': 'Corredera', 'Pull / handle': 'Jaladera / tirador', 'Leg / plinth': 'Pata / zócalo', 'Shelf support': 'Soporte de entrepaño', 'Hanging rail': 'Tubo de closet', 'Other': 'Otro', 'piece': 'pieza', 'pair': 'par', 'set': 'juego', 'metre': 'metro', 'New hardware': 'Accesorio nuevo', 'No hardware listed yet': 'Aún no hay accesorios en su catálogo', 'Add the hinges, slides and pulls you buy, with their price.': 'Agregue las bisagras, correderas y jaladeras que compra, con su precio.', 'Used in your projects': 'Usados en sus proyectos', 'Photo (optional)': 'Foto (opcional)', 'Type': 'Tipo', 'Brand': 'Marca', 'Code': 'Código', 'Price': 'Precio', 'Per': 'Por', 'Enter a name': 'Escriba un nombre', 'Name': 'Nombre', 'Add': 'Agregar', 'Modules': 'Módulos', 'Estimated': 'Estimado', 'Totals': 'Totales', 'copy': 'copia', 'Project duplicated.': 'Proyecto duplicado.', 'Leg space': 'Hueco para piernas', 'W': 'An', 'H': 'Al', 'D': 'Fo', 'T': 'Es', 'Save': 'Guardar', 'Save & finish': 'Guardar y terminar', 'Save & next: ': 'Guardar y seguir: ', 'Step ': 'Paso ', ' of ': ' de ', 'Reset materials': 'Restablecer materiales', 'Copy materials from…': 'Copiar materiales de…', 'Materials reset.': 'Materiales restablecidos.', 'Materials copied.': 'Materiales copiados.', 'No other module in this site yet.': 'Todavía no hay otro módulo en esta obra.', 'Split below': 'Dividir debajo', 'As the module (Distribution)': 'Como el módulo (Distribución)', 'Stretchers': 'Travesaños', 'Full panel': 'Tablero completo', 'boxes stacked in this module.': 'cajas apiladas en este módulo.', 'Separate into modules': 'Separar en módulos', 'Separated into modules.': 'Separado en módulos.', 'This module has no splits.': 'Este módulo no tiene divisiones.', 'Top of the lower boxes (split module)': 'Techo de las cajas de abajo (módulo dividido)', 'Installation': 'Instalación', 'wall': 'pared', 'walls': 'paredes', 'Plan from above': 'Planta vista desde arriba', 'Elevation': 'Elevación', 'Seen from the front, left to right': 'Vista de frente, de izquierda a derecha', 'Floor': 'Piso', 'Wall cabinets': 'Alacenas', 'Open wall': 'Ver pared', 'Open a wall first.': 'Abrí una pared primero.', 'The whole room as placed in SketchUp. Open a wall to move its modules along it.': 'El espacio completo tal como está en SketchUp. Abrí una pared para mover sus módulos a lo largo de ella.', 'Room plan': 'Planta del espacio', 'Wall': 'Pared', 'Front view': 'Vista frontal', 'Column': 'Columna', 'Empty': 'Vacío',
     'Columns run left → right, rows top → bottom. Leave auto to share what’s left.': 'Las columnas van de izquierda a derecha y las filas de arriba abajo. Deje auto para repartir lo que queda.', 'Close all': 'Cerrar todo', 'Fit': 'Ajustar', 'Drag to turn · pinch to zoom · tap a door': 'Arrastre para girar · pellizque para zoom · toque una puerta', 'Drag to turn · pinch to zoom · tap a door · hold a panel for its material': 'Arrastre para girar · pellizque para zoom · toque una puerta · mantenga presionado un panel para su material', 'Drag to turn · scroll to zoom · click a door · right-click a panel for its material': 'Arrastre para girar · rueda para zoom · clic en una puerta · clic derecho en un panel para su material',
     'Drag to turn · scroll to zoom · click a door': 'Arrastre para girar · rueda para zoom · clic en una puerta',
     'Set': 'Fijar', 'Enter a size': 'Escriba una medida', 'Not a valid calculation': 'Cálculo no válido',
@@ -478,6 +478,8 @@
     var h = location.hash.replace(/^#\/?/, '');
     var p = h.split('/').map(decodeURIComponent);
     window.scrollTo(0, 0);
+    document.body.classList.remove('ed-on');
+    var ss = document.getElementById('secSheet'); if (ss) { ss.remove(); }
     if (window.PPCloud && window.PPCloud.on && window.PPCloud.route(p)) { return; }
     if (p[0] === 'site' && site(p[1])) {
       var s = site(p[1]);
@@ -1862,6 +1864,37 @@
   // the View button shows pressed while doors, drawer fronts or drawer boxes are hidden
   function visHidden() { return !(view.vis.doors && view.vis.dfronts && view.vis.dboxes); }
   function markVis() { var b = $('#viewBtn'); if (b) { b.setAttribute('aria-pressed', String(visHidden())); } }
+  // The bar between the view and the settings: drag it to share the space (remembered; double-click:
+  // back to the default). Computer: the view's row of the grid; phone: the view's height.
+  function edViewH() { var v = load('panelpro.web.pvh' + (desk() ? '' : '.phone'), 0); return v > 0 ? v : null; }
+  function setEdViewH(px, keep) {
+    var lay = $('.edit-layout.ed2');
+    if (!lay) { return; }
+    var total = desk() ? lay.clientHeight : window.innerHeight;
+    var def = desk() ? Math.round(total * 0.52) : Math.round(total * 0.36);
+    var h = px == null ? def : Math.max(160, Math.min(total - (desk() ? 220 : 200), px));
+    lay.style.setProperty('--pvh', h + 'px');
+    if (keep) { save('panelpro.web.pvh' + (desk() ? '' : '.phone'), px == null ? 0 : h); }
+    if (has3d && P3D.resize) { P3D.resize(); }
+  }
+  function wireEdDrag() {
+    var bar = $('#edDrag');
+    if (!bar) { return; }
+    setEdViewH(edViewH(), false);
+    var start = null;
+    bar.onpointerdown = function (e) {
+      var v = $('#v3d');
+      start = { y: e.clientY, h: v ? v.getBoundingClientRect().height : 300 };
+      bar.setPointerCapture(e.pointerId); document.body.classList.add('ed-dragging'); e.preventDefault();
+    };
+    bar.onpointermove = function (e) { if (start) { setEdViewH(start.h + e.clientY - start.y, false); } };
+    bar.onpointerup = bar.onpointercancel = function (e) {
+      if (!start) { return; }
+      setEdViewH(start.h + e.clientY - start.y, true); start = null; document.body.classList.remove('ed-dragging');
+    };
+    bar.ondblclick = function () { setEdViewH(null, true); };
+  }
+  window.addEventListener('resize', function () { if ($('#edDrag')) { setEdViewH(edViewH(), false); } });
   function renderEdit(s, mod, presetKey) {
     if (!E || E.site !== s || E.mod !== mod || (!mod && E.presetKey !== presetKey)) {
       var params;
@@ -1870,7 +1903,7 @@
       // a new module goes step by step through the tabs (Save & next); an edited one saves in place
       E = { site: s, mod: mod, presetKey: mod ? mod.preset || null : presetKey, params: params, dirty: !mod, changed: {}, wizard: !mod, qty: mod && mod.qty > 1 ? mod.qty : 1 };
       E.hist = [JSON.stringify(params)]; E.hi = 0;   // undo / redo (Ctrl+Z, Ctrl+Shift+Z / Ctrl+Y, the ↶ ↷ buttons)
-      if (!mod) { editTab = 'box'; }
+      if (!mod) { editTab = 'module'; PIECE = {}; }
     }
     rebuild();
     var p = E.params;
@@ -1882,15 +1915,19 @@
               : '<input class="top-name" id="topName" value="' + esc(p.name || title) + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '">' +
                 '<div class="dimchips intop" data-dimhost="1"></div>') +
       '<button type="button" class="icon-btn" id="moreBtn" aria-label="' + esc(t('More')) + '">⋯</button></header>' +
-      '<div class="edit-layout' + (desk() ? ' ws' : '') + '">' + (desk() ? deskModsHtml(s, mod ? mod.id : 'new') : '') +
+      // computer: slim menu | the view over the settings of the open part (drag bar between) | checks & parts
+      // phone: the view, a grip to drag, then the section, its parts and their settings
+      '<div class="edit-layout' + (desk() ? ' ws ed2' : ' ed2') + '">' + (desk() ? '<nav class="ed-menu" id="edMenu"></nav>' : '') +
       '<div class="view3d" id="v3d"><svg class="elev" id="elev" preserveAspectRatio="xMidYMid meet"></svg>' +
       '<span class="view-hint" id="viewHint"></span><div class="dimchips" id="dimChips"></div>' +
       '<div class="side-bar" id="sideBar" role="tablist">' + SIDES.map(function (k) { return '<button type="button" data-side="' + k + '">' + esc(sideLabel(k)) + '</button>'; }).join('') + '</div>' +
       '<div class="view-tools"><button type="button" id="dimBtn" class="vt vt-txt" data-label="2D / 3D" aria-label="2D / 3D"><b class="vt-t">' + (view.mode === '3d' ? '2D' : '3D') + '</b>' + vtTip('2D / 3D') + '</button>' +
       vtBtn('dimsBtn', 'sizes', t('Sizes'), ' aria-pressed="' + dimsShown() + '"') + vtBtn('viewBtn', 'view', t('View'), ' aria-pressed="' + visHidden() + '"') +
       vtBtn('openAll', 'open', t('Open all'), ' aria-pressed="false"') + diagBtn() + vtBtn('manualV', 'doc', t('Module manual')) + vtBtn('undoV', 'undo', t('Undo') + ' (Ctrl+Z)') + vtBtn('redoV', 'redo', t('Redo') + ' (Ctrl+Shift+Z)') + vtBtn('renderV', 'render', t('Render (AI)')) + vtBtn('shareV', 'share', t('Share 3D view')) + vtBtn('fitBtn', 'fit', t('Fit')) + '</div></div>' +
+      '<div class="ed-drag" id="edDrag" title="' + esc(t('Drag to share the space between the view and the settings (double-click: back to the default)')) + '"><i></i></div>' +
       '<div class="edit-side"><div class="page" id="editBody"></div>' +
       '<div class="dock"><span class="steps" id="steps"></span><button type="button" class="btn primary" id="saveMod">' + esc(mod ? t('Save') : t('Add to site')) + '</button></div></div>' +
+      (desk() ? '<aside class="ed-checks" id="edChecks"></aside>' : '') +
       '</div>'
     );
     var host = $('#v3d');
@@ -1900,8 +1937,17 @@
       tn.oninput = function () { E.params.name = tn.value.trim(); E.dirty = true; };
       tn.onkeydown = function (e) { if (e.key === 'Enter') { tn.blur(); } };
     }
+    document.body.classList.toggle('ed-on', desk());
+    wireEdDrag();
+    var em = $('#edMenu');
+    if (em) {
+      em.onclick = function (e) {
+        var b = e.target.closest('[data-sec],[data-pc]');
+        if (!b) { return; }
+        if (b.hasAttribute('data-sec')) { goSec(b.getAttribute('data-sec'), null); } else { goSec(null, Number(b.getAttribute('data-pc'))); }
+      };
+    }
     if (desk()) {
-      wireDeskMods(s);
       // the 3D view's size is known only once the three panels are laid out: fit it then
       requestAnimationFrame(function () { if (has3d && view.mode === '3d' && $('#v3d')) { P3D.resize(); P3D.reset('iso'); } });
     }
@@ -2203,11 +2249,15 @@
   // A tab lists whole sections of ui/fields.js, or a slice of one: { sec, from, until } (group titles).
   var DECO_TITLE = 'Decorative panels', ENDS_TITLE = 'Visible end panels', CUT_TITLE = 'Cut list';
   var KICK_TITLE = 'Base / toe kick';   // its own step after Box
-  var TABS = [['box', 'Box', [{ sec: 'box', until: KICK_TITLE }]], ['layout', 'Layout', ['layout']], ['module', 'Module', ['module']],
-              ['kick', 'Toe kick', [{ sec: 'box', from: KICK_TITLE, until: DECO_TITLE }, { defs: [['elevation', 'Off the floor', 'len', null, 'here']] }]],
-              ['panels', 'Decorative panels', [{ sec: 'box', from: DECO_TITLE }, { sec: 'materials', from: ENDS_TITLE, until: CUT_TITLE }]],
+  // The editor's sections, the same as the plugin's Configurator: each one is split into parts at its
+  // group titles (Box › Construction, Back, Top, Base / toe kick, Decorative panels…); the slim menu
+  // (computer) or the section button (phone) picks the section, then the part.
+  var TABS = [['module', 'Module', ['module']],
+              ['box', 'Box', [{ sec: 'box', until: DECO_TITLE }, { defs: [['elevation', 'Off the floor', 'len', null, 'here']] }, { sec: 'box', from: DECO_TITLE }]],
+              ['layout', 'Layout', ['layout']],
               ['fronts', 'Fronts', ['fronts', 'frame', 'pulls', 'motion']], ['drawers', 'Drawers', ['drawers']],
-              ['materials', 'Materials', [{ sec: 'materials', until: ENDS_TITLE }, { sec: 'materials', from: CUT_TITLE }]]];
+              ['materials', 'Materials', ['materials']]];
+  var PIECE = load('panelpro.web.pieces', {});   // the part last open in each section
   function sectionDefs(spec) {
     if (typeof spec === 'string') { return F().SECTIONS[spec] || []; }
     if (spec.defs) { return spec.defs; }
@@ -2224,7 +2274,7 @@
   var HINGE_CH = [['L', 'Hinge left'], ['R', 'Hinge right'], ['T', 'Lift up'], ['B', 'Drop down']];
   var INTERIOR_CH = [['none', 'Empty'], ['shelves', 'Shelves'], ['hang', 'Hang rail'], ['inner_drawers', 'Inner drawers'], ['shoe_pullout', 'Shoe pull-outs'], ['shoe_rack', 'Shoe rack']];
   var COUNT_L = { shelves: 'Shelves', inner_drawers: 'Drawers', shoe_pullout: 'Pull-outs', shoe_rack: 'Racks' };
-  var editTab = load('panelpro.web.tab', 'box');
+  var editTab = load('panelpro.web.tab', 'module');
 
   function F() { return window.PPFields; }
   // Choices shown as pictures (tap one) instead of a list: door mounting, front style, pulls.
@@ -2286,14 +2336,19 @@
     if (v === 'auto' || v == null) { return t('auto'); }
     return type === 'deg' ? fmt(v) + '°' : type === 'pct' ? fmt(v) + ' %' : LU(v);
   }
+  // a setting's name as the plugin says it (shared ui/i18n.js), else the web's own word
+  function plT(s) {
+    if (lang === 'es' && window.I18N) { var x = window.I18N.t(s); if (x !== String(s).replace(/\|[a-z]+$/, '')) { return x; } }
+    return t(s);
+  }
   function fieldHtml(d, p) {
-    var key = d[0], label = t(WEB_LABEL[key] || d[1]), type = d[2];
+    var key = d[0], label = plT(WEB_LABEL[key] || d[1]), type = d[2];
     var c = d[3] === null ? function (q) { return !q.bed && !q.panel && !q.slab; } : F().condOf(d);
     // shown elsewhere on the web: the name over the sizes, the inner width in the width keypad,
     // the height off the floor in the Toe kick tab (loose panels / stone pieces keep it here)
     if (key === 'name' || key === 'inner_w' || (key === 'elevation' && d[4] !== 'here' && !p.panel && !p.slab)) { return ''; }
     if (key === 'elevation' && d[4] === 'here') { label = t(p.kick_type === 'none' ? 'Height from the floor' : 'Raised off the floor (besides the toe kick)'); }
-    if (key === '#') { return F().cond(d[2])(p) ? '<h3 class="grp">' + esc(label) + '</h3>' : ''; }
+    if (key === '#') { return F().cond(d[2])(p) ? '<h3 class="grp" data-grp="' + esc(label) + '">' + esc(label) + '</h3>' : ''; }
     if (SKIP[key] || !c(p) || (p.panel && key === 'inner_w')) { return ''; }
     if (type === 'info') {
       var ik = window.PPReports.INFO_KEYS[key], txt = ik ? window.PPReports.info[ik](p, rctx()) : '';
@@ -2458,6 +2513,7 @@
       if (!b) { return; }
       var a = b.getAttribute('data-chip').split(':');
       var tgt = document.querySelector('#editBody [data-' + a[0] + '="' + a[1] + '"]');
+      if (!tgt) { goSec('module', 0); tgt = document.querySelector('#editBody [data-' + a[0] + '="' + a[1] + '"]'); }
       if (tgt) { tgt.click(); }
     };
   }
@@ -2466,8 +2522,8 @@
     if (!body) { return; }
     var p = E.params;
     var scrollY = body.scrollTop;
-    // the name, with the size chips beside it on a phone (the 3D view stays clear)
-    var html = (desk() ? '<input class="ed-name" data-text="name" value="' + esc(p.name || '') + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '">' : '') +
+    // the name (computer), how many and the sizes: the first part of the Module section
+    var lead = (desk() ? '<input class="ed-name" data-text="name" value="' + esc(p.name || '') + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '">' : '') +
       // how many of this module the project has (cut list, manual and estimate count them all)
       '<div class="qtyrow"><span>' + esc(t('How many')) + '</span><div class="qstep"><button type="button" data-qty="-1" aria-label="−">−</button>' +
       '<b id="qtyVal">' + (E.qty || 1) + '</b><button type="button" data-qty="1" aria-label="+">+</button></div></div>' +
@@ -2479,28 +2535,33 @@
       return '<button type="button" data-dim="' + k + '" class="' + (E.changed[k] ? 'changed' : '') + '"><span class="lbl">' + esc(dimLabel(k)) + '</span>' +
         '<span class="num">' + L(p[k]) + '</span><span class="unit">' + U() + '</span></button>';
     })).join('') + '</div>';
+    var html = '';
     if (E.error) {
       html += '<div class="warn err"><p><b>' + esc(t('This module cannot be built:')) + '</b></p><p>' + esc(E.error) + '</p></div>';
-    } else if (E.res && E.res.warnings && E.res.warnings.length) {
+    } else if (!desk() && E.res && E.res.warnings && E.res.warnings.length) {   // computer: in the Checks column
       html += '<div class="warn">' + E.res.warnings.map(function (w) { return '<p>' + esc(w) + '</p>'; }).join('') + '</div>';
     }
-    // a loose panel has no box, fronts or drawers: only its own settings and materials; other tabs
-    // show only when something in them applies to this module (Layout and Materials always)
+    // a loose panel has no box, fronts or drawers: only its own settings and materials; other
+    // sections show only when something in them applies to this module (Layout and Materials always)
     var tabs = p.slab ? TABS.filter(function (x) { return x[0] === 'module'; })
       : p.panel || p.bed ? TABS.filter(function (x) { return x[0] === 'module' || x[0] === 'materials'; })
-      : TABS.filter(function (x) { return x[0] === 'layout' || x[0] === 'materials' || tabFields(x, p) !== ''; });   // Module only when something is left in it (corner, fridge…)
+      : TABS.filter(function (x) { return x[0] === 'module' || x[0] === 'layout' || x[0] === 'materials' || tabPieces(x, p).length; });
     var tab = tabs.find(function (x) { return x[0] === editTab; }) || tabs[0];
-    var ti = tabs.indexOf(tab);
-    html += '<div class="etabs-w"><button type="button" class="et-nav" data-tabgo="-1" aria-label="' + esc(t('Previous')) + '"' + (ti <= 0 ? ' disabled' : '') + '>‹</button>' +
-      '<nav class="etabs" role="tablist">' + tabs.map(function (tb) {
-      return '<button type="button" role="tab" data-tab="' + tb[0] + '" aria-selected="' + (tab[0] === tb[0]) + '">' + esc(t(tb[1])) + '</button>';
-    }).join('') + '</nav><button type="button" class="et-nav" data-tabgo="1" aria-label="' + esc(t('Next')) + '"' + (ti >= tabs.length - 1 ? ' disabled' : '') + '>›</button></div>';
-    html += '<div class="tabbody">';
-    if (tab[0] === 'layout') { html += layoutHtml(p); }
-    var fields = tabFields(tab, p);
-    if (fields) { html += '<div class="box fields">' + fields + '</div>'; }
-    html += '</div>';
-    if (E.res) { html += '<p class="meta-line">' + E.res.parts.filter(function (x) { return x.cut; }).length + ' ' + esc(t('parts')) + '</p>'; }
+    var pcs = tabPieces(tab, p, tab[0] === 'module' ? lead : tab[0] === 'layout' ? layoutHtml(p) : '');
+    var pi = Math.max(0, Math.min(pcs.length - 1, PIECE[tab[0]] || 0)), pc = pcs[pi] || { title: null, html: '' };
+    var pcName = function (x) { return x.title || t('General'); };
+    if (desk()) {
+      html += '<div class="ed-ptitle">' + esc(t(tab[1])) + (pcs.length > 1 ? ' › ' + esc(pcName(pc)) : '') + '</div>';
+    } else {
+      // phone: the section (tap: every section and its parts), then its parts as buttons that wrap
+      html += '<div class="ed-secbar"><button type="button" class="ed-secbtn" data-secsheet="1"><b>' + esc(t(tab[1])) + '</b><small>' + esc(secSummary(tab[0], p)) + '</small><i>▾</i></button>' +
+        (pcs.length > 1 ? '<div class="ed-pcs">' + pcs.map(function (x, k) { return '<button type="button" data-pc="' + k + '" aria-pressed="' + (k === pi) + '">' + esc(pcName(x)) + '</button>'; }).join('') + '</div>' : '') + '</div>';
+    }
+    html += '<div class="tabbody">' + (pc.html ? '<div class="box fields">' + pc.html + '</div>' : '') + '</div>';
+    if (E.res && !desk()) { html += '<p class="meta-line">' + E.res.parts.filter(function (x) { return x.cut; }).length + ' ' + esc(t('parts')) + '</p>'; }
+    E.pcs = pcs.map(pcName); E.pi = pi;
+    renderSecMenu(tabs, tab, pcs, pi, p);
+    renderChecks();
     body.innerHTML = html;
     body.scrollTop = scrollY;
     body.querySelectorAll('[data-qty]').forEach(function (b) {
@@ -2511,9 +2572,8 @@
     });
     E.tabs = tabs.map(function (x) { return x[0]; });
     E.tab = tab[0];
-    var nav = body.querySelector('.etabs'), on = nav && nav.querySelector('[aria-selected="true"]');
-    if (on) { nav.scrollTo({ left: Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2), behavior: 'instant' }); }
     fillDimChips(p);
+    if (desk()) { requestAnimationFrame(fitWide); }
     dockState();
     wireEditBody(body);
     var nh = document.getElementById('nkHost');
@@ -2528,6 +2588,113 @@
   }
 
   // The settings of a tab as html; a group title with nothing under it is left out.
+  // A section's settings split into parts at its group titles: [{ title (null = General), html }].
+  // The first part may start with some html of its own (Module: name and sizes; Layout: its editor).
+  function tabPieces(tab, p, lead) {
+    var out = [{ title: null, html: lead || '' }], cur = out[0];
+    tab[2].forEach(function (sec) {
+      sectionDefs(sec).forEach(function (d) {
+        var h = fieldHtml(d, p);
+        if (!h) { return; }
+        if (d[0] === '#') { cur = { title: plT(d[1]), html: '' }; out.push(cur); } else { cur.html += h; }   // titles in the plugin's words (Back → Respaldo)
+      });
+    });
+    return out.filter(function (x) { return x.html; });
+  }
+  // One line under each section's name in the menu.
+  function optText(key, v) {
+    var d = null;
+    Object.keys(F().SECTIONS).forEach(function (s) { F().SECTIONS[s].forEach(function (x) { if (x[0] === key && x[2] === 'sel') { d = x; } }); });
+    var o = d && d[3].find(function (c) { return String(c[0]) === String(v); });
+    return o ? t(o[1]) : '';
+  }
+  function secSummary(id, p) {
+    if (id === 'module') { return [p.name, L(p.width) + ' × ' + L(p.height) + ' × ' + L(p.depth)].filter(Boolean).join(' · '); }
+    if (id === 'box') { return [optText('construction', p.construction), L(p.t) + ' ' + U()].filter(Boolean).join(' · '); }
+    if (id === 'layout') {
+      if (p.layout_mode === 'nooks') { return t('NOOKS'); }
+      var c = (p.columns || []).length, r = (p.columns || []).reduce(function (m, x) { return Math.max(m, (x.rows || []).length); }, 0);
+      return c + ' ' + t(c === 1 ? 'column' : 'columns') + ' · ' + r + ' ' + t(r === 1 ? 'row' : 'rows');
+    }
+    if (id === 'fronts') { return [optText('overlay', p.overlay), optText('front_style', p.front_style)].filter(Boolean).join(' · '); }
+    if (id === 'drawers') { return optText('drawer_system', p.drawer_system); }
+    if (id === 'materials') { return p.mat_carcass || ''; }
+    return '';
+  }
+  // computer, two settings a line: a list whose longest choice (or a name) would be cut off takes the whole line
+  var fitCv = null;
+  function fitWide() {
+    document.querySelectorAll('#editBody .box.fields > .frow-f').forEach(function (r) {
+      r.classList.remove('wide');
+      var sel = r.querySelector('select'), lb = r.querySelector('.flbl'), over = !!(lb && lb.scrollWidth > lb.clientWidth + 1);
+      if (!over && sel) {
+        fitCv = fitCv || document.createElement('canvas');
+        var cs = getComputedStyle(sel), c = fitCv.getContext('2d'), w = 0;
+        c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        Array.prototype.forEach.call(sel.options, function (o) { w = Math.max(w, c.measureText(o.textContent).width); });
+        over = w + 44 > sel.clientWidth;
+      }
+      if (over) { r.classList.add('wide'); }
+    });
+  }
+  // computer: the slim menu — the sections, the open one showing its parts
+  function renderSecMenu(tabs, tab, pcs, pi, p) {
+    var m = $('#edMenu');
+    if (!m) { return; }
+    m.innerHTML = tabs.map(function (x) {
+      var on = x[0] === tab[0];
+      return '<button type="button" class="ed-mi' + (on ? ' on' : '') + '" data-sec="' + x[0] + '"><b>' + esc(t(x[1])) + '</b><small>' + esc(secSummary(x[0], p)) + '</small></button>' +
+        (on && pcs.length > 1 ? pcs.map(function (y, k) {
+          return '<button type="button" class="ed-sub' + (k === pi ? ' on' : '') + '" data-pc="' + k + '">' + esc(y.title || t('General')) + '</button>';
+        }).join('') : '');
+    }).join('');
+  }
+  // computer: Checks, Parts and Hardware beside the settings
+  function renderChecks() {
+    var c = $('#edChecks');
+    if (!c) { return; }
+    var r = E.res, h = '<h4>' + esc(t('Checks')) + '</h4>';
+    if (E.error) { h += '<div class="ck"><i class="ck-fail"></i><span>' + esc(E.error) + '</span></div>'; }
+    else if (r && r.warnings && r.warnings.length) { h += r.warnings.map(function (w) { return '<div class="ck"><i class="ck-warn"></i><span>' + esc(w) + '</span></div>'; }).join(''); }
+    else { h += '<div class="ck"><i class="ck-ok"></i><span><b>' + esc(t('No warnings')) + '</b><small>' + esc(t('The module builds with these settings.')) + '</small></span></div>'; }
+    if (r && r.part_counts && r.part_counts.length) {
+      h += '<h4>' + esc(t('Pieces')) + '</h4>' + r.part_counts.map(function (x) { return '<p><span>' + esc(x[0]) + '</span><em>× ' + x[1] + '</em></p>'; }).join('');
+    }
+    if (r && r.hardware_l && r.hardware_l.length) {
+      h += '<h4>' + esc(t('Hardware')) + '</h4>' + r.hardware_l.map(function (x) { return '<p><span>' + esc(x[0]) + '</span><em>× ' + x[1] + '</em></p>'; }).join('');
+    }
+    c.innerHTML = h;
+  }
+  // phone: every section with its parts, in a sheet from the bottom
+  function openSecSheet() {
+    var old = $('#secSheet'); if (old) { old.remove(); }
+    var p = E.params;
+    var tabs = E.tabs.map(function (id) { return TABS.find(function (x) { return x[0] === id; }); });
+    var w = document.createElement('div');
+    w.className = 'sec-sheet'; w.id = 'secSheet';
+    w.innerHTML = '<div class="ss-box"><div class="ss-h"><b>' + esc(t('Sections')) + '</b><button type="button" class="icon-btn" data-ssclose="1" aria-label="' + esc(t('Close')) + '">✕</button></div>' +
+      tabs.map(function (x) {
+        var pcs = tabPieces(x, p, x[0] === 'module' ? '-' : x[0] === 'layout' ? '-' : '');
+        return '<button type="button" class="ed-mi' + (x[0] === E.tab ? ' on' : '') + '" data-sec="' + x[0] + '"><b>' + esc(t(x[1])) + '</b><small>' + esc(secSummary(x[0], p)) + '</small></button>' +
+          (pcs.length > 1 ? pcs.map(function (y, k) {
+            return '<button type="button" class="ed-sub' + (x[0] === E.tab && k === E.pi ? ' on' : '') + '" data-sec="' + x[0] + '" data-pc="' + k + '">' + esc(y.title || t('General')) + '</button>';
+          }).join('') : '');
+      }).join('') + '</div>';
+    document.body.appendChild(w);
+    w.onclick = function (e) {
+      if (e.target === w || e.target.closest('[data-ssclose]')) { w.remove(); return; }
+      var b = e.target.closest('[data-sec]');
+      if (!b) { return; }
+      w.remove();
+      goSec(b.getAttribute('data-sec'), b.hasAttribute('data-pc') ? Number(b.getAttribute('data-pc')) : null);
+    };
+  }
+  function goSec(id, pc) {
+    if (id && id !== E.tab) { editTab = id; save('panelpro.web.tab', id); }
+    if (pc != null) { PIECE[editTab] = pc; save('panelpro.web.pieces', PIECE); }
+    renderEditBody();
+    $('#editBody').scrollTop = 0;
+  }
   function tabFields(tab, p) {
     var parts = [];
     tab[2].forEach(function (sec) { sectionDefs(sec).forEach(function (d) { var h = fieldHtml(d, p); if (h) { parts.push([d[0] === '#', h]); } }); });
@@ -2591,7 +2758,9 @@
         }
         return;
       }
-      if ((a = b.getAttribute('data-tab'))) { editTab = a; save('panelpro.web.tab', a); renderEditBody(); $('#editBody').scrollTop = 0; return; }
+      if ((a = b.getAttribute('data-tab'))) { goSec(a, null); return; }
+      if (b.hasAttribute('data-secsheet')) { openSecSheet(); return; }
+      if (b.hasAttribute('data-pc') && !b.closest('#nkHost')) { goSec(null, Number(b.getAttribute('data-pc'))); return; }
       if ((a = b.getAttribute('data-lm'))) {
         if (a === 'nooks') { p.layout_mode = 'nooks'; if (!p.nooks && window.PPNooks) { p.nooks = window.PPNooks.fromColumns(p.columns); } } else { delete p.layout_mode; }
         nkSel = null; changed(false); return;

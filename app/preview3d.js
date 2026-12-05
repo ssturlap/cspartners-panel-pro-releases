@@ -188,7 +188,7 @@
     if (p.role === 'drawer') { return 'drawer'; }
     if (p.role === 'frame') { return 'frame'; }
     if (p.role === 'shelf' || /shelf/i.test(n)) { return 'shelf'; }
-    if (/^(Bottom|Top|Front stretcher|Rear stretcher|Plinth rail)$/.test(n)) { return 'hz'; }
+    if (/^(Bottom|Top|Front stretcher|Rear stretcher|Plinth rail|Kick frame side)$/.test(n)) { return 'hz'; }
     return 'side';
   }
   function diagClass(p) { var k = diagKey(p); return k ? [k, DIAG[k][0], DIAG[k][1]] : null; }
