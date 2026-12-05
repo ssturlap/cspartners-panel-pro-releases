@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.87';
-  var BUILD = 'fed9c62278';
+  var VERSION = '0.3.88';
+  var BUILD = 'cdfee62780';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -82,7 +82,7 @@
   };
   var lang = 'en';
   function t(s) {
-    if (lang !== 'es') { return s; }
+    if (lang !== 'es') { return typeof s === 'string' ? s.replace(/\|[a-z]+$/, '') : s; }
     if (ES[s]) { return ES[s]; }
     return window.I18N ? window.I18N.t(s) : s;
   }
@@ -1847,7 +1847,7 @@
       var g = (window.PPCloud.gallery.cached('modules') || []).find(function (x) { return x.id === key.slice(4); });
       return Engine.call('normalize', { params: g ? JSON.parse(g.params) : {} });
     }
-    var pp = Engine.call('preset', { key: key });
+    var pp = Engine.call('preset', { key: key, lang: lang });
     // the material list's default material starts every new module (its carcass; parts set "same" follow)
     var dm = window.PPMaterials && window.PPMaterials.defaultMaterial && window.PPMaterials.defaultMaterial();
     if (dm && !pp.panel) { pp.mat_carcass = dm; pp = Engine.call('normalize', { params: pp }); }

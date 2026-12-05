@@ -1,21 +1,23 @@
 {
-  "version": "0.3.87",
-  "date": "2026-12-02",
-  "title": "New look: the CSPartners design",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.87.rbz",
+  "version": "0.3.88",
+  "date": "2026-12-04",
+  "title": "Tidier Configurator, catalog question, auto-shrink",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.88.rbz",
   "notes": [
-    "The Configurator is now a wide window in three columns: the settings on the left, a large live preview in the middle and Checks & Parts on the right.…",
-    "The settings are collapsible sections (Module, Box, Layout, Fronts, Drawers, Materials) instead of tabs: click a title to open or close it; PanelPro…",
-    "Checks: the builder's warnings with a coloured dot (green when there is nothing to fix). Parts: how many of each panel and the hardware. Chips over the…",
-    "Light header and blue accent in every window (Composition, Panels for selection, palette, What's new), the same as the other CSPartners plugins. PanelPro…",
-    "PanelPro Web: slide a module left in a project to delete it; How many sets copies of a module for the cut list, the manual and the estimate."
+    "Fields sit two per line only when both fit: a field whose name or longest choice would be cut off takes the whole line, so nothing is clipped or wrapped and…",
+    "Saving to your catalog moved out of the Module section: after you place or apply a module you changed, PanelPro asks \"Would you like to add this module to…",
+    "Clicking into the model shrinks the Configurator to a bar with the module's name; clicking the bar opens it again. Settings › Configurator › \"Shrink to a…",
+    "Spanish and English are no longer mixed: the Parts and Hardware lists, the material rows, new module names (e.g. \"Bajo gavetas\") and the decorative panels…",
+    "Hinge mounting plates are no longer listed: they always come with the hinges.",
+    "Kitchen — Base corner (blind) now starts as a door only (no drawer above). The module library pictures use the same colours as the preview."
   ],
-  "title_es": "Nuevo diseño: el estilo CSPartners",
+  "title_es": "Configurador más ordenado, pregunta del catálogo, reducir sola",
   "notes_es": [
-    "El Configurador es ahora una ventana ancha en tres columnas: los ajustes a la izquierda, una vista previa grande en el centro y Comprobaciones y Piezas a la…",
-    "Los ajustes son secciones plegables (Módulo, Caja, Distribución, Frentes, Gavetas, Materiales) en lugar de pestañas: haga clic en un título para abrirla o…",
-    "Comprobaciones: los avisos del módulo con un punto de color (verde cuando no hay nada que corregir). Piezas: cuántas hay de cada tablero y los herrajes. Las…",
-    "Barra superior clara y color azul en todas las ventanas (Composición, Paneles para la selección, paleta, Novedades), igual que los demás plugins CSPartners.…",
-    "PanelPro Web: deslice un módulo a la izquierda en un proyecto para eliminarlo; Cantidad pone copias de un módulo en la lista de corte, el manual y el…"
+    "Los campos van de dos en dos solo cuando ambos caben: un campo cuyo nombre u opción más larga quedaría cortado ocupa toda la línea, así nada se corta ni se…",
+    "Guardar en su catálogo salió de la sección Módulo: después de colocar o aplicar un módulo que cambió, PanelPro pregunta \"¿Quiere agregar este módulo a su…",
+    "Al hacer clic en el modelo el Configurador se reduce a una barra con el nombre del módulo; al hacer clic en la barra se abre de nuevo. Ajustes ›…",
+    "El español y el inglés ya no se mezclan: las listas de Piezas y Herrajes, las filas de materiales, los nombres de los módulos nuevos (p. ej. \"Bajo gavetas\")…",
+    "Las bases de bisagra ya no se listan: siempre vienen con las bisagras.",
+    "Cocina — Bajo esquinero (ciego) empieza ahora solo con puerta (sin gaveta arriba). Las imágenes de la biblioteca de módulos usan los mismos colores que la…"
   ]
 }

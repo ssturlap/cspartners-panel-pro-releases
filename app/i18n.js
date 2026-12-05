@@ -101,7 +101,7 @@
     'Construction type': 'Tipo de construcción', 'Frameless (European)': 'Sin marco (europeo)', 'Face frame': 'Marco frontal',
     'Carcass joint': 'Construcción de la caja', 'Bottom under sides': 'Piso bajo los costados',
     'Top & bottom over sides': 'Techo y piso sobre los costados', 'Panel thickness': 'Espesor del tablero', 'Back': 'Respaldo',
-    'Back panel (respaldo)': 'Respaldo', 'Set in (between sides)': 'Embutido (entre costados)', 'Applied to rear': 'Aplicado atrás',
+    'Back panel (respaldo)': 'Respaldo', 'Back panel|back': 'Respaldo', 'Set in (between sides)': 'Embutido (entre costados)', 'Applied to rear': 'Aplicado atrás',
     'Slotted into grooves': 'En ranuras', 'Same thickness as carcass panels': 'Mismo espesor que la caja', 'Back thickness': 'Espesor del respaldo',
     'Back recess from rear edge': 'Retiro del respaldo desde atrás', 'Groove depth': 'Profundidad de ranura',
     'Groove width (thicker backs get a rebated tongue)': 'Ancho de ranura (respaldos más gruesos llevan lengüeta)',
@@ -209,6 +209,12 @@
     'No CSPARTNERS PANEL PRO modules in this model yet.': 'Aún no hay módulos CSPARTNERS PANEL PRO en este modelo.',
     'Select one or more modules first (or use Whole model).': 'Seleccione uno o más módulos (o use Todo el modelo).',
     // wide Configurator: checks / parts column and summary chips
+    'My catalog': 'Mi catálogo', 'Ask to add a module to my catalog after placing or applying it': 'Preguntar si agregar un módulo a mi catálogo después de colocarlo o aplicarlo',
+    'Nothing in your catalog yet: after placing or applying a module you are asked whether to add it.': 'Su catálogo está vacío: después de colocar o aplicar un módulo se le pregunta si quiere agregarlo.',
+    'Delete from your catalog?': '¿Eliminar de su catálogo?', 'Would you like to add this module to your catalog?': '¿Quiere agregar este módulo a su catálogo?',
+    'Shrink to a bar when I click in the model': 'Reducir a una barra al hacer clic en el modelo',
+    'Right|deco': 'Derecho', 'Left|deco': 'Izquierdo', 'Top|deco': 'Tapa', 'Back|deco': 'Trasero',
+    'Replace': 'Reemplazar', 'Don’t ask me again': 'No volver a preguntar', 'Not now': 'Ahora no', 'Add to catalog': 'Agregar al catálogo',
     'Checks': 'Comprobaciones', 'No warnings': 'Sin avisos', 'The module builds with these settings.': 'El módulo se construye con estos ajustes.',
     'door': 'puerta', 'doors': 'puertas', 'drawer': 'gaveta', 'drawers': 'gavetas',
     'Code': 'Código', 'Panel': 'Pieza', 'Hardware': 'Herrajes', 'Item': 'Artículo', 'Edge banding': 'Canto', 'Material': 'Material',
@@ -394,7 +400,8 @@
   };
 
   var I = { lang: 'en' };
-  I.t = function (s) { return I.lang === 'es' && s in ES ? ES[s] : s; };
+  // A key may carry a context after '|' ('Top|deco') when one English word needs two translations.
+  I.t = function (s) { return I.lang === 'es' && s in ES ? ES[s] : (typeof s === 'string' ? s.replace(/\|[a-z]+$/, '') : s); };
 
   var orig = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
   function remember(node, key, val) {
