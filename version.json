@@ -1,13 +1,13 @@
 {
-  "version": "0.3.96",
+  "version": "0.3.97",
   "date": "2026-12-04",
-  "title": "Toolbar icons in the new colours",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.96.rbz",
+  "title": "Panel thickness quick picks",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.97.rbz",
   "notes": [
-    "The toolbar and menu icons use the CSPartners colours: dark lines with the blue accent instead of brown."
+    "Box › Construction › Panel thickness: quick picks 18 · 38 · your own size. Everything set to follow the panel thickness changes with it."
   ],
-  "title_es": "Íconos de la barra con los nuevos colores",
+  "title_es": "Espesor del tablero con botones rápidos",
   "notes_es": [
-    "Los íconos de la barra de herramientas y de los menús usan los colores CSPartners: líneas oscuras con el azul de acento en lugar del marrón."
+    "Caja › Construcción › Espesor del tablero: botones 18 · 38 · su propia medida. Todo lo que sigue el espesor del tablero cambia con él."
   ]
 }
