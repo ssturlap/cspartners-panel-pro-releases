@@ -1,17 +1,17 @@
 {
-  "version": "0.3.90",
+  "version": "0.3.91",
   "date": "2026-12-04",
-  "title": "The library hides itself",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.90.rbz",
+  "title": "Settings under the preview",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.91.rbz",
   "notes": [
-    "The library (modules and materials) folds into a narrow Library tab on the Configurator's left edge. Click the tab (or ▦ / the materials button) and it…",
-    "The pin at the top of the library keeps it open beside the Configurator (the window grows, as before); click it again to let it hide itself.",
-    "Fixed: Materials › Board library › Refresh did nothing (it refreshed the module library instead)."
+    "Wide window: a slim menu on the left lists the sections (Module, Box, Layout, Fronts, Drawers, Materials), each with a one-line summary; the selected one is…",
+    "The settings of the selected part show under the preview, three to a line. Drag the bar between the preview and the settings to share the space…",
+    "Snapped to the screen edge (narrow), the Configurator keeps its one column with tabs."
   ],
-  "title_es": "La biblioteca se oculta sola",
+  "title_es": "Ajustes debajo de la vista previa",
   "notes_es": [
-    "La biblioteca (módulos y materiales) se pliega en una pestaña estrecha \"Biblioteca\" en el borde izquierdo del Configurador. Haga clic en la pestaña (o en ▦…",
-    "El alfiler arriba de la biblioteca la mantiene abierta junto al Configurador (la ventana se ensancha, como antes); haga clic otra vez para que se oculte sola.",
-    "Corregido: Materiales › Biblioteca de tableros › Actualizar no hacía nada (actualizaba la biblioteca de módulos)."
+    "Ventana ancha: un menú estrecho a la izquierda muestra las secciones (Módulo, Caja, Distribución, Frentes, Gavetas, Materiales), cada una con un resumen de…",
+    "Los ajustes de la parte seleccionada aparecen debajo de la vista previa, de tres en tres. Arrastre la barra entre la vista previa y los ajustes para…",
+    "Pegado al borde de la pantalla (estrecho), el Configurador mantiene su columna única con pestañas."
   ]
 }
