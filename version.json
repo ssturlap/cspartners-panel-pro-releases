@@ -1,15 +1,13 @@
 {
-  "version": "0.3.100",
+  "version": "0.3.101",
   "date": "2026-12-04",
-  "title": "PanelPro Web: full width editor",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.100.rbz",
+  "title": "Navy and gold again",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.101.rbz",
   "notes": [
-    "PanelPro Web on a computer: the module editor's settings use the whole width under the 3D view, also on very wide screens, and the Save button sits centred.",
-    "PanelPro Web: the welcome banner on the start page has its coloured background again."
+    "The plugin and PanelPro Web are back to the navy and gold colours: a navy header (plugin) and side bar (web), gold for the main action (Place new, Save) and…"
   ],
-  "title_es": "PanelPro Web: editor a todo lo ancho",
+  "title_es": "De nuevo azul marino y dorado",
   "notes_es": [
-    "PanelPro Web en la computadora: los ajustes del editor de módulos usan todo el ancho bajo la vista 3D, también en pantallas muy anchas, y el botón Guardar…",
-    "PanelPro Web: el cartel de bienvenida del inicio vuelve a tener su fondo de color."
+    "El plugin y PanelPro Web vuelven a los colores azul marino y dorado: barra superior (plugin) y menú lateral (web) azul marino, dorado para la acción…"
   ]
 }
