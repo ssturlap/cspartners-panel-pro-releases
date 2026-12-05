@@ -214,6 +214,8 @@
     'Delete from your catalog?': '¿Eliminar de su catálogo?', 'Would you like to add this module to your catalog?': '¿Quiere agregar este módulo a su catálogo?',
     'Shrink to a bar when I click in the model': 'Reducir a una barra al hacer clic en el modelo',
     'Right|deco': 'Derecho', 'Left|deco': 'Izquierdo', 'Top|deco': 'Tapa', 'Back|deco': 'Trasero',
+    'Column': 'Columna', 'Row': 'Fila', 'Kneehole': 'Hueco', 'L|hinge': 'Izq.', 'R|hinge': 'Der.', 'T|hinge': 'Arriba', 'B|hinge': 'Abajo',
+    'Hinge on the left': 'Bisagra a la izquierda', 'Hinge on the right': 'Bisagra a la derecha', 'Lift-up (hinged at the top)': 'Elevable (bisagra arriba)', 'Drop-down flap (hinged at the bottom)': 'Abatible (bisagra abajo)',
     'Replace': 'Reemplazar', 'Don’t ask me again': 'No volver a preguntar', 'Not now': 'Ahora no', 'Add to catalog': 'Agregar al catálogo',
     'Checks': 'Comprobaciones', 'No warnings': 'Sin avisos', 'The module builds with these settings.': 'El módulo se construye con estos ajustes.',
     'door': 'puerta', 'doors': 'puertas', 'drawer': 'gaveta', 'drawers': 'gavetas',
@@ -396,7 +398,7 @@
     hint_mats: 'Elija de la lista (▾), use el cuentagotas y haga clic en cualquier cara o pieza del modelo, o seleccione un material en el panel Materiales de SketchUp (biblioteca incluida) y pulse <b>Usar actual</b>. Luego <b>Aplicar a selección</b>. Un nombre que no esté en el modelo se crea con un color liso. Las piezas pintadas a mano conservan su pintura hasta que cambie aquí el material de esa pieza.',
     hint_tags: 'Las piezas están en etiquetas (PanelPro Carcass, PanelPro Fronts, PanelPro Drawers…) para ocultarlas en el modelo:',
     hint_motion: 'Estos ángulos se usan en la vista previa (botones Abrir, o clic en una puerta o gaveta en 3D) y en el modelo (herramienta abrir/cerrar de la barra, o clic derecho en un módulo › CSPARTNERS PANEL PRO). La bisagra de cada fila puede ser L, R, Top (elevable) o Abajo (abatible) en la pestaña Distribución.',
-    hint_layout: 'Las columnas van de izquierda → derecha y las filas de arriba → abajo. Las medidas son anchos interiores libres (columnas) y secciones de frente (filas); deje <b>auto</b> para repartir lo que queda.'
+    hint_layout: 'Toque una fila en el dibujo para configurarla. Las columnas van de izquierda → derecha y las filas de arriba → abajo. Las medidas son anchos interiores libres (columnas) y secciones de frente (filas); deje <b>auto</b> para repartir lo que queda.'
   };
 
   var I = { lang: 'en' };

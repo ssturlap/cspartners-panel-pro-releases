@@ -1,23 +1,15 @@
 {
-  "version": "0.3.88",
+  "version": "0.3.89",
   "date": "2026-12-04",
-  "title": "Tidier Configurator, catalog question, auto-shrink",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.88.rbz",
+  "title": "Layout tab: tap the drawing",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.89.rbz",
   "notes": [
-    "Fields sit two per line only when both fit: a field whose name or longest choice would be cut off takes the whole line, so nothing is clipped or wrapped and…",
-    "Saving to your catalog moved out of the Module section: after you place or apply a module you changed, PanelPro asks \"Would you like to add this module to…",
-    "Clicking into the model shrinks the Configurator to a bar with the module's name; clicking the bar opens it again. Settings › Configurator › \"Shrink to a…",
-    "Spanish and English are no longer mixed: the Parts and Hardware lists, the material rows, new module names (e.g. \"Bajo gavetas\") and the decorative panels…",
-    "Hinge mounting plates are no longer listed: they always come with the hinges.",
-    "Kitchen — Base corner (blind) now starts as a door only (no drawer above). The module library pictures use the same colours as the preview."
+    "Layout tab (Columns and rows): a front drawing of the module sits on the left — columns side by side, rows stacked, each with its front and size. Tap a row…",
+    "Nothing is cut off any more: each setting has its own full-width line."
   ],
-  "title_es": "Configurador más ordenado, pregunta del catálogo, reducir sola",
+  "title_es": "Pestaña Distribución: toque el dibujo",
   "notes_es": [
-    "Los campos van de dos en dos solo cuando ambos caben: un campo cuyo nombre u opción más larga quedaría cortado ocupa toda la línea, así nada se corta ni se…",
-    "Guardar en su catálogo salió de la sección Módulo: después de colocar o aplicar un módulo que cambió, PanelPro pregunta \"¿Quiere agregar este módulo a su…",
-    "Al hacer clic en el modelo el Configurador se reduce a una barra con el nombre del módulo; al hacer clic en la barra se abre de nuevo. Ajustes ›…",
-    "El español y el inglés ya no se mezclan: las listas de Piezas y Herrajes, las filas de materiales, los nombres de los módulos nuevos (p. ej. \"Bajo gavetas\")…",
-    "Las bases de bisagra ya no se listan: siempre vienen con las bisagras.",
-    "Cocina — Bajo esquinero (ciego) empieza ahora solo con puerta (sin gaveta arriba). Las imágenes de la biblioteca de módulos usan los mismos colores que la…"
+    "Pestaña Distribución (Columnas y filas): a la izquierda hay un dibujo del frente del módulo — columnas lado a lado, filas una sobre otra, cada una con su…",
+    "Ya nada queda cortado: cada ajuste tiene su propia línea a todo lo ancho."
   ]
 }

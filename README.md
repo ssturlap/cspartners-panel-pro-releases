@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.88** — Tidier Configurator, catalog question, auto-shrink  
-Download [cspartners_panel_pro_0.3.88.rbz](releases/cspartners_panel_pro_0.3.88.rbz) and install it in SketchUp:
+**Latest: 0.3.89** — Layout tab: tap the drawing  
+Download [cspartners_panel_pro_0.3.89.rbz](releases/cspartners_panel_pro_0.3.89.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.89 | [cspartners_panel_pro_0.3.89.rbz](releases/cspartners_panel_pro_0.3.89.rbz) |
 | 0.3.88 | [cspartners_panel_pro_0.3.88.rbz](releases/cspartners_panel_pro_0.3.88.rbz) |
 | 0.3.87 | [cspartners_panel_pro_0.3.87.rbz](releases/cspartners_panel_pro_0.3.87.rbz) |
 | 0.3.86 | [cspartners_panel_pro_0.3.86.rbz](releases/cspartners_panel_pro_0.3.86.rbz) |
