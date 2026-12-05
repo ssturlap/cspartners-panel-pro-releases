@@ -1,13 +1,15 @@
 {
-  "version": "0.3.94",
+  "version": "0.3.95",
   "date": "2026-12-04",
-  "title": "Thickness quick picks",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.94.rbz",
+  "title": "Settings that stay in place",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.95.rbz",
   "notes": [
-    "Configurator: the \"Same as panel thickness\" ticks (back, fronts, decorative top and side panels, crown, face frame, drawer boxes) are now one line of quick…"
+    "Configurator: ticking an option no longer moves the other settings. A setting that does not apply right now shows greyed in its place instead of going away…",
+    "Box › Decorative panels in fixed lines: Right · Left · Top · Back; the side panel thickness and \"Add to the width\"; then one line per edge — Front (flush…"
   ],
-  "title_es": "Espesores con botones rápidos",
+  "title_es": "Ajustes que no se mueven",
   "notes_es": [
-    "Configurador: las casillas \"Igual al espesor del tablero\" (respaldo, frentes, tapa y paneles decorativos, corona, marco frontal, cajas de gaveta) son ahora…"
+    "Configurador: marcar una opción ya no mueve los demás ajustes. Un ajuste que no aplica en ese momento se ve en gris en su lugar en vez de desaparecer…",
+    "Caja › Paneles decorativos en líneas fijas: Derecho · Izquierdo · Tapa · Trasero; el espesor de los costados y \"Sumar al ancho\"; luego una línea por borde —…"
   ]
 }

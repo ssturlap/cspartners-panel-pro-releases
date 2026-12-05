@@ -118,7 +118,7 @@
     },
     // Decorative panels: carcass (the module size) and overall (bbox [[min],[max]] from the last build).
     deco: function (p, ctx) {
-      if (!F.DECO(p)) { return ''; }
+      if (!F.DECO(p) && !ctx.always) { return ''; }
       var es = ctx.es, show = ctx.show;
       var n = (p.skin_l ? 1 : 0) + (p.skin_r ? 1 : 0), st = n * F.skinT(p);
       var cw = p.skin_add ? p.width : p.width - st;
