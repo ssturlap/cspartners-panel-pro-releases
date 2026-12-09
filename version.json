@@ -1,13 +1,23 @@
 {
-  "version": "0.3.102",
-  "date": "2026-12-04",
-  "title": "PanelPro Web on phones: no drag bar",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.102.rbz",
+  "version": "0.3.103",
+  "date": "2026-12-09",
+  "title": "New desk: desktop, back panel and two pedestals you edit one by one",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.103.rbz",
   "notes": [
-    "PanelPro Web on a phone: the drag bar under the 3D view is gone; the view keeps its size and the settings scroll under it. On a computer the bar stays."
+    "Furniture — Desk with pedestals replaces the old desk preset. The desk is a desktop, a back panel on the client side and a left and a right side; each side…",
+    "The menu now starts with DESK (Module, Desk) and then LEFT PEDESTAL and RIGHT PEDESTAL, each with its own Box, Layout, Fronts, Drawers and Materials:…",
+    "The desk’s width, height and depth are edited as a unit. Pedestals keep their widths and the kneehole takes the difference (a warning under 600 mm).…",
+    "Desktop: overhangs on all four sides; one board (18 / 25 / 36 / 38) or double — two full boards, or one board with strips under the edges (Desktop strip). A…",
+    "Back panel: full width behind the pedestals or between them, its height under the desktop or down to the floor, flush or set in from the back.",
+    "Desks drawn with the old preset keep working. Same in PanelPro Web, on the computer and the phone."
   ],
-  "title_es": "PanelPro Web en el teléfono: sin barra para arrastrar",
+  "title_es": "Nuevo escritorio: tapa, panel trasero y dos pedestales que se editan uno por uno",
   "notes_es": [
-    "PanelPro Web en el teléfono: ya no hay barra para arrastrar bajo la vista 3D; la vista mantiene su tamaño y los ajustes se desplazan debajo. En la…"
+    "Mobiliario — Escritorio con pedestales reemplaza el escritorio anterior. El escritorio es una tapa, un panel trasero del lado del cliente y un lado…",
+    "El menú empieza ahora con ESCRITORIO (Módulo, Escritorio) y luego PEDESTAL IZQUIERDO y PEDESTAL DERECHO, cada uno con su Caja, Distribución, Frentes,…",
+    "El ancho, alto y fondo del escritorio se editan como un conjunto. Los pedestales mantienen su ancho y el hueco para las piernas toma la diferencia (aviso…",
+    "Tapa: vuelos en los cuatro lados; un tablero (18 / 25 / 36 / 38) o doble — dos tableros completos, o un tablero con fajas bajo los bordes (Faja de tapa). La…",
+    "Panel trasero: a todo lo ancho detrás de los pedestales o entre ellos, con su altura bajo la tapa o hasta el piso, al ras o retirado desde atrás.",
+    "Los escritorios dibujados con el preset anterior siguen funcionando. Igual en PanelPro Web, en la computadora y en el teléfono."
   ]
 }

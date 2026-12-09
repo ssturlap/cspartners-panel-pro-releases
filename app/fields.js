@@ -14,7 +14,9 @@
   var BED = function (p) { return !!p.bed; };
   var NOTBED = function (p) { return !p.bed && !p.slab; };
   var SLAB = function (p) { return !!p.slab; };             // a loose stone piece (made by a composition)
-  var NOTSTONELESS = function (p) { return !p.bed && !p.panel && !p.slab; };   // modules that can carry a stone top
+  var NOTSTONELESS = function (p) { return !p.bed && !p.panel && !p.slab && !p.in_desk && !p.desk; };
+  var DESK = function (p) { return !!p.desk; };
+  var PEDOK = function (p) { return !p.in_desk; };   // not on a desk's pedestal (the desk sets it)   // modules that can carry a stone top
   var CROWN = function (p) { return !!p.crown && !p.bed && !p.panel && !p.slab; };
   var STONE = function (p) { return !!p.stone && !p.bed && !p.panel && !p.slab; };
 
@@ -69,10 +71,12 @@
     module: [
       ['name', 'Name', 'text'],
       ['width', 'Width', 'len', NOTBED],
-      ['inner_w', 'Inner width (between the sides)', 'len', NOTBED],
-      ['height', 'Height (carcass)', 'len', NOTBED],
-      ['depth', 'Depth (box, without fronts)', 'len', NOTBED],
-      ['elevation', 'Insert height above pick point', 'len', NOTBED],
+      ['inner_w', 'Inner width (between the sides)', 'len', function (p) { return NOTBED(p) && !p.desk; }],
+      ['height', 'Height (carcass)', 'len', function (p) { return NOTBED(p) && !p.desk && !p.in_desk; }],
+      ['height', 'Height (floor to the top of the desktop)', 'len', DESK],
+      ['depth', 'Depth (box, without fronts)', 'len', function (p) { return NOTBED(p) && !p.desk && !p.in_desk; }],
+      ['depth', 'Depth (desktop)', 'len', DESK],
+      ['elevation', 'Insert height above pick point', 'len', function (p) { return NOTBED(p) && !p.in_desk; }],
       // ---- beds: the size comes from the mattress; the height is floor → top of the mattress
       ['#', 'Bed', BED],
       ['bed_style', 'Style', 'cards', [
@@ -188,7 +192,7 @@
       ['deco_info', '', 'info', DECO],
       ['skin_r', 'Right|deco', 'bool'],
       ['skin_l', 'Left|deco', 'bool'],
-      ['add_top', 'Top|deco', 'bool'],
+      ['add_top', 'Top|deco', 'bool', PEDOK],
       ['skin_b', 'Back|deco', 'bool'],
       ['skin_t_same', 'Same as panel thickness', 'bool', SKINB],
       ['skin_t', 'Side panel thickness', 'len', function (p) { return SKINB(p) && !p.skin_t_same; }],
@@ -227,6 +231,33 @@
       ['stone_oh_back', 'Stone overhang — back', 'len', STONE]
     ],
     base: [],
+    // a desk: the desktop, the client-side back panel and what stands on each side
+    desk: [
+      ['#', 'Desktop'],
+      ['desk_top', 'Desktop', 'sel', [['single', 'One board'], ['double_full', 'Double: two full boards'], ['double_strips', 'Double: one board + strips under the edges']]],
+      ['desk_t', 'Board thickness', 'len'],
+      ['desk_strip_w', 'Strip width', 'len', function (p) { return p.desk_top === 'double_strips'; }],
+      ['desk_oh_front', 'Overhang — user side', 'len'],
+      ['desk_oh_back', 'Overhang — client side', 'len'],
+      ['desk_oh_left', 'Overhang — left', 'len', function (p) { return p.desk_l_kind !== 'cascade'; }],
+      ['desk_oh_right', 'Overhang — right', 'len', function (p) { return p.desk_r_kind !== 'cascade'; }],
+      ['#', 'Back panel (client side)'],
+      ['desk_back', 'Back panel (client side)', 'bool'],
+      ['desk_back_mode', 'Back panel', 'sel', [['full', 'Full width, behind the pedestals'], ['between', 'Between the pedestals']], function (p) { return p.desk_back; }],
+      ['desk_back_floor', 'Down to the floor', 'bool', function (p) { return p.desk_back; }],
+      ['desk_back_h', 'Height under the desktop', 'len', function (p) { return p.desk_back && !p.desk_back_floor; }],
+      ['desk_back_inset', 'Set in from the back', 'len', function (p) { return p.desk_back && p.desk_back_mode === 'between'; }],
+      ['#', 'Left side|desk'],
+      ['desk_l_kind', 'Left side|desk', 'sel', [['pedestal', 'Pedestal'], ['cascade', 'Cascade leg'], ['none', 'Nothing (wall or bracket)']]],
+      ['desk_l_pos', 'Position', 'sel', [['end', 'At the end'], ['left', 'Distance from the left edge'], ['right', 'Distance from the right edge'], ['center', 'Centred']], function (p) { return p.desk_l_kind === 'pedestal'; }],
+      ['desk_l_x', 'Distance', 'len', function (p) { return p.desk_l_kind === 'pedestal' && (p.desk_l_pos === 'left' || p.desk_l_pos === 'right'); }],
+      ['#', 'Right side|desk'],
+      ['desk_r_kind', 'Right side|desk', 'sel', [['pedestal', 'Pedestal'], ['cascade', 'Cascade leg'], ['none', 'Nothing (wall or bracket)']]],
+      ['desk_r_pos', 'Position', 'sel', [['end', 'At the end'], ['left', 'Distance from the left edge'], ['right', 'Distance from the right edge'], ['center', 'Centred']], function (p) { return p.desk_r_kind === 'pedestal'; }],
+      ['desk_r_x', 'Distance', 'len', function (p) { return p.desk_r_kind === 'pedestal' && (p.desk_r_pos === 'left' || p.desk_r_pos === 'right'); }],
+      ['#', 'Materials'],
+      ['mat_top', 'Desktop, back panel and legs', 'mat']
+    ],
     layout: [
       ['#', 'From your layout'],
       ['row_divider', 'Between rows', 'sel', [['none', 'Nothing (fronts only)'], ['fixed_shelf', 'Fixed shelf']], ctx(HAS.rows2)],
@@ -392,7 +423,7 @@
   // Numbers are mm; '1T' / '2T' follow the panel thickness (kept in <key>_mode).
   var PICKS = {
     stretcher_w: [50, 70, 100], rear_stretcher_w: [50, 70, 100], back_recess: [0, '1T', '2T'],
-    bx_gallery_back: [160, 192, 224, 256], kick_h: [70, 100, 150], kick_setback: ['1T', '2T', 50, 60], corner_clear: [50, 70]
+    desk_t: [18, 25, 36, 38], bx_gallery_back: [160, 192, 224, 256], kick_h: [70, 100, 150], kick_setback: ['1T', '2T', 50, 60], corner_clear: [50, 70]
   };
   var MODE_KEYS = { back_recess: 'back_recess_mode', kick_setback: 'kick_setback_mode' };
   function tMult(v) { return v === '1T' ? 1 : v === '2T' ? 2 : 0; }
