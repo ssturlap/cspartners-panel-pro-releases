@@ -371,6 +371,74 @@
     });
     return G;
   }
+  // ------------------------------------------------------------------ moving placed modules (PanelPro Web, computer)
+  // P3D.setGroupDrag(fn): a module (a place group) is dragged with the left button: along the
+  // floor, or up and down with Alt held. Its sides snap to the other modules' sides and to the
+  // floor. When let go: fn(key, { x, y, z, rz }). Off unless the app turns it on.
+  var PGcur = {}, groupDrag = null;
+  P3D.setGroupDrag = function (fn) { groupDrag = fn || null; };
+  function groupAt(ev) {
+    if (!groupDrag) { return null; }
+    var c = cam();
+    persp.lookAt(target);
+    if (useOrtho) { syncOrtho(); }
+    c.updateMatrixWorld();
+    root.updateMatrixWorld(true);
+    var rc = new T.Raycaster();
+    rc.setFromCamera(ndc(ev), c);
+    var hits = rc.intersectObjects(meshes(), false);
+    if (!hits.length) { return null; }
+    var o = hits[0].object;
+    while (o && o.parent !== root) { o = o.parent; }
+    if (!o) { return null; }
+    var key = Object.keys(PGcur).filter(function (k) { return PGcur[k] === o; })[0];
+    return key == null ? null : { key: key, g: o, hit: hits[0].point.clone() };
+  }
+  function rayOn(ev, plane) {
+    var c = cam(), rc = new T.Raycaster(), p = new T.Vector3();
+    c.updateMatrixWorld();
+    rc.setFromCamera(ndc(ev), c);
+    return rc.ray.intersectPlane(plane, p) ? p : null;
+  }
+  function gBox(g) { g.updateMatrixWorld(true); return new T.Box3().setFromObject(g); }
+  function startGroupDrag(gd, ev) {
+    gd.pos0 = gd.g.position.clone();
+    gd.box0 = gBox(gd.g);
+    gd.others = Object.keys(PGcur).filter(function (k) { return PGcur[k] !== gd.g; }).map(function (k) { return gBox(PGcur[k]); });
+    gd.floor = new T.Plane(new T.Vector3(0, 0, 1), -gd.hit.z);
+    var n = persp.position.clone().sub(target); n.z = 0;
+    if (n.lengthSq() < 1e-6) { n.set(0, -1, 0); }
+    gd.wall = new T.Plane().setFromNormalAndCoplanarPoint(n.normalize(), gd.hit);
+  }
+  function moveGroup(gd, ev) {
+    var up = !!ev.altKey, p = rayOn(ev, up ? gd.wall : gd.floor);
+    if (!p) { return; }
+    var d = p.sub(gd.hit), tol = 14 * worldPerPixel(), b = gd.box0;
+    if (up) { d.x = 0; d.y = 0; } else { d.z = 0; }
+    // snap: sides to the other modules' sides, the bottom to the floor or onto a module
+    function snap(a0, a1, axis, list) {
+      var best = null;
+      list.forEach(function (v) {
+        [[a0, v], [a1, v]].forEach(function (q) { var off = q[1] - q[0]; if (Math.abs(off) < tol && (best === null || Math.abs(off) < Math.abs(best))) { best = off; } });
+      });
+      return best;
+    }
+    if (!up) {
+      var xs = [], ys = [];
+      gd.others.forEach(function (o) { xs.push(o.min.x, o.max.x); ys.push(o.min.y, o.max.y); });
+      var sx = snap(b.min.x + d.x, b.max.x + d.x, 'x', xs), sy = snap(b.min.y + d.y, b.max.y + d.y, 'y', ys);
+      if (sx !== null) { d.x += sx; }
+      if (sy !== null) { d.y += sy; }
+    } else {
+      var zs = [0];
+      gd.others.forEach(function (o) { zs.push(o.min.z, o.max.z); });
+      var sz = snap(b.min.z + d.z, b.max.z + d.z, 'z', zs);
+      if (sz !== null) { d.z += sz; }
+    }
+    gd.g.position.set(Math.round((gd.pos0.x + d.x) * 10) / 10, Math.round((gd.pos0.y + d.y) * 10) / 10, Math.round((gd.pos0.z + d.z) * 10) / 10);
+    gd.moved = true;
+    dirty = true;
+  }
   P3D.update = function (parts, mats, movers, places) {
     if (!renderer) { return; }
     lastUpdate = [parts, mats, movers, places];
@@ -381,6 +449,7 @@
     root.children.slice().forEach(function (o) { root.remove(o); dispose(o); });
     bbox.makeEmpty();
     var old = MOV, PG = placeGroups(places, root);
+    PGcur = PG;
     MOV = {};
     (movers || []).forEach(function (d) {
       var g = new T.Group();
@@ -825,6 +894,10 @@
       if (e.button === 1) { mode = e.shiftKey ? 'pan' : 'orbit'; }
       else { mode = e.shiftKey ? 'pan' : leftTool; }
       drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, mode: mode, button: e.button };
+      if (e.button === 0 && !e.shiftKey && leftTool === 'orbit') {
+        var gd = groupAt(e);
+        if (gd) { drag.mode = 'group'; drag.gd = gd; startGroupDrag(gd, e); }
+      }
       el.focus();
     });
     // a left click without dragging opens / closes the door or drawer under the cursor
@@ -836,17 +909,25 @@
     });
     el.addEventListener('mousemove', function (e) {
       if (drag) { return; }
-      el.style.cursor = moverAt(e) ? 'pointer' : '';
+      el.style.cursor = moverAt(e) ? 'pointer' : groupAt(e) ? 'move' : '';
     });
     window.addEventListener('mousemove', function (e) {
       if (!drag) { return; }
       var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       drag.x = e.clientX; drag.y = e.clientY;
-      if (drag.mode === 'orbit') { orbit(dx, dy); }
+      if (drag.mode === 'group') { if (Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) > 4) { moveGroup(drag.gd, e); } }
+      else if (drag.mode === 'orbit') { orbit(dx, dy); }
       else if (drag.mode === 'pan') { pan(dx, dy); }
       else if (drag.mode === 'zoom') { zoom(Math.exp(dy * 0.006 * P3D.speed.zoom), null); }
     });
-    window.addEventListener('mouseup', function () { drag = null; });
+    window.addEventListener('mouseup', function () {
+      var gd = drag && drag.mode === 'group' ? drag.gd : null;
+      drag = null;
+      if (gd && gd.moved && groupDrag) {
+        var g = gd.g;
+        groupDrag(gd.key, { x: g.position.x, y: g.position.y, z: g.position.z, rz: T.MathUtils.radToDeg(g.rotation.z) });
+      }
+    });
     el.addEventListener('wheel', function (e) {
       e.preventDefault();
       var dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;

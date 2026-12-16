@@ -906,8 +906,27 @@
     });
     P3D.update(parts, A.matInfo, movers, places);
   }
+  // Computer: drag a module in the 3D view (along the floor; Alt: up and down)
+  function on3dDrag(key, pl) {
+    var it = (isAll() ? C.all : C.items).find(function (x) { return x.m.id === key; });
+    if (!it) { return; }
+    var r = function (v) { return Math.round(v * 10) / 10; };
+    if (isAll()) {
+      var rm = it.m.room || {};
+      it.m.room = { x: r(pl.x), y: r(pl.y), z: r(pl.z), rot: rm.rot != null ? rm.rot : Math.round(pl.rz) };
+      persist(); histPush(); shareKick();
+      C.refreshing = true; load(); C.refreshing = false;
+    } else {
+      it.m.pos.x = r(pl.x); it.m.pos.z = r(pl.z); setY(it, pl.y);
+      save();
+    }
+    C.sel = key;
+    if (!C.view) { fitBox(); }
+    redraw(false); panel();
+  }
   function draw3d(reset) {
     if (!A.has3d()) { return; }
+    P3D.setGroupDrag(window.PPDesk && window.PPDesk.on() ? on3dDrag : null);
     if (isAll()) { draw3dRoom(); if (reset) { P3D.reset('iso'); } return; }
     C.D = depthOf();
     var pp = placedParts();
@@ -941,6 +960,7 @@
     var it = C.items.find(function (x) { return x.m.id === C.sel; });
     if (!it) {
       box.innerHTML = '<p class="meta-line">' + esc(t(C.items.length ? 'Drag modules to arrange them: they snap to the floor, the wall, side by side and on top of each other. Switch the view (front, sides, back, top) to line them up. Tap one to type its position or turn it.' : C.site.modules.length ? 'This composition is empty. Add the modules to place here; the same module can go in many times.' : 'Add modules to the site first.')) + '</p>' +
+        (C.items.length && A.has3d() && window.PPDesk && window.PPDesk.on() ? '<p class="meta-line">' + esc(t('In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.')) + '</p>' : '') +
         (C.site.modules.length ? '<div class="crow cpick-btn"><button type="button" class="btn small primary" id="cAddM" style="flex:1">+ ' + esc(t('Add module')) + '</button></div>' : '');
       var ab = document.getElementById('cAddM');
       if (ab) { ab.onclick = addMenu; }

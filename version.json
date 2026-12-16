@@ -1,17 +1,15 @@
 {
-  "version": "0.3.112",
+  "version": "0.3.113",
   "date": "2026-12-16",
-  "title": "Plugin: the settings laid out like PanelPro Web",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.112.rbz",
+  "title": "PanelPro Web: move modules in the 3D view of a composition",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.113.rbz",
   "notes": [
-    "Wide window: the left column is gone. Above the settings: the module name (always there, type to rename), a desk's Desk | Left pedestal | Right pedestal,…",
-    "One setting a line, its name on the left and its control beside it.",
-    "Settings a tick brings (the back panel's placement and height, a decorative panel's edges…) sit under that tick, indented with a gold line."
+    "On a computer, in a composition's 3D view: drag a module to move it along the floor; hold Alt while dragging to raise or lower it. Its sides snap to the…",
+    "The move is saved like a move in 2D (Undo works) and the 2D views follow."
   ],
-  "title_es": "Plugin: los ajustes ordenados como en PanelPro Web",
+  "title_es": "PanelPro Web: mover módulos en la vista 3D de una composición",
   "notes_es": [
-    "Ventana ancha: ya no hay columna a la izquierda. Sobre los ajustes: el nombre del módulo (siempre visible, escriba para cambiarlo), en un escritorio…",
-    "Un ajuste por línea, el nombre a la izquierda y su control al lado.",
-    "Los ajustes que trae una casilla (ubicación y alto del panel trasero, bordes de un panel decorativo…) van debajo de esa casilla, con sangría y una línea dorada."
+    "En la computadora, en la vista 3D de una composición: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo.…",
+    "El movimiento se guarda como uno en 2D (Deshacer funciona) y las vistas 2D lo siguen."
   ]
 }
