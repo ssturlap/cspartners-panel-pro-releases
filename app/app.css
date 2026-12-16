@@ -1393,3 +1393,19 @@ body.desk .ed2 .edit-side .dock { position: relative; }
 .ed-units .ed-unit.on { background: var(--tape); border-color: var(--tape-deep); color: var(--tape-ink, #231d00); }
 /* a pedestal: its width is set here (the size chips on the view are the desk's) */
 body:not(.desk) .measure.ped { display: grid; }
+
+/* computer (0.3.107): no left menu — under the view, the phone's order laid out wide:
+   desk / pedestal, then the sections, then the parts of the open section */
+body.desk .edit-layout.ed2 { grid-template-columns: minmax(0, 1fr) 280px; grid-template-areas: "view side" "drag side" "form side"; }
+body.desk .ed-nav { position: sticky; top: 0; z-index: 3; background: var(--ground); margin: 0 -18px 8px; padding: 10px 18px 10px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+body.desk .ed-nav .ed-units { margin: 0; max-width: 620px; }
+.ed-secs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ed-secs button { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 14px; font: inherit; font-size: 12px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); cursor: pointer; }
+.ed-secs button:hover { border-color: var(--ink-2); }
+.ed-secs button[aria-pressed="true"] { background: #1d2a30; border-color: #1d2a30; color: #fff; }
+body.desk .ed-nav .ed-pcs { margin: 0; }
+body.desk .ed-nav .ed-pcs button { font-size: 13px; padding: 5px 12px; cursor: pointer; }
+/* the project's modules on the left again (with + Add module), the view and settings, checks */
+body.desk .edit-layout.ed2 { grid-template-columns: 240px minmax(0, 1fr) 280px; grid-template-areas: "mods view side" "mods drag side" "mods form side"; }
+body.desk .ed2 > .ws-mods { grid-area: mods; }

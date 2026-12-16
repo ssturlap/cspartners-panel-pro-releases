@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.106';
-  var BUILD = '94f2a2294b';
+  var VERSION = '0.3.107';
+  var BUILD = '7283b205de';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -1917,7 +1917,7 @@
       '<button type="button" class="icon-btn" id="moreBtn" aria-label="' + esc(t('More')) + '">⋯</button></header>' +
       // computer: slim menu | the view over the settings of the open part (drag bar between) | checks & parts
       // phone: the view, a grip to drag, then the section, its parts and their settings
-      '<div class="edit-layout' + (desk() ? ' ws ed2' : ' ed2') + '">' + (desk() ? '<nav class="ed-menu" id="edMenu"></nav>' : '') +
+      '<div class="edit-layout' + (desk() ? ' ws ed2' : ' ed2') + '">' + (desk() ? deskModsHtml(s, mod ? mod.id : 'new') : '') +
       '<div class="view3d" id="v3d"><svg class="elev" id="elev" preserveAspectRatio="xMidYMid meet"></svg>' +
       '<span class="view-hint" id="viewHint"></span><div class="dimchips" id="dimChips"></div>' +
       '<div class="side-bar" id="sideBar" role="tablist">' + SIDES.map(function (k) { return '<button type="button" data-side="' + k + '">' + esc(sideLabel(k)) + '</button>'; }).join('') + '</div>' +
@@ -1939,6 +1939,7 @@
       tn.onkeydown = function (e) { if (e.key === 'Enter') { tn.blur(); } };
     }
     document.body.classList.toggle('ed-on', desk());
+    if (desk()) { wireDeskMods(s); }
     wireEdDrag();
     var em = $('#edMenu');
     if (em) {
@@ -2582,7 +2583,12 @@
     var pi = Math.max(0, Math.min(pcs.length - 1, PIECE[tab[0]] || 0)), pc = pcs[pi] || { title: null, html: '' };
     var pcName = function (x) { return x.title || t('General'); };
     if (desk()) {
-      html += '<div class="ed-ptitle">' + esc(t(tab[1])) + (pcs.length > 1 ? ' › ' + esc(pcName(pc)) : '') + '</div>';
+      // computer, the phone's order laid out wide: who (desk / pedestal), the section, the part
+      html += '<div class="ed-nav">' + (E.params.desk ? '<div class="ed-units">' + unitBtns('ed-unit').join('') + '</div>' : '') +
+        '<div class="ed-secs">' + tabs.map(function (x) {
+          return '<button type="button" data-tab="' + x[0] + '" aria-pressed="' + (x[0] === tab[0]) + '" title="' + esc(secSummary(x[0], p)) + '">' + esc(t(x[1])) + '</button>';
+        }).join('') + '</div>' +
+        (pcs.length > 1 ? '<div class="ed-pcs">' + pcs.map(function (x, k) { return '<button type="button" data-pc="' + k + '" aria-pressed="' + (k === pi) + '">' + esc(pcName(x)) + '</button>'; }).join('') + '</div>' : '') + '</div>';
     } else {
       // phone: the section (tap: every section and its parts), then its parts as buttons that wrap
       if (E.params.desk) { html += '<div class="ed-units">' + unitBtns('ed-unit').join('') + '</div>'; }

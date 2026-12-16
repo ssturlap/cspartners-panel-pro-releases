@@ -1,13 +1,15 @@
 {
-  "version": "0.3.106",
+  "version": "0.3.107",
   "date": "2026-12-15",
-  "title": "Mark & note: the button moved",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.106.rbz",
+  "title": "PanelPro Web on a computer: modules list back, sections under the view",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.107.rbz",
   "notes": [
-    "PanelPro Web on a computer: the Mark & note pin button sits at the bottom right instead of over your picture in the side menu. The line under each note says…"
+    "PanelPro Web on a computer: the project's modules are listed on the left of the editor again, with + Add module (since 0.3.92 a project opened straight into…",
+    "The slim section menu is gone: under the 3D view, the same order as on the phone — for a desk, Desk / Left pedestal / Right pedestal; then the sections…"
   ],
-  "title_es": "Marcar y anotar: el botón cambió de lugar",
+  "title_es": "PanelPro Web en la computadora: vuelve la lista de módulos, secciones bajo la vista",
   "notes_es": [
-    "PanelPro Web en la computadora: el botón del alfiler de Marcar y anotar va abajo a la derecha en lugar de sobre su foto en el menú lateral. La línea bajo…"
+    "PanelPro Web en la computadora: los módulos del proyecto vuelven a aparecer a la izquierda del editor, con + Agregar módulo (desde la 0.3.92 un proyecto se…",
+    "Ya no está el menú estrecho de secciones: bajo la vista 3D, el mismo orden que en el teléfono — en un escritorio, Escritorio / Pedestal izquierdo / Pedestal…"
   ]
 }
