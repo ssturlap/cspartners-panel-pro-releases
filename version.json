@@ -1,13 +1,13 @@
 {
-  "version": "0.3.104",
-  "date": "2026-12-09",
-  "title": "PanelPro Web: the module catalog opens again",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.104.rbz",
+  "version": "0.3.105",
+  "date": "2026-12-15",
+  "title": "PanelPro Web: Mark & note (developer)",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.105.rbz",
   "notes": [
-    "PanelPro Web: the categories in Pick a module and the Module catalog (Kitchen, Closet, Furniture…) did not open since the navy and gold colours came back.…"
+    "PanelPro Web, developer account: a yellow pin button. Tap it, tap anything on the screen and type what should change; a numbered pin stays there. Notes are…"
   ],
-  "title_es": "PanelPro Web: el catálogo de módulos se abre de nuevo",
+  "title_es": "PanelPro Web: Marcar y anotar (desarrollador)",
   "notes_es": [
-    "PanelPro Web: las categorías de Elija un módulo y del Catálogo de módulos (Cocina, Clóset, Mobiliario…) no se abrían desde que volvieron los colores azul…"
+    "PanelPro Web, cuenta de desarrollador: un botón amarillo con un alfiler. Tóquelo, toque cualquier cosa de la pantalla y escriba qué hay que cambiar; queda…"
   ]
 }
