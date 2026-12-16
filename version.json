@@ -1,17 +1,19 @@
 {
-  "version": "0.3.109",
+  "version": "0.3.110",
   "date": "2026-12-16",
-  "title": "PanelPro Web: name always in view, pedestal Dimensions",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.109.rbz",
+  "title": "PanelPro Web: tidier settings, sub-options under their tick, Layout drawing",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.110.rbz",
   "notes": [
-    "PanelPro Web on a computer: the module's name sits over the desk / pedestal buttons and stays there whatever section or part is open.",
-    "A pedestal's first section is called Dimensions (width, and the height and depth it inherits from the desk), on the computer and the phone.",
-    "Box › Construction: Construction type first, then Panel thickness, then the carcass joint and what that joint brings."
+    "PanelPro Web on a computer: every setting on its own line, the name on the left and its control right beside it. Two or three choices are buttons instead of…",
+    "Settings a tick brings (the back panel's placement and height, a decorative panel's projections…) sit under that tick, indented with a gold line, on the…",
+    "Layout tab on a computer: the front drawing of the module on the left; tap a row to set it up on the right.",
+    "Fixed: on a desk, the Desktop, Back panel, Left side, Right side and Materials parts did not open."
   ],
-  "title_es": "PanelPro Web: el nombre siempre a la vista, Medidas del pedestal",
+  "title_es": "PanelPro Web: ajustes más ordenados, sub-opciones bajo su casilla, dibujo en Distribución",
   "notes_es": [
-    "PanelPro Web en la computadora: el nombre del módulo va sobre los botones de escritorio / pedestal y queda ahí en cualquier sección o parte.",
-    "La primera sección de un pedestal se llama Medidas (el ancho, y el alto y fondo que hereda del escritorio), en la computadora y en el teléfono.",
-    "Caja › Construcción: primero el tipo de construcción, luego el espesor del tablero, luego la unión de la caja y lo propio de esa unión."
+    "PanelPro Web en la computadora: cada ajuste en su línea, el nombre a la izquierda y su control justo al lado. Dos o tres opciones son botones en lugar de…",
+    "Los ajustes que trae una casilla (ubicación y alto del panel trasero, salientes de un panel decorativo…) van debajo de esa casilla, con sangría y una línea…",
+    "Pestaña Distribución en la computadora: el dibujo del frente del módulo a la izquierda; toque una fila para configurarla a la derecha.",
+    "Corregido: en un escritorio, las partes Tapa, Panel trasero, Lado izquierdo, Lado derecho y Materiales no se abrían."
   ]
 }

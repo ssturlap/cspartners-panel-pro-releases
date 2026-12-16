@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.109';
-  var BUILD = 'd119fc9974';
+  var VERSION = '0.3.110';
+  var BUILD = 'f0d9035831';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -2405,6 +2405,11 @@
         var hs = (F().BOXSYS[p.bx_brand] || F().BOXSYS.merivobox).heights;
         opts = opts.filter(function (o) { return hs[o[0]]; });
       }
+      if (desk() && opts.length <= 3 && opts.every(function (o) { return t(o[1]).length <= 34; })) {
+        return '<div class="frow-f stack"><span class="flbl">' + esc(label) + '</span><div class="vrow"><span class="seg optseg">' + opts.map(function (o) {
+          return '<button type="button" data-optsel="' + key + '" data-v="' + esc(o[0]) + '" aria-pressed="' + (String(p[key]) === o[0]) + '">' + esc(t(o[1])) + '</button>';
+        }).join('') + '</span></div></div>';
+      }
       ctl = '<select class="sel" data-sel="' + key + '">' + opts.map(function (o) {
         return '<option value="' + esc(o[0]) + '"' + (String(p[key]) === o[0] ? ' selected' : '') + '>' + esc(t(o[1])) + '</option>';
       }).join('') + '</select>';
@@ -2456,6 +2461,27 @@
     return nb > 1 ? '<div class="box sepbox"><span>' + nb + ' ' + esc(t('boxes stacked in this module.')) + '</span>' +
       '<button type="button" class="btn small" id="sepMods">' + esc(t('Separate into modules')) + '</button></div>' : '';
   }
+  // the Layout tab's front drawing (computer): columns side by side, rows stacked; tap one to set it up
+  var laySel = { c: 0, r: 0 };
+  var FRONT_SHORT = { door: 'Door', door_pair: 'Door pair', drawer: 'Drawer', false_front: 'False front', none: 'Open', same: '↑' };
+  function layDrawing(p, lay, sc, sr) {
+    var cols = p.columns || [];
+    var ws = cols.map(function (c, i) { return (lay[i] && lay[i].w) || (typeof c.w === 'number' ? c.w : 0); });
+    var known = ws.filter(function (w) { return w > 0; }), avg = known.length ? known.reduce(function (a, b) { return a + b; }, 0) / known.length : 400;
+    return '<div class="lay2-svg" style="aspect-ratio:' + Math.max(0.35, Math.min(2.6, ws.reduce(function (a, w) { return a + (w > 0 ? w : avg); }, 0) / (p.height || 800))) + '">' +
+      cols.map(function (c, ci) {
+        var w = ws[ci] > 0 ? ws[ci] : avg;
+        if (c.kind === 'kneehole') {
+          return '<div class="l2col" style="flex:' + w + '"><button type="button" class="l2kn' + (ci === sc ? ' on' : '') + '" data-laysel="' + ci + ',0">' + esc(t('Leg space')) + '</button></div>';
+        }
+        var hs = (lay[ci] && lay[ci].rows) || [];
+        return '<div class="l2col" style="flex:' + w + '">' + (c.rows || []).map(function (r, ri) {
+          var hh = hs[ri] || (typeof r.h === 'number' ? r.h : 200);
+          return '<button type="button" class="l2row' + (ci === sc && ri === sr ? ' on' : '') + '" style="flex:' + hh + '" data-laysel="' + ci + ',' + ri + '">' +
+            '<b>' + esc(t(FRONT_SHORT[String(r.front).replace(/^glass_/, '')] || 'Open')) + '</b><small>' + (hs[ri] ? L(hs[ri]) : '') + '</small></button>';
+        }).join('') + '</div>';
+      }).join('') + '</div>';
+  }
   function layoutHtml(p) {
     var lay = (E.res && E.res.layout) || [];
     var nk = p.layout_mode === 'nooks';
@@ -2464,7 +2490,17 @@
       return '<button type="button" data-lm="' + o[0] + '" aria-pressed="' + ((o[0] === 'nooks') === nk) + '">' + esc(t(o[1])) + '</button>';
     }).join('') + '</div>';
     if (nk) { return h + '<p class="meta-line">' + esc(t('Split the box into spaces as you like (nooks).')) + '</p><div id="nkHost" class="box"></div>' + sepBoxHtml(); }
+    var wideLay = desk(), sc = 0, sr = 0;
+    if (wideLay) {
+      var cols0 = p.columns || [];
+      sc = Math.max(0, Math.min(laySel.c, cols0.length - 1));
+      sr = Math.max(0, Math.min(laySel.r, ((cols0[sc] || {}).rows || []).length - 1));
+      laySel = { c: sc, r: sr };
+      h = '<div class="lay2w"><div class="lay2-l">' + h + layDrawing(p, lay, sc, sr) +
+        '<button type="button" class="btn small addbtn addcol" id="addCol">' + esc(t('+ Add column')) + '</button></div><div class="lay2-r">';
+    }
     (p.columns || []).forEach(function (col, ci) {
+      if (wideLay && ci !== sc) { return; }
       var LY = lay[ci] || {};
       h += '<div class="box colbox"><div class="col-head"><b>' + esc(t('Column')) + ' ' + (ci + 1) + '</b>' +
         sizeCtl('colw', String(ci), col.w, LY.w) +
@@ -2476,6 +2512,7 @@
         }).join('') + '</div>';
       if (col.kind === 'kneehole') { h += '<p class="meta-line">' + esc(t('Open kneehole — no bottom, back or fronts; adjacent partitions become pedestal sides.')) + '</p></div>'; return; }
       (col.rows || []).forEach(function (row, ri) {
+        if (wideLay && ri !== sr) { return; }
         var front = row.front.replace(/^glass_/, ''), door = front === 'door', drawer = front === 'drawer';
         var rh = (LY.rows || [])[ri];
         // front = the category (one joined control); hinge and interior = its details, set apart below
@@ -2502,7 +2539,7 @@
       });
       h += '<button type="button" class="btn small addbtn addrow" data-rowadd="' + ci + '">' + esc(t('+ Row')) + '</button></div>';
     });
-    h += '<button type="button" class="btn small addbtn addcol" id="addCol">' + esc(t('+ Add column')) + '</button>';
+    if (wideLay) { h += '</div></div>'; } else { h += '<button type="button" class="btn small addbtn addcol" id="addCol">' + esc(t('+ Add column')) + '</button>'; }
     h += sepBoxHtml();
     h += '<p class="meta-line">' + esc(t('Columns run left → right, rows top → bottom. Leave auto to share what’s left.')) + '</p>';
     return h;
@@ -2582,7 +2619,7 @@
       : p.panel || p.bed ? TABS.filter(function (x) { return x[0] === 'module' || x[0] === 'materials'; })
       : TABS.filter(function (x) { return x[0] !== 'desk' && (x[0] === 'module' || x[0] === 'layout' || x[0] === 'materials' || tabPieces(x, p).length); });
     var deskRoot = E.params.desk && !ped;
-    if (deskRoot) { tabs = TABS.filter(function (x) { return x[0] === 'desk'; }); }
+    if (deskRoot) { tabs = TABS.filter(function (x) { return x[0] === 'desk'; }); editTab = 'desk'; }   // its parts change PIECE.desk
     var tab = tabs.find(function (x) { return x[0] === editTab; }) || tabs[0];
     var pcs = deskRoot
       ? [{ title: t('Dimensions'), html: tabPieces(TABS.find(function (x) { return x[0] === 'module'; }), p, lead).map(function (x) { return x.html; }).join('') }].concat(tabPieces(tab, p, ''))
@@ -2646,15 +2683,48 @@
     return l;
   }
   function tabPieces(tab, p, lead) {
-    var out = [{ title: null, html: lead || '' }], cur = out[0];
+    var out = [{ title: null, html: lead || '', items: [] }], cur = out[0];
     tab[2].forEach(function (sec) {
       sectionDefs(sec).forEach(function (d) {
         var h = fieldHtml(d, p);
         if (!h) { return; }
-        if (d[0] === '#') { cur = { title: plT(d[1]), html: '' }; out.push(cur); } else { cur.html += h; }   // titles in the plugin's words (Back → Respaldo)
+        if (d[0] === '#') { cur = { title: plT(d[1]), html: '', items: [] }; out.push(cur); } else { cur.items.push({ d: d, h: h }); }   // titles in the plugin's words (Back → Respaldo)
       });
     });
+    out.forEach(function (x) { x.html += nestItems(x.items, p); delete x.items; });
     return out.filter(function (x) { return x.html; });
+  }
+  // A setting that shows only because a tick is on sits under that tick, indented: its sub-options.
+  // Found by trying: with the tick off the setting would not show. Ticks side by side (Right · Left ·
+  // Top · Back) that each bring the same settings take them under the whole run.
+  function condFn(d) { return d[3] === null ? function (q) { return !q.bed && !q.panel && !q.slab; } : F().condOf(d); }
+  function showsWith(d, p, over) {
+    var q = Object.assign({}, p, over);
+    try { return !!condFn(d)(q); } catch (e) { return true; }
+  }
+  function nestItems(items, p) {
+    var used = [], out = '', i = 0;
+    function isBool(x) { return x.d[2] === 'bool' && p[x.d[0]]; }
+    while (i < items.length) {
+      if (used[i]) { i += 1; continue; }
+      if (!isBool(items[i])) { out += items[i].h; i += 1; continue; }
+      var j = i;
+      while (j + 1 < items.length && !used[j + 1] && isBool(items[j + 1])) { j += 1; }
+      var run = items.slice(i, j + 1), kids = run.map(function () { return []; }), runKids = [];
+      for (var k = j + 1; k < items.length; k++) {
+        if (used[k]) { continue; }
+        var d = items[k].d, one = -1;
+        run.forEach(function (b, bi) { var o = {}; o[b.d[0]] = false; if (one < 0 && !showsWith(d, p, o)) { one = bi; } });
+        if (one >= 0) { kids[one].push(items[k]); used[k] = true; continue; }
+        var all = {};
+        run.forEach(function (b) { all[b.d[0]] = false; });
+        if (run.length > 1 && !showsWith(d, p, all)) { runKids.push(items[k]); used[k] = true; }
+      }
+      run.forEach(function (b, bi) { out += b.h + (kids[bi].length ? '<div class="sub">' + nestItems(kids[bi], p) + '</div>' : ''); });
+      if (runKids.length) { out += '<div class="sub">' + nestItems(runKids, p) + '</div>'; }
+      i = j + 1;
+    }
+    return out;
   }
   // One line under each section's name in the menu.
   function optText(key, v) {
@@ -2899,8 +2969,10 @@
         if (rto >= 0 && rto < rws.length) { rws.splice(rto, 0, rws.splice(rm[1], 1)[0]); changed(false); }
         return;
       }
+      if ((a = b.getAttribute('data-optsel'))) { p[a] = b.getAttribute('data-v'); changed(false); return; }
+      if ((a = b.getAttribute('data-laysel'))) { var ls = a.split(',').map(Number); laySel = { c: ls[0], r: ls[1] }; renderEditBody(); return; }
       if ((a = b.getAttribute('data-colx'))) { p.columns.splice(+a, 1); changed(false); return; }
-      if (b.id === 'addCol') { p.columns.push({ w: 'auto', kind: 'normal', rows: [{ h: 'auto', front: 'door', hinge: 'R', interior: 'shelves', shelves: 1 }] }); changed(false); return; }
+      if (b.id === 'addCol') { laySel = { c: p.columns.length, r: 0 }; p.columns.push({ w: 'auto', kind: 'normal', rows: [{ h: 'auto', front: 'door', hinge: 'R', interior: 'shelves', shelves: 1 }] }); changed(false); return; }
       if ((a = b.getAttribute('data-rowh'))) {
         var ix = a.split(',').map(Number), row = p.columns[ix[0]].rows[ix[1]];
         var rh0 = row.h === 'auto' ? ((((E.res && E.res.layout) || [])[ix[0]] || {}).rows || [])[ix[1]] : row.h;
@@ -2917,6 +2989,7 @@
       if ((a = b.getAttribute('data-rowadd'))) {
         var c2 = p.columns[+a], last = c2.rows[c2.rows.length - 1];
         c2.rows.push({ h: 'auto', front: last ? last.front : 'drawer', hinge: last ? last.hinge : 'L', interior: 'none', shelves: 0 });
+        laySel = { c: +a, r: c2.rows.length - 1 };
         changed(false); return;
       }
       if ((a = b.getAttribute('data-shelf'))) {

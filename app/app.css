@@ -1406,3 +1406,45 @@ body.desk .ed2 > .ws-mods { grid-area: mods; }
 /* a pedestal: height and depth come from the desk (shown, not editable here) */
 .measure .inh { border: 1.5px dashed var(--line); border-radius: 10px; padding: 5px 6px 6px; text-align: center; background: transparent; color: var(--muted); display: flex; flex-direction: column; justify-content: center; }
 .measure .inh .num { color: var(--muted); }
+
+/* ================================================================ settings, computer (0.3.110):
+   one setting per line — the label on the left, its control right beside it — and what a tick brings
+   under that tick, indented with a gold line */
+body.desk .ed2 .tabbody .box.fields { display: block; padding: 6px 18px 10px; }
+body.desk .ed2 .tabbody .box.fields .frow-f, body.desk .ed2 .tabbody .box.fields .frow-f.stack {
+  display: grid; grid-template-columns: 230px minmax(0, 1fr); align-items: center; gap: 14px; min-height: 40px; padding: 5px 0;
+  border-top: 1px dashed var(--line); }
+body.desk .ed2 .tabbody .box.fields > .frow-f:first-child, body.desk .ed2 .tabbody .box.fields .sub > .frow-f:first-child { border-top: 0; }
+body.desk .ed2 .tabbody .box.fields .frow-f .flbl, body.desk .ed2 .tabbody .box.fields .frow-f.stack .flbl {
+  margin: 0; font-size: 13.5px; font-weight: 500; color: var(--ink); white-space: normal; overflow: visible; }
+body.desk .ed2 .tabbody .box.fields .frow-f > .switch { justify-self: start; }
+body.desk .ed2 .tabbody .box.fields .frow-f .vrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+body.desk .ed2 .tabbody .box.fields .frow-f > .sel, body.desk .ed2 .tabbody .box.fields .frow-f > .text-in { max-width: 360px; width: 100%; }
+body.desk .ed2 .tabbody .box.fields .frow-f.stack:has(.cards, .pics) { align-items: start; }
+body.desk .ed2 .tabbody .box.fields .frow-f .cards { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+body.desk .ed2 .tabbody .box.fields .sub { margin: 0 0 6px 10px; padding: 0 0 0 14px; border-left: 3px solid var(--tape); }
+body.desk .ed2 .tabbody .box.fields .sub .frow-f { grid-template-columns: 213px minmax(0, 1fr); }
+body.desk .ed2 .tabbody .box.fields .sub .sub .frow-f { grid-template-columns: 196px minmax(0, 1fr); }
+body.desk .ed2 .tabbody .box.fields .sub .flbl { color: var(--ink-2); }
+body.desk .ed2 .tabbody .box.fields > :is(.readout, .matrow, .mattools, .measure, .qtyrow) { margin: 6px 0; }
+.optseg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.optseg button { border: 0; background: var(--card); padding: 6px 14px; font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
+.optseg button + button { border-left: 1px solid var(--line); }
+.optseg button[aria-pressed="true"] { background: #1d2a30; color: #fff; }
+
+/* Layout tab, computer: the front drawing on the left, the row tapped on the right */
+.lay2w { display: grid; grid-template-columns: minmax(180px, 280px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.lay2-l { display: grid; gap: 10px; position: sticky; top: 8px; }
+.lay2-svg { display: flex; gap: 6px; padding: 8px; background: #f6f1e8; border: 1.5px solid #c79c66; border-radius: 6px; max-height: 340px; width: 100%; box-sizing: border-box; }
+.l2col { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.l2row, .l2kn { flex: 1; min-height: 26px; border: 1px solid #c79c66; border-radius: 4px; background: #fff; cursor: pointer; padding: 2px; font: inherit;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.l2row b { font-size: 12px; font-weight: 650; color: var(--ink); white-space: nowrap; }
+.l2row small { font-size: 11px; color: var(--muted); }
+.l2row:hover { background: #fffbe6; }
+.l2row.on { background: #fdf3cf; border: 2px solid #d9a900; }
+.l2kn { background: repeating-linear-gradient(45deg, #fff, #fff 5px, #f0ece4 5px, #f0ece4 10px); border-style: dashed; font-size: 12px; color: var(--muted); }
+.l2kn.on { border: 2px solid #d9a900; }
+.lay2-l .lmode { width: 100%; }
+/* phone: a tick's sub-options indented under it too */
+body:not(.desk) .box.fields .sub { margin: 0 0 6px 6px; padding-left: 12px; border-left: 3px solid var(--tape); }
