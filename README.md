@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.119** — PanelPro Web: the module menu in 2D too  
-Download [cspartners_panel_pro_0.3.119.rbz](releases/cspartners_panel_pro_0.3.119.rbz) and install it in SketchUp:
+**Latest: 0.3.120** — PanelPro Web: the module editor with the view in the middle and the settings on the right  
+Download [cspartners_panel_pro_0.3.120.rbz](releases/cspartners_panel_pro_0.3.120.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.120 | [cspartners_panel_pro_0.3.120.rbz](releases/cspartners_panel_pro_0.3.120.rbz) |
 | 0.3.119 | [cspartners_panel_pro_0.3.119.rbz](releases/cspartners_panel_pro_0.3.119.rbz) |
 | 0.3.118 | [cspartners_panel_pro_0.3.118.rbz](releases/cspartners_panel_pro_0.3.118.rbz) |
 | 0.3.117 | [cspartners_panel_pro_0.3.117.rbz](releases/cspartners_panel_pro_0.3.117.rbz) |

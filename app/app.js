@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.119';
-  var BUILD = '967c4c6bcf';
+  var VERSION = '0.3.120';
+  var BUILD = 'f55a033d33';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -66,7 +66,7 @@
     'In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.': 'En 3D: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo. Arrastre el espacio vacío para girar la vista.', 'in compositions': 'en composiciones', 'This module is used in several places': 'Este módulo se usa en varios lugares', 'stand-alone': 'independiente', 'Your changes can go to every copy, or only to this one.': 'Sus cambios pueden ir a todas las copias o solo a esta.', 'Change all copies': 'Cambiar todas las copias', 'Every composition updates': 'Se actualizan todas las composiciones', 'Only this copy': 'Solo esta copia', 'It becomes a new module': 'Pasa a ser un módulo nuevo', 'Save as a new module': 'Guardar como módulo nuevo', 'The copies keep the module as it was': 'Las copias conservan el módulo como estaba',
     'Compositions': 'Composiciones', 'New composition': 'Nueva composición', 'module placed': 'módulo colocado', 'modules placed': 'módulos colocados', 'Start your first composition': 'Empiece su primera composición', 'Place the modules that go together (a kitchen wall, a closet…). Modules you do not place stay stand-alone; the same module can be placed many times.': 'Coloque los módulos que van juntos (una pared de cocina, un clóset…). Los módulos que no coloque quedan independientes; el mismo módulo se puede colocar muchas veces.', 'Rename': 'Renombrar', 'Delete this composition?': '¿Eliminar esta composición?', 'Its modules stay in the project.': 'Sus módulos siguen en el proyecto.', 'Name of the composition': 'Nombre de la composición', 'Rename this composition': 'Renombrar esta composición', 'Project modules': 'Módulos del proyecto', 'placed': 'colocado(s)', 'Tap a module to place a copy here. The same module can go in many times; the cut list counts every copy.': 'Toque un módulo para colocar una copia aquí. El mismo módulo puede ir muchas veces; la lista de corte cuenta cada copia.', 'Remove from this composition': 'Quitar de esta composición', 'This composition is empty. Add the modules to place here; the same module can go in many times.': 'Esta composición está vacía. Agregue los módulos a colocar aquí; el mismo módulo puede ir muchas veces.', 'Panels over modules': 'Paneles sobre módulos', 'Panels over modules: top, back and sides…': 'Paneles sobre módulos: tope, panel trasero y laterales…', 'Tap the modules the panels go over (on every wall they cover), then Next.': 'Toque los módulos que cubren los paneles (en cada pared que cubren) y luego Siguiente.', 'Tap the modules the panels go over, then Next.': 'Toque los módulos que cubren los paneles y luego Siguiente.',
     'Mirror left ↔ right': 'Espejo izquierda ↔ derecha', 'Mirror top ↔ bottom': 'Espejo arriba ↔ abajo', 'Move': 'Mover', 'Duplicate (another copy)': 'Duplicar (otra copia)', 'Make independent': 'Hacer independiente', 'Made independent: it is a module of its own now.': 'Ahora es un módulo independiente.', 'Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.': 'Moviendo: haga clic para soltarlo, Esc para cancelar. Mantenga Alt para subirlo o bajarlo.', 'Right-click a module for Edit, Duplicate, Mirror, Make independent (3D: also Move; drag to turn the view). Ctrl+Z undoes.': 'Clic derecho en un módulo: Editar, Duplicar, Espejo, Hacer independiente (en 3D también Mover; arrastre para girar la vista). Ctrl+Z deshace.',
-    'Saving…': 'Guardando…', 'Not connected to your account yet.': 'Todavía no hay conexión con su cuenta.', 'Could not save to your account: ': 'No se pudo guardar en su cuenta: ',
+    'It does not build': 'No se puede construir', 'warning': 'aviso', 'warnings': 'avisos', 'and hardware': 'y herrajes', 'Saving…': 'Guardando…', 'Not connected to your account yet.': 'Todavía no hay conexión con su cuenta.', 'Could not save to your account: ': 'No se pudo guardar en su cuenta: ',
     'Delete this module?': '¿Eliminar este módulo?', 'How many': 'Cantidad', 'Discard your changes?': '¿Descartar los cambios?',
     'This file is not a PanelPro project.': 'Este archivo no es un proyecto PanelPro.',
     'Opened': 'Abierto', 'This site is already on the phone. Replace it with the file?': 'Esta obra ya está en el teléfono. ¿Reemplazarla con el archivo?',
@@ -2000,11 +2000,11 @@
       '<div class="view-tools"><button type="button" id="dimBtn" class="vt vt-txt" data-label="2D / 3D" aria-label="2D / 3D"><b class="vt-t">' + (view.mode === '3d' ? '2D' : '3D') + '</b>' + vtTip('2D / 3D') + '</button>' +
       vtBtn('dimsBtn', 'sizes', t('Sizes'), ' aria-pressed="' + dimsShown() + '"') + vtBtn('viewBtn', 'view', t('View'), ' aria-pressed="' + visHidden() + '"') +
       vtBtn('openAll', 'open', t('Open all'), ' aria-pressed="false"') + diagBtn() + vtBtn('manualV', 'doc', t('Module manual')) + vtBtn('undoV', 'undo', t('Undo') + ' (Ctrl+Z)') + vtBtn('redoV', 'redo', t('Redo') + ' (Ctrl+Shift+Z)') + vtBtn('renderV', 'render', t('Render (AI)')) + vtBtn('shareV', 'share', t('Share 3D view')) + vtBtn('fitBtn', 'fit', t('Fit')) + '</div></div>' +
-      // the bar between the view and the settings: computer only (a phone scrolls the settings under the view)
-      (desk() ? '<div class="ed-drag" id="edDrag" title="' + esc(t('Drag to share the space between the view and the settings (double-click: back to the default)')) + '"><i></i></div>' : '') +
+      // computer (0.3.120): the view fills the middle; the settings are the right-hand column, with the
+      // checks and the pieces folded at their foot
       '<div class="edit-side"><div class="page" id="editBody"></div>' +
-      '<div class="dock"><span class="steps" id="steps"></span><button type="button" class="btn primary" id="saveMod">' + esc(mod ? t('Save') : t('Add to site')) + '</button></div></div>' +
       (desk() ? '<aside class="ed-checks" id="edChecks"></aside>' : '') +
+      '<div class="dock"><span class="steps" id="steps"></span><button type="button" class="btn primary" id="saveMod">' + esc(mod ? t('Save') : t('Add to site')) + '</button></div></div>' +
       '</div>'
     );
     var host = $('#v3d');
@@ -2858,17 +2858,27 @@
   function renderChecks() {
     var c = $('#edChecks');
     if (!c) { return; }
-    var r = E.res, h = '<h4>' + esc(t('Checks')) + '</h4>';
-    if (E.error) { h += '<div class="ck"><i class="ck-fail"></i><span>' + esc(E.error) + '</span></div>'; }
-    else if (r && r.warnings && r.warnings.length) { h += r.warnings.map(function (w) { return '<div class="ck"><i class="ck-warn"></i><span>' + esc(w) + '</span></div>'; }).join(''); }
-    else { h += '<div class="ck"><i class="ck-ok"></i><span><b>' + esc(t('No warnings')) + '</b><small>' + esc(t('The module builds with these settings.')) + '</small></span></div>'; }
+    var r = E.res, ck = '', kind = 'ok';
+    if (E.error) { kind = 'fail'; ck = '<div class="ck"><i class="ck-fail"></i><span>' + esc(E.error) + '</span></div>'; }
+    else if (r && r.warnings && r.warnings.length) { kind = 'warn'; ck = r.warnings.map(function (w) { return '<div class="ck"><i class="ck-warn"></i><span>' + esc(w) + '</span></div>'; }).join(''); }
+    else { ck = '<div class="ck"><i class="ck-ok"></i><span><b>' + esc(t('No warnings')) + '</b><small>' + esc(t('The module builds with these settings.')) + '</small></span></div>'; }
+    var nw = r && r.warnings ? r.warnings.length : 0;
+    var sum = kind === 'ok' ? t('No warnings') : kind === 'fail' ? t('It does not build') : nw + ' ' + t(nw === 1 ? 'warning' : 'warnings');
+    var pcs = '', n = 0;
     if (r && r.part_counts && r.part_counts.length) {
-      h += '<h4>' + esc(t('Pieces')) + '</h4>' + r.part_counts.map(function (x) { return '<p><span>' + esc(x[0]) + '</span><em>× ' + x[1] + '</em></p>'; }).join('');
+      r.part_counts.forEach(function (x) { n += x[1]; });
+      pcs += '<h4>' + esc(t('Pieces')) + '</h4>' + r.part_counts.map(function (x) { return '<p><span>' + esc(x[0]) + '</span><em>× ' + x[1] + '</em></p>'; }).join('');
     }
     if (r && r.hardware_l && r.hardware_l.length) {
-      h += '<h4>' + esc(t('Hardware')) + '</h4>' + r.hardware_l.map(function (x) { return '<p><span>' + esc(x[0]) + '</span><em>× ' + x[1] + '</em></p>'; }).join('');
+      pcs += '<h4>' + esc(t('Hardware')) + '</h4>' + r.hardware_l.map(function (x) { return '<p><span>' + esc(x[0]) + '</span><em>× ' + x[1] + '</em></p>'; }).join('');
     }
-    c.innerHTML = h;
+    // folded (open or closed as last left); a warning opens the checks by itself
+    var op = load('panelpro.web.edfold', {});
+    c.innerHTML = '<details class="ed-fold fold-' + kind + '" data-fold="checks"' + (op.checks || kind !== 'ok' ? ' open' : '') + '><summary><i class="dot"></i>' + esc(t('Checks')) + ' · ' + esc(sum) + '</summary>' + ck + '</details>' +
+      (pcs ? '<details class="ed-fold" data-fold="pieces"' + (op.pieces ? ' open' : '') + '><summary>' + esc(t('Pieces')) + ' (' + n + ') ' + esc(t('and hardware')) + '</summary>' + pcs + '</details>' : '');
+    c.querySelectorAll('details[data-fold]').forEach(function (d) {
+      d.addEventListener('toggle', function () { var o = load('panelpro.web.edfold', {}); o[d.getAttribute('data-fold')] = d.open; save('panelpro.web.edfold', o); });
+    });
   }
   // phone: every section with its parts, in a sheet from the bottom
   function openSecSheet() {

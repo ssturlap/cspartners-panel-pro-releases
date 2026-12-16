@@ -1,13 +1,17 @@
 {
-  "version": "0.3.119",
+  "version": "0.3.120",
   "date": "2026-12-16",
-  "title": "PanelPro Web: the module menu in 2D too",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.119.rbz",
+  "title": "PanelPro Web: the module editor with the view in the middle and the settings on the right",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.120.rbz",
   "notes": [
-    "Composition, 2D (front, sides, back, top): right-click a module for the same menu as in 3D — Edit module, Duplicate, Mirror left ↔ right / top ↔ bottom,…"
+    "On a computer: the project's modules on the left, the 3D / 2D view filling the middle top to bottom, and the module's settings in the right-hand column…",
+    "Checks and the list of pieces and hardware are folded at the foot of the settings column: open them when you need them (they stay open or closed as you…",
+    "Layout tab: the front drawing sits above the selected row's settings."
   ],
-  "title_es": "PanelPro Web: el menú del módulo también en 2D",
+  "title_es": "PanelPro Web: el editor de módulos con la vista al centro y los ajustes a la derecha",
   "notes_es": [
-    "Composición, 2D (frente, lados, atrás, arriba): clic derecho en un módulo para el mismo menú que en 3D — Editar módulo, Duplicar, Espejo izquierda ↔ derecha…"
+    "En la computadora: los módulos del proyecto a la izquierda, la vista 3D / 2D ocupando todo el centro de arriba abajo y los ajustes del módulo en la columna…",
+    "Las comprobaciones y la lista de piezas y herrajes van plegadas al pie de la columna de ajustes: ábralas cuando las necesite (quedan abiertas o cerradas…",
+    "Pestaña Distribución: el dibujo del frente va encima de los ajustes de la fila elegida."
   ]
 }

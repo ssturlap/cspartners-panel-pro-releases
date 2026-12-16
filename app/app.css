@@ -1485,3 +1485,34 @@ body:not(.desk) .box.fields .sub { margin: 0 0 6px 6px; padding-left: 12px; bord
 .ask-in { width: 100%; margin-top: 10px; padding: 10px 12px; font: inherit; border: 1px solid var(--line); border-radius: 10px; }
 .top .csave { flex: 0 0 auto; width: auto; margin-left: auto; margin-right: 6px; padding: 6px 18px; }
 .top h1 + .csave { margin-left: auto; }
+
+/* ================================================================ module editor, computer (0.3.120):
+   modules | the view, the whole height | the settings column (checks and pieces folded at its foot) */
+body.desk .edit-layout.ed2 { grid-template-columns: 240px minmax(0, 1fr) 460px; grid-template-rows: minmax(0, 1fr); grid-template-areas: "mods view side"; }
+body.desk .ed2 > .view3d { grid-area: view; }
+body.desk .ed2 > .edit-side { grid-area: side; min-height: 0; border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+body.desk .ed2 > .ed-drag { display: none; }
+body.desk .ed2 .edit-side .page { flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px 14px; }
+body.desk .ed2 .edit-side .dock .btn.primary { flex: 1; }
+body.desk .ed2 .ed-checks { flex: none; max-height: 40%; overflow-y: auto; background: var(--card); border-top: 1px solid var(--line); border-left: 0; padding: 4px 16px; }
+.ed-fold { border-bottom: 1px solid var(--line); }
+.ed-fold:last-child { border-bottom: 0; }
+.ed-fold summary { cursor: pointer; padding: 9px 0; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); display: flex; align-items: center; gap: 8px; list-style: none; }
+.ed-fold summary::before { content: '▸'; color: var(--muted); }
+.ed-fold[open] summary::before { content: '▾'; }
+.ed-fold summary::-webkit-details-marker { display: none; }
+.ed-fold summary .dot { width: 9px; height: 9px; border-radius: 50%; background: #1f9d55; }
+.ed-fold.fold-warn summary .dot { background: #d48a00; } .ed-fold.fold-fail summary .dot { background: #d64545; }
+.ed-fold.fold-warn summary, .ed-fold.fold-fail summary { color: #8a4b00; }
+.ed-fold[open] { padding-bottom: 8px; }
+/* the settings in a narrower column: names 160 px, the controls beside them */
+body.desk .ed2 .tabbody .box.fields { padding: 4px 12px 8px; }
+body.desk .ed2 .tabbody .box.fields .frow-f, body.desk .ed2 .tabbody .box.fields .frow-f.stack { grid-template-columns: 160px minmax(0, 1fr); }
+body.desk .ed2 .tabbody .box.fields .sub .frow-f { grid-template-columns: 143px minmax(0, 1fr); }
+body.desk .ed2 .tabbody .box.fields .sub .sub .frow-f { grid-template-columns: 126px minmax(0, 1fr); }
+body.desk .ed2 .tabbody .box.fields .frow-f .cards { grid-template-columns: 1fr; }
+body.desk .ed-nav .ed-units { max-width: none; }
+/* Layout tab: the drawing above the selected row's settings */
+body.desk .ed2 .lay2w { grid-template-columns: 1fr; }
+body.desk .ed2 .lay2-l { position: static; }
+body.desk .ed2 .lay2-svg { max-height: 230px; }
