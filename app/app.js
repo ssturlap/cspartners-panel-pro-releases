@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.120';
-  var BUILD = 'f55a033d33';
+  var VERSION = '0.3.121';
+  var BUILD = '2c72c82b22';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -84,7 +84,7 @@
     'Height of this row': 'Alto de esta fila', 'Module': 'Módulo', 'Site': 'Obra', 'Cancel': 'Cancelar',
     'This module cannot be built:': 'Este módulo no se puede construir:', 'parts': 'piezas'
   };
-  var lang = 'en';
+  var lang = 'es';   // Spanish unless the user picks English (owner's rule, 16 Dec 2026)
   function t(s) {
     if (lang !== 'es') { return typeof s === 'string' ? s.replace(/\|[a-z]+$/, '') : s; }
     if (ES[s]) { return ES[s]; }
@@ -3959,7 +3959,7 @@
 
   // ------------------------------------------------------------------ start
   function boot() {
-    setLang(load(LANG_KEY, (navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en'));
+    setLang(load(LANG_KEY, 'es'));
     $('#bootMsg').textContent = t('Loading the module engine…');
     $('#bootNote').textContent = t('The first time takes a moment. After that it opens offline.');
     sites = load(STORE, []);

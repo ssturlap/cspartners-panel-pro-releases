@@ -3,7 +3,7 @@
  * the same 3D view as the apps: turn, zoom, open / close doors and drawers, sizes on / off. */
 (function () {
   'use strict';
-  var ES = /^es\b/i.test(navigator.language || '');
+  var ES = true;   // Spanish unless the maker's app was in English or the visitor picks English
   var TX = {
     'Loading the 3D view…': 'Cargando la vista 3D…', 'This link is no longer shared.': 'Este enlace ya no está compartido.', 'No such link.': 'Este enlace no existe.',
     'Could not open this link.': 'No se pudo abrir este enlace.', 'Open doors': 'Abrir puertas', 'Close doors': 'Cerrar puertas', 'Open drawers': 'Abrir gavetas',
