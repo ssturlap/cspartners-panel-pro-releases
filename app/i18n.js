@@ -218,7 +218,7 @@
     'Hinge on the left': 'Bisagra a la izquierda', 'Hinge on the right': 'Bisagra a la derecha', 'Lift-up (hinged at the top)': 'Elevable (bisagra arriba)', 'Drop-down flap (hinged at the bottom)': 'Abatible (bisagra abajo)',
     'Library': 'Biblioteca', 'Show the library (modules and materials)': 'Mostrar la biblioteca (módulos y materiales)',
     'Keep the library open': 'Mantener la biblioteca abierta', 'Let the library hide itself': 'Dejar que la biblioteca se oculte sola',
-    'column': 'columna', 'columns': 'columnas', 'row': 'fila', 'rows': 'filas', 'General': 'General',
+    'Module name': 'Nombre del módulo', 'column': 'columna', 'columns': 'columnas', 'row': 'fila', 'rows': 'filas', 'General': 'General',
     'Drag to share the space between the preview and the settings (double-click: back to the default)': 'Arrastre para repartir el espacio entre la vista previa y los ajustes (doble clic: volver al reparto inicial)',
     'Undermount runners': 'Correderas ocultas', 'Side-mount slides': 'Correderas laterales',
     'Toe kick frame': 'Bastidor de zócalo', 'Front recess': 'Retiro al frente', 'Side recess (each side)': 'Retiro a los lados (cada lado)', 'Back recess': 'Retiro atrás',

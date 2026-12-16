@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.111';
-  var BUILD = 'dc7f8c3d77';
+  var VERSION = '0.3.112';
+  var BUILD = '7dec073af2';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';

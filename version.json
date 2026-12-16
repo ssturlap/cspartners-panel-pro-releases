@@ -1,19 +1,17 @@
 {
-  "version": "0.3.111",
+  "version": "0.3.112",
   "date": "2026-12-16",
-  "title": "PanelPro Web: several compositions per project, the same module placed many times",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.111.rbz",
+  "title": "Plugin: the settings laid out like PanelPro Web",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.112.rbz",
   "notes": [
-    "A project has a list of compositions (+ New composition, rename, duplicate, delete). A new one starts empty: pick the project's modules on the left (phone:…",
-    "Cut list: a module counts its copies in every composition plus its stand-alone \"How many\" (which can be 0 once it is placed).",
-    "Editing a module that has copies in several places asks before saving: change all copies, or only this copy (it becomes a new module). Opened from the…",
-    "Your projects keep what they had: the arrangement until now is \"Composition 1\". The top, back and side panels over a run are now called \"Panels over modules\"."
+    "Wide window: the left column is gone. Above the settings: the module name (always there, type to rename), a desk's Desk | Left pedestal | Right pedestal,…",
+    "One setting a line, its name on the left and its control beside it.",
+    "Settings a tick brings (the back panel's placement and height, a decorative panel's edges…) sit under that tick, indented with a gold line."
   ],
-  "title_es": "PanelPro Web: varias composiciones por proyecto, el mismo módulo colocado muchas veces",
+  "title_es": "Plugin: los ajustes ordenados como en PanelPro Web",
   "notes_es": [
-    "Un proyecto tiene una lista de composiciones (+ Nueva composición, renombrar, duplicar, eliminar). Una nueva empieza vacía: elija los módulos del proyecto a…",
-    "Lista de corte: un módulo cuenta sus copias en todas las composiciones más su \"Cantidad\" independiente (que puede ser 0 una vez colocado).",
-    "Al editar un módulo con copias en varios lugares, pregunta antes de guardar: cambiar todas las copias, o solo esta copia (pasa a ser un módulo nuevo).…",
-    "Sus proyectos conservan lo que tenían: lo acomodado hasta ahora es \"Composición 1\". Los paneles de tope, trasero y laterales sobre un tramo ahora se llaman…"
+    "Ventana ancha: ya no hay columna a la izquierda. Sobre los ajustes: el nombre del módulo (siempre visible, escriba para cambiarlo), en un escritorio…",
+    "Un ajuste por línea, el nombre a la izquierda y su control al lado.",
+    "Los ajustes que trae una casilla (ubicación y alto del panel trasero, bordes de un panel decorativo…) van debajo de esa casilla, con sangría y una línea dorada."
   ]
 }
