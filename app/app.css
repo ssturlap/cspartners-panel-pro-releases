@@ -1348,14 +1348,7 @@ body.desk .ed2 .tabbody .box.fields > :is(.measure, .qtyrow, .ed-name, .readout,
 body.desk .ed2 .tabbody .box.fields > :not(.frow-f):not(.ed-name):not(.qtyrow):not(.measure), body.desk .ed2 .tabbody .box.fields > .frow-f.wide { grid-column: 1 / -1; }
 body.desk .ed2 .frow-f .flbl { white-space: nowrap; overflow: hidden; }
 body.desk .ed2 .frow-f.wide .flbl { white-space: normal; }
-/* the app's sidebar: icons only while a module is open */
-body.desk.ed-on .dk { grid-template-columns: 56px minmax(0, 1fr); }
-body.desk.ed-on .dk-side { padding: 12px 6px; align-items: stretch; }
-body.desk.ed-on .dk-brand > span:last-child, body.desk.ed-on .dk-nav span, body.desk.ed-on .dk-proj-name, body.desk.ed-on .dk-upd,
-body.desk.ed-on .dk-user span, body.desk.ed-on .dk-space { display: none; }
-body.desk.ed-on .dk-brand { justify-content: center; padding: 2px 0 10px; }
-body.desk.ed-on .dk-nav, body.desk.ed-on .dk-nav.sub { justify-content: center; padding: 8px 0; }
-body.desk.ed-on .dk-user { justify-content: center; padding: 6px 0; }
+/* the app's sidebar stays open while a module is open (0.3.108) */
 
 /* phone */
 body:not(.desk) .ed2 > .view3d { height: 36vh; }
@@ -1409,3 +1402,7 @@ body.desk .ed-nav .ed-pcs button { font-size: 13px; padding: 5px 12px; cursor: p
 /* the project's modules on the left again (with + Add module), the view and settings, checks */
 body.desk .edit-layout.ed2 { grid-template-columns: 240px minmax(0, 1fr) 280px; grid-template-areas: "mods view side" "mods drag side" "mods form side"; }
 body.desk .ed2 > .ws-mods { grid-area: mods; }
+
+/* a pedestal: height and depth come from the desk (shown, not editable here) */
+.measure .inh { border: 1.5px dashed var(--line); border-radius: 10px; padding: 5px 6px 6px; text-align: center; background: transparent; color: var(--muted); display: flex; flex-direction: column; justify-content: center; }
+.measure .inh .num { color: var(--muted); }

@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.107';
-  var BUILD = '7283b205de';
+  var VERSION = '0.3.108';
+  var BUILD = '5337d95391';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -21,7 +21,7 @@
     'Share project file': 'Compartir archivo de proyecto', 'Rename site': 'Renombrar obra', 'Delete site': 'Eliminar obra',
     'Site name': 'Nombre de la obra', 'Client': 'Cliente', 'Notes': 'Notas', 'Create site': 'Crear obra',
     'No modules yet': 'Aún no hay módulos', 'Add the first module for this site.': 'Agregue el primer módulo de esta obra.',
-    'Pick a module': 'Elija un módulo', 'Width': 'Ancho', 'Height': 'Alto', 'Depth': 'Fondo',
+    'Pick a module': 'Elija un módulo', 'Dimensions': 'Medidas', 'inherited': 'heredado', 'Set on the desk': 'Se define en el escritorio', 'Width': 'Ancho', 'Height': 'Alto', 'Depth': 'Fondo',
     'Name': 'Nombre', 'Fronts': 'Frentes', 'Section': 'Sección', 'Row': 'Fila', 'auto': 'auto', 'Auto': 'Auto',
     'Door': 'Puerta', 'Door pair': 'Par de puertas', 'Drawer': 'Gaveta', 'False front': 'Frente falso', 'Open': 'Abierto',
     'Hinge left': 'Izq.', 'Hinge right': 'Der.', 'Lift up': 'Arriba', 'Drop down': 'Abajo',
@@ -2289,9 +2289,9 @@
   }
   var PIECE = load('panelpro.web.pieces', {});   // the part last open in each section
   function sectionDefs(spec) {
-    if (typeof spec === 'string') { return F().SECTIONS[spec] || []; }
+    if (typeof spec === 'string') { return spec === 'box' ? boxDefs() : F().SECTIONS[spec] || []; }
     if (spec.defs) { return spec.defs; }
-    var list = F().SECTIONS[spec.sec] || [], out = [], on = !spec.from;
+    var list = spec.sec === 'box' ? boxDefs() : F().SECTIONS[spec.sec] || [], out = [], on = !spec.from;
     list.forEach(function (d) {
       if (d[0] === '#' && d[1] === spec.from) { on = true; }
       if (d[0] === '#' && d[1] === spec.until) { on = false; }
@@ -2565,7 +2565,10 @@
     }) : dimKeys(p).map(function (k) {
       return '<button type="button" data-dim="' + k + '" class="' + (E.changed[k] ? 'changed' : '') + '"><span class="lbl">' + esc(dimLabel(k)) + '</span>' +
         '<span class="num">' + L(p[k]) + '</span><span class="unit">' + U() + '</span></button>';
-    })).join('') + '</div>';
+    }).concat(p.in_desk ? ['height', 'depth'].map(function (k) {   // a pedestal: these follow the desk
+      return '<div class="inh" title="' + esc(t('Set on the desk')) + '"><span class="lbl">' + esc(dimLabel(k)) + '</span><span class="num">' + L(p[k]) + '</span>' +
+        '<span class="unit">' + U() + ' · ' + esc(t('inherited')) + '</span></div>';
+    }) : [])).join('') + '</div>';
     var html = '';
     if (E.error) {
       html += '<div class="warn err"><p><b>' + esc(t('This module cannot be built:')) + '</b></p><p>' + esc(E.error) + '</p></div>';
@@ -2578,16 +2581,20 @@
       : p.slab ? TABS.filter(function (x) { return x[0] === 'module'; })
       : p.panel || p.bed ? TABS.filter(function (x) { return x[0] === 'module' || x[0] === 'materials'; })
       : TABS.filter(function (x) { return x[0] !== 'desk' && (x[0] === 'module' || x[0] === 'layout' || x[0] === 'materials' || tabPieces(x, p).length); });
+    var deskRoot = E.params.desk && !ped;
+    if (deskRoot) { tabs = TABS.filter(function (x) { return x[0] === 'desk'; }); }
     var tab = tabs.find(function (x) { return x[0] === editTab; }) || tabs[0];
-    var pcs = tabPieces(tab, p, tab[0] === 'module' ? lead : tab[0] === 'layout' ? layoutHtml(p) : '');
+    var pcs = deskRoot
+      ? [{ title: t('Dimensions'), html: tabPieces(TABS.find(function (x) { return x[0] === 'module'; }), p, lead).map(function (x) { return x.html; }).join('') }].concat(tabPieces(tab, p, ''))
+      : tabPieces(tab, p, tab[0] === 'module' ? lead : tab[0] === 'layout' ? layoutHtml(p) : '');
     var pi = Math.max(0, Math.min(pcs.length - 1, PIECE[tab[0]] || 0)), pc = pcs[pi] || { title: null, html: '' };
     var pcName = function (x) { return x.title || t('General'); };
     if (desk()) {
       // computer, the phone's order laid out wide: who (desk / pedestal), the section, the part
       html += '<div class="ed-nav">' + (E.params.desk ? '<div class="ed-units">' + unitBtns('ed-unit').join('') + '</div>' : '') +
-        '<div class="ed-secs">' + tabs.map(function (x) {
+        (tabs.length < 2 ? '' : '<div class="ed-secs">' + tabs.map(function (x) {
           return '<button type="button" data-tab="' + x[0] + '" aria-pressed="' + (x[0] === tab[0]) + '" title="' + esc(secSummary(x[0], p)) + '">' + esc(t(x[1])) + '</button>';
-        }).join('') + '</div>' +
+        }).join('') + '</div>') +
         (pcs.length > 1 ? '<div class="ed-pcs">' + pcs.map(function (x, k) { return '<button type="button" data-pc="' + k + '" aria-pressed="' + (k === pi) + '">' + esc(pcName(x)) + '</button>'; }).join('') + '</div>' : '') + '</div>';
     } else {
       // phone: the section (tap: every section and its parts), then its parts as buttons that wrap
@@ -2628,6 +2635,14 @@
   // The settings of a tab as html; a group title with nothing under it is left out.
   // A section's settings split into parts at its group titles: [{ title (null = General), html }].
   // The first part may start with some html of its own (Module: name and sizes; Layout: its editor).
+  // Box › Construction: what every joint has (the panel thickness) before what one joint brings
+  function boxDefs() {
+    var l = (F().SECTIONS.box || []).slice(), i = l.findIndex(function (d) { return d[0] === 't'; });
+    if (i < 0) { return l; }
+    var td = l.splice(i, 1)[0], h = l.findIndex(function (d) { return d[0] === '#' && d[1] === 'Construction'; });
+    l.splice(h + 1, 0, td);
+    return l;
+  }
   function tabPieces(tab, p, lead) {
     var out = [{ title: null, html: lead || '' }], cur = out[0];
     tab[2].forEach(function (sec) {
