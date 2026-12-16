@@ -1516,3 +1516,18 @@ body.desk .ed-nav .ed-units { max-width: none; }
 body.desk .ed2 .lay2w { grid-template-columns: 1fr; }
 body.desk .ed2 .lay2-l { position: static; }
 body.desk .ed2 .lay2-svg { max-height: 230px; }
+/* settings column (0.3.122): names on one line — the name takes the line, its control at the end;
+   a wide control (choices, picks) goes under its name instead of squeezing it */
+body.desk .ed2 .tabbody .box.fields .frow-f, body.desk .ed2 .tabbody .box.fields .frow-f.stack {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; row-gap: 6px; }
+body.desk .ed2 .tabbody .box.fields .frow-f > .flbl { flex: 1 1 auto; min-width: 0; white-space: normal; }
+body.desk .ed2 .tabbody .box.fields .frow-f > :not(.flbl) { flex: 0 1 auto; max-width: 100%; }
+body.desk .ed2 .tabbody .box.fields .frow-f > :is(.seg, .optseg, .sel, .vrow, .cards, .pics, .chips, .text-in) { margin-left: auto; }
+body.desk .ed2 .tabbody .box.fields .frow-f.stack:has(.cards, .pics, .mrow, .matrow) > :not(.flbl) { flex-basis: 100%; }
+body.desk .ed2 .tabbody .box.fields .frow-f > .sel { width: auto; min-width: 170px; }
+/* sections and parts: smaller buttons, fewer lines */
+body.desk .ed2 .ed-secs { gap: 5px; }
+body.desk .ed2 .ed-secs button { padding: 5px 10px; font-size: 11px; letter-spacing: .04em; }
+body.desk .ed2 .ed-nav .ed-pcs { gap: 5px; }
+body.desk .ed2 .ed-nav .ed-pcs button { padding: 4px 10px; font-size: 12.5px; }
+body.desk .ed2 .ed-nav .ed-units .ed-unit { font-size: 10.5px; padding: 7px 4px; }

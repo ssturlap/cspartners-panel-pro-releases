@@ -1,13 +1,13 @@
 {
-  "version": "0.3.121",
+  "version": "0.3.122",
   "date": "2026-12-16",
-  "title": "Spanish by default",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.121.rbz",
+  "title": "PanelPro Web: settings column without wrapped names",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.122.rbz",
   "notes": [
-    "The plugin, PanelPro Web and the 3D share pages start in Spanish. English is a choice: Settings › Language in the plugin and the web app, the language…"
+    "Computer, module settings: each setting's name takes its line and its control (tick, number, choices) sits at the end; a wide control goes under its name…"
   ],
-  "title_es": "Español por defecto",
+  "title_es": "PanelPro Web: columna de ajustes sin nombres partidos",
   "notes_es": [
-    "El plugin, PanelPro Web y las páginas 3D compartidas empiezan en español. El inglés se elige: Ajustes › Idioma en el plugin y en la app web, los botones de…"
+    "Computadora, ajustes del módulo: el nombre de cada ajuste ocupa su línea y su control (casilla, número, opciones) queda al final; un control ancho pasa…"
   ]
 }

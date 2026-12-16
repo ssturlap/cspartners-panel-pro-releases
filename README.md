@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.121** — Spanish by default  
-Download [cspartners_panel_pro_0.3.121.rbz](releases/cspartners_panel_pro_0.3.121.rbz) and install it in SketchUp:
+**Latest: 0.3.122** — PanelPro Web: settings column without wrapped names  
+Download [cspartners_panel_pro_0.3.122.rbz](releases/cspartners_panel_pro_0.3.122.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.122 | [cspartners_panel_pro_0.3.122.rbz](releases/cspartners_panel_pro_0.3.122.rbz) |
 | 0.3.121 | [cspartners_panel_pro_0.3.121.rbz](releases/cspartners_panel_pro_0.3.121.rbz) |
 | 0.3.120 | [cspartners_panel_pro_0.3.120.rbz](releases/cspartners_panel_pro_0.3.120.rbz) |
 | 0.3.119 | [cspartners_panel_pro_0.3.119.rbz](releases/cspartners_panel_pro_0.3.119.rbz) |
