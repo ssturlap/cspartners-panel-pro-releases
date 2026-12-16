@@ -1,13 +1,13 @@
 {
-  "version": "0.3.105",
+  "version": "0.3.106",
   "date": "2026-12-15",
-  "title": "PanelPro Web: Mark & note (developer)",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.105.rbz",
+  "title": "Mark & note: the button moved",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.106.rbz",
   "notes": [
-    "PanelPro Web, developer account: a yellow pin button. Tap it, tap anything on the screen and type what should change; a numbered pin stays there. Notes are…"
+    "PanelPro Web on a computer: the Mark & note pin button sits at the bottom right instead of over your picture in the side menu. The line under each note says…"
   ],
-  "title_es": "PanelPro Web: Marcar y anotar (desarrollador)",
+  "title_es": "Marcar y anotar: el botón cambió de lugar",
   "notes_es": [
-    "PanelPro Web, cuenta de desarrollador: un botón amarillo con un alfiler. Tóquelo, toque cualquier cosa de la pantalla y escriba qué hay que cambiar; queda…"
+    "PanelPro Web en la computadora: el botón del alfiler de Marcar y anotar va abajo a la derecha en lugar de sobre su foto en el menú lateral. La línea bajo…"
   ]
 }

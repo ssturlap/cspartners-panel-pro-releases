@@ -39,7 +39,7 @@
   css.textContent =
     '#mkBtn{position:fixed;left:10px;bottom:96px;z-index:9000;width:46px;height:46px;border-radius:50%;border:0;background:#f3c623;color:#231d00;' +
     'box-shadow:0 4px 14px rgba(0,0,0,.25);font:700 20px/46px system-ui;cursor:pointer;padding:0}' +
-    '@media(min-width:900px){#mkBtn{left:14px;bottom:64px}}' +
+    '@media(min-width:900px){#mkBtn{left:auto;right:18px;bottom:18px}}' +
     '#mkBtn b{position:absolute;right:-4px;top:-4px;min-width:20px;height:20px;border-radius:10px;background:#1d2a30;color:#fff;font:700 11px/20px system-ui;padding:0 5px}' +
     '#mkBtn b:empty{display:none}' +
     'body.mk-on #mkBtn{background:#1d2a30;color:#f3c623}' +
@@ -74,7 +74,7 @@
     var txt = '';
     if (box) {
       var lab = box.querySelector(':scope > span, :scope > label, .lbl, .acc-t, .nm, b, h2, h3');
-      txt = (lab ? lab.textContent : box.textContent || '').trim();
+      txt = lab ? (lab.innerText || lab.textContent || '') : (box.innerText || box.textContent || '').split('\n')[0];
     }
     if (!txt) { txt = (el.getAttribute('aria-label') || el.title || el.textContent || '').trim(); }
     return txt.replace(/\s+/g, ' ').slice(0, 80);
@@ -90,17 +90,18 @@
     }
     return out.join(' · ');
   }
+  function txt(el) { return el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) : ''; }
   function crumbs() {
     var parts = [];
-    var h = document.querySelector('#screen header.top h1, #screen h1');
-    if (h) { parts.push(h.textContent.trim()); }
-        var un = document.querySelector('.ed-unit.on');
-    if (un) { parts.push(un.textContent.trim()); }
+    var hs = Array.prototype.filter.call(document.querySelectorAll('#screen header.top h1'), function (h) { return !h.closest('nav, aside, .side, .sidebar'); });
+    if (hs.length) { parts.push(txt(hs[hs.length - 1])); }
+    var un = document.querySelector('.ed-unit.on');
+    if (un) { parts.push(txt(un)); }
     var sec = document.querySelector('.ed-mi.on b');
-    if (sec) { parts.push(sec.textContent.trim()); }
+    if (sec) { parts.push(txt(sec)); }
     var pc = document.querySelector('.ed-sub.on');
-    if (pc) { parts.push(pc.textContent.trim()); }
-    return parts.filter(function (x, i, a) { return x && a.indexOf(x) === i; }).join(' › ').replace(/\s+/g, ' ');
+    if (pc) { parts.push(txt(pc)); }
+    return parts.filter(function (x, i, a) { return x && a.indexOf(x) === i; }).join(' › ');
   }
 
   // ------------------------------------------------------------------ mark mode
