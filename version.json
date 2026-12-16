@@ -1,17 +1,19 @@
 {
-  "version": "0.3.114",
+  "version": "0.3.115",
   "date": "2026-12-16",
-  "title": "Desk back panel grain; Save button in compositions",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.114.rbz",
+  "title": "PanelPro Web: right-click menu for modules in the 3D composition",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.115.rbz",
   "notes": [
-    "Desk › Back panel (client side): Grain — Horizontal (along the desk, as before) or Vertical (up and down). The cut list length and width and the banded top…",
-    "PanelPro Web, composition: a Save button at the top. It stores the whole project now (in your account when signed in, and on this device) and says Saved, or…",
-    "Fixed (PanelPro Web, signed in): a late copy of the project coming back from your account could undo the last moves in a composition."
+    "Composition, 3D, on a computer: dragging only turns the view now. Right-click a module: Move (it follows the mouse along the floor, Alt held: up and down;…",
+    "Ctrl+Z / Ctrl+Shift+Z undo and redo in compositions again (moves in 2D and 3D, copies added or removed).",
+    "The Save button at the top of a composition is a normal size on a computer.",
+    "3D preview (plugin too): Ctrl+Z no longer switches the left button to zoom."
   ],
-  "title_es": "Veta del panel trasero del escritorio; botón Guardar en composiciones",
+  "title_es": "PanelPro Web: menú de clic derecho para módulos en la composición 3D",
   "notes_es": [
-    "Escritorio › Panel trasero (lado del cliente): Veta — Horizontal (a lo largo del escritorio, como antes) o Vertical (de arriba abajo). El largo y ancho de…",
-    "PanelPro Web, composición: un botón Guardar arriba. Guarda todo el proyecto en ese momento (en su cuenta si inició sesión, y en este dispositivo) y dice…",
-    "Corregido (PanelPro Web, con sesión iniciada): una copia tardía del proyecto que volvía de su cuenta podía deshacer los últimos movimientos en una composición."
+    "Composición, 3D, en la computadora: arrastrar ahora solo gira la vista. Clic derecho en un módulo: Mover (sigue al mouse por el piso, con Alt: arriba y…",
+    "Ctrl+Z / Ctrl+Shift+Z deshacen y rehacen otra vez en las composiciones (movimientos en 2D y 3D, copias agregadas o quitadas).",
+    "El botón Guardar arriba de una composición tiene un tamaño normal en la computadora.",
+    "Vista 3D (también en el plugin): Ctrl+Z ya no cambia el botón izquierdo a zoom."
   ]
 }

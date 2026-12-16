@@ -1483,4 +1483,5 @@ body:not(.desk) .box.fields .sub { margin: 0 0 6px 6px; padding-left: 12px; bord
 .ask-choices .btn small { font-weight: 500; opacity: .85; }
 .ask-choices .btn.ghost { align-items: center; border-color: transparent; background: none; }
 .ask-in { width: 100%; margin-top: 10px; padding: 10px 12px; font: inherit; border: 1px solid var(--line); border-radius: 10px; }
-.top .csave { margin-left: auto; margin-right: 6px; padding: 6px 16px; }
+.top .csave { flex: 0 0 auto; width: auto; margin-left: auto; margin-right: 6px; padding: 6px 18px; }
+.top h1 + .csave { margin-left: auto; }

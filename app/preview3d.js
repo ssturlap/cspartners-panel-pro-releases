@@ -19,7 +19,7 @@
 
   var host, renderer, scene, persp, ortho, root, lightDir;
   var target = new T.Vector3(), useOrtho = false, orthoHalf = 500;
-  var dirty = true, hover = false, leftTool = 'orbit', drag = null;
+  var dirty = true, hover = false, leftTool = 'orbit', drag = null, skipUp = false;
   var matCache = {}, texCache = {};
   var FOV = 35;
   var bbox = new T.Box3();
@@ -372,11 +372,50 @@
     return G;
   }
   // ------------------------------------------------------------------ moving placed modules (PanelPro Web, computer)
-  // P3D.setGroupDrag(fn): a module (a place group) is dragged with the left button: along the
-  // floor, or up and down with Alt held. Its sides snap to the other modules' sides and to the
-  // floor. When let go: fn(key, { x, y, z, rz }). Off unless the app turns it on.
-  var PGcur = {}, groupDrag = null;
-  P3D.setGroupDrag = function (fn) { groupDrag = fn || null; };
+  // P3D.setGroupDrag(fn): modules (place groups) can be moved. Right-click one: the app's menu
+  // (P3D.setGroupMenu(fn(key, {x, y}))); its "Move" calls P3D.moveGroup(key): the module follows the
+  // mouse along the floor (Alt held: up and down), its sides snapping to the other modules and the
+  // floor; a click puts it down (fn(key, { x, y, z, rz })), Esc puts it back. Left-drag only ever
+  // turns the view. Off unless the app turns it on.
+  var PGcur = {}, groupDrag = null, groupMenu = null, moving = null;
+  P3D.setGroupDrag = function (fn) { groupDrag = fn || null; if (!fn) { cancelMove(); } };
+  P3D.setGroupMenu = function (fn) { groupMenu = fn || null; };
+  P3D.moveGroup = function (key) {
+    cancelMove();
+    var g = PGcur[key];
+    if (!g || !groupDrag) { return false; }
+    moving = { key: key, g: g, pos0: g.position.clone(), start: g.position.clone(), hit: null, alt: null };
+    if (renderer) { renderer.domElement.style.cursor = 'move'; }
+    return true;
+  };
+  P3D.moving = function () { return !!moving; };
+  function cancelMove() {
+    if (!moving) { return; }
+    moving.g.position.copy(moving.start);
+    moving = null;
+    if (renderer) { renderer.domElement.style.cursor = ''; }
+    dirty = true;
+  }
+  // the module follows the mouse; a new reference whenever Alt is pressed or let go
+  function followMouse(ev) {
+    var gd = moving, up = !!ev.altKey;
+    if (!gd.hit || gd.alt !== up) {
+      gd.alt = up;
+      gd.pos0 = gd.g.position.clone();
+      gd.box0 = gBox(gd.g);
+      gd.others = Object.keys(PGcur).filter(function (k) { return PGcur[k] !== gd.g; }).map(function (k) { return gBox(PGcur[k]); });
+      var c = gd.box0.getCenter(new T.Vector3());
+      gd.floor = new T.Plane(new T.Vector3(0, 0, 1), -gd.box0.min.z);
+      var n = persp.position.clone().sub(target); n.z = 0;
+      if (n.lengthSq() < 1e-6) { n.set(0, -1, 0); }
+      gd.wall = new T.Plane().setFromNormalAndCoplanarPoint(n.normalize(), c);
+      var h = rayOn(ev, up ? gd.wall : gd.floor);
+      if (!h) { return; }
+      gd.hit = h;
+      return;
+    }
+    moveGroup(gd, ev);
+  }
   function groupAt(ev) {
     if (!groupDrag) { return null; }
     var c = cam();
@@ -401,15 +440,6 @@
     return rc.ray.intersectPlane(plane, p) ? p : null;
   }
   function gBox(g) { g.updateMatrixWorld(true); return new T.Box3().setFromObject(g); }
-  function startGroupDrag(gd, ev) {
-    gd.pos0 = gd.g.position.clone();
-    gd.box0 = gBox(gd.g);
-    gd.others = Object.keys(PGcur).filter(function (k) { return PGcur[k] !== gd.g; }).map(function (k) { return gBox(PGcur[k]); });
-    gd.floor = new T.Plane(new T.Vector3(0, 0, 1), -gd.hit.z);
-    var n = persp.position.clone().sub(target); n.z = 0;
-    if (n.lengthSq() < 1e-6) { n.set(0, -1, 0); }
-    gd.wall = new T.Plane().setFromNormalAndCoplanarPoint(n.normalize(), gd.hit);
-  }
   function moveGroup(gd, ev) {
     var up = !!ev.altKey, p = rayOn(ev, up ? gd.wall : gd.floor);
     if (!p) { return; }
@@ -449,7 +479,7 @@
     root.children.slice().forEach(function (o) { root.remove(o); dispose(o); });
     bbox.makeEmpty();
     var old = MOV, PG = placeGroups(places, root);
-    PGcur = PG;
+    PGcur = PG; moving = null;
     MOV = {};
     (movers || []).forEach(function (d) {
       var g = new T.Group();
@@ -883,6 +913,8 @@
     // right-click a panel: the app's panel menu (Change material…), if it has one
     el.addEventListener('contextmenu', function (e) {
       e.preventDefault();
+      if (moving) { cancelMove(); return; }
+      if (groupMenu) { var gm = groupAt(e); if (gm) { groupMenu(gm.key, { x: e.clientX, y: e.clientY }); return; } }
       if (!P3D.onPartMenu) { return; }
       var p = partAt(e);
       if (p) { P3D.onPartMenu(p, { x: e.clientX, y: e.clientY }); }
@@ -890,44 +922,43 @@
     el.addEventListener('mousedown', function (e) {
       if (e.button === 1) { e.preventDefault(); } // no autoscroll
       if (e.button !== 0 && e.button !== 1) { return; }
+      if (moving && e.button === 0) {           // "Move": this click puts the module down
+        e.preventDefault();
+        var mv = moving; moving = null; el.style.cursor = '';
+        if (!mv.start.equals(mv.g.position) && groupDrag) {
+          groupDrag(mv.key, { x: mv.g.position.x, y: mv.g.position.y, z: mv.g.position.z, rz: T.MathUtils.radToDeg(mv.g.rotation.z) });
+        }
+        drag = null; skipUp = true;
+        return;
+      }
       var mode;
       if (e.button === 1) { mode = e.shiftKey ? 'pan' : 'orbit'; }
       else { mode = e.shiftKey ? 'pan' : leftTool; }
       drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, mode: mode, button: e.button };
-      if (e.button === 0 && !e.shiftKey && leftTool === 'orbit') {
-        var gd = groupAt(e);
-        if (gd) { drag.mode = 'group'; drag.gd = gd; startGroupDrag(gd, e); }
-      }
       el.focus();
     });
     // a left click without dragging opens / closes the door or drawer under the cursor
     el.addEventListener('mouseup', function (e) {
+      if (skipUp) { skipUp = false; return; }
       if (e.button !== 0 || !drag || drag.button !== 0) { return; }
       if (Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) > 4) { return; }
       var m = moverAt(e);
       if (m) { moveTo(m, goal(m) > 0.5 ? 0 : 1); dirty = true; if (P3D.onMotion) { P3D.onMotion(); } }
     });
     el.addEventListener('mousemove', function (e) {
+      if (moving) { followMouse(e); return; }
       if (drag) { return; }
-      el.style.cursor = moverAt(e) ? 'pointer' : groupAt(e) ? 'move' : '';
+      el.style.cursor = moverAt(e) ? 'pointer' : '';
     });
     window.addEventListener('mousemove', function (e) {
       if (!drag) { return; }
       var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       drag.x = e.clientX; drag.y = e.clientY;
-      if (drag.mode === 'group') { if (Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) > 4) { moveGroup(drag.gd, e); } }
-      else if (drag.mode === 'orbit') { orbit(dx, dy); }
+      if (drag.mode === 'orbit') { orbit(dx, dy); }
       else if (drag.mode === 'pan') { pan(dx, dy); }
       else if (drag.mode === 'zoom') { zoom(Math.exp(dy * 0.006 * P3D.speed.zoom), null); }
     });
-    window.addEventListener('mouseup', function () {
-      var gd = drag && drag.mode === 'group' ? drag.gd : null;
-      drag = null;
-      if (gd && gd.moved && groupDrag) {
-        var g = gd.g;
-        groupDrag(gd.key, { x: g.position.x, y: g.position.y, z: g.position.z, rz: T.MathUtils.radToDeg(g.rotation.z) });
-      }
-    });
+    window.addEventListener('mouseup', function () { drag = null; });
     el.addEventListener('wheel', function (e) {
       e.preventDefault();
       var dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
@@ -952,6 +983,8 @@
       var tag = (document.activeElement && document.activeElement.tagName) || '';
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') { return; }
       var k = e.key.toLowerCase();
+      if (moving && k === 'escape') { cancelMove(); e.preventDefault(); e.stopPropagation(); return; }
+      if (k === 'z' && (e.ctrlKey || e.metaKey)) { return; }   // undo / redo: the app's
       if (k === 'z' && e.shiftKey) { P3D.zoomExtents(); }
       else if (k === 'o') { leftTool = 'orbit'; }
       else if (k === 'h') { leftTool = 'pan'; }

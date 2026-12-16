@@ -928,9 +928,65 @@
     if (!C.view) { fitBox(); }
     redraw(false); panel();
   }
+  // Right-click a module in 3D: Move, Edit module, Duplicate (another copy), Make independent
+  function on3dMenu(key, at) {
+    var t = A.t, it = (isAll() ? C.all : C.items).find(function (x) { return x.m.id === key; });
+    if (!it) { return; }
+    C.sel = key; panel();
+    var others = C.site.layouts.reduce(function (a, l) { return a + l.items.filter(function (x) { return x.mid === it.m.mid; }).length; }, 0) +
+                 A.soloOf(modOf(C.site, it.m.mid) || {});
+    var list = [
+      { label: t('Move'), icon: 'move', run: function () { if (P3D.moveGroup(key)) { A.toast(t('Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.')); } } },
+      { label: t('Edit module'), icon: 'edit', run: function () { editCopy(it); } },
+      { label: t('Duplicate (another copy)'), icon: 'copy', run: function () { duplicateCopy(it); } }
+    ];
+    if (others > 1 && !it.m.comp) { list.push({ label: t('Make independent'), icon: 'building', run: function () { makeIndependent(it); } }); }
+    list.push({ label: t('Remove from this composition'), icon: 'trash', danger: true, run: function () { removeCopy(it); } });
+    A.menu(it.code + ' · ' + (it.m.params.name || t('Module')), list, at);
+  }
+  function editCopy(it) {
+    A.editFrom({ lid: C.lay.id, iid: it.m.id, mid: it.m.mid });
+    A.go('#/site/' + encodeURIComponent(C.site.id) + '/m/' + encodeURIComponent(it.m.mid));
+  }
+  // another copy of the same module, beside this one
+  function duplicateCopy(it) {
+    var m = modOf(C.site, it.m.mid);
+    if (!m) { return; }
+    var c = { id: A.uid(), mid: m.id, params: m.params, updated: m.updated, order: m.order };
+    var w = it.bb.x1 - it.bb.x0;
+    if (it.m.room) {
+      var rm = it.m.room, a = (Number(rm.rot) || 0) * Math.PI / 180;
+      c.room = { x: Math.round((rm.x + Math.cos(a) * w) * 10) / 10, y: Math.round((rm.y + Math.sin(a) * w) * 10) / 10, z: rm.z, rot: rm.rot };
+    } else if (it.m.pos) {
+      // beside it when that place is free, else at the end of the run
+      var o = wbox(it), E = 1;
+      var free = !C.items.some(function (q) {
+        var v = wbox(q);
+        return v.x0 < o.x1 + w - E && v.x1 > o.x0 + w + E && v.z0 < o.z1 - E && v.z1 > o.z0 + E && v.y0 < o.y1 - E && v.y1 > o.y0 + E;
+      });
+      if (free) { c.pos = Object.assign({}, it.m.pos, { x: (Number(it.m.pos.x) || 0) + w }); }
+    }
+    C.s.modules.push(c);
+    persist(); C.refreshing = true; load(); C.refreshing = false; C.sel = c.id; histPush(); shareKick();
+    fitBox(); redraw(false); panel(); wirePick();
+  }
+  // this copy becomes a module of its own (same settings now; changes no longer shared)
+  function makeIndependent(it) {
+    var m = modOf(C.site, it.m.mid);
+    if (!m) { return; }
+    var now = new Date().toISOString();
+    var nm = { id: A.uid(), order: C.site.next_order++, created: now, updated: now, params: JSON.parse(JSON.stringify(m.params)), preset: m.preset || null, solo: 0 };
+    C.site.modules.push(nm);
+    it.m.mid = nm.id; it.m.params = nm.params; it.m.updated = now;
+    persist(); C.refreshing = true; load(); C.refreshing = false; histPush(); shareKick();
+    redraw(false); panel(); wirePick();
+    A.toast(A.t('Made independent: it is a module of its own now.'));
+  }
   function draw3d(reset) {
     if (!A.has3d()) { return; }
-    P3D.setGroupDrag(window.PPDesk && window.PPDesk.on() ? on3dDrag : null);
+    var dk = window.PPDesk && window.PPDesk.on();
+    P3D.setGroupDrag(dk ? on3dDrag : null);
+    P3D.setGroupMenu(dk ? on3dMenu : null);
     if (isAll()) { draw3dRoom(); if (reset) { P3D.reset('iso'); } return; }
     C.D = depthOf();
     var pp = placedParts();
@@ -964,7 +1020,7 @@
     var it = C.items.find(function (x) { return x.m.id === C.sel; });
     if (!it) {
       box.innerHTML = '<p class="meta-line">' + esc(t(C.items.length ? 'Drag modules to arrange them: they snap to the floor, the wall, side by side and on top of each other. Switch the view (front, sides, back, top) to line them up. Tap one to type its position or turn it.' : C.site.modules.length ? 'This composition is empty. Add the modules to place here; the same module can go in many times.' : 'Add modules to the site first.')) + '</p>' +
-        (C.items.length && A.has3d() && window.PPDesk && window.PPDesk.on() ? '<p class="meta-line">' + esc(t('In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.')) + '</p>' : '') +
+        (C.items.length && A.has3d() && window.PPDesk && window.PPDesk.on() ? '<p class="meta-line">' + esc(t('Right-click a module in 3D: Move, Edit, Duplicate, Make independent. Drag to turn the view. Ctrl+Z undoes.')) + '</p>' : '') +
         (C.site.modules.length ? '<div class="crow cpick-btn"><button type="button" class="btn small primary" id="cAddM" style="flex:1">+ ' + esc(t('Add module')) + '</button></div>' : '');
       var ab = document.getElementById('cAddM');
       if (ab) { ab.onclick = addMenu; }

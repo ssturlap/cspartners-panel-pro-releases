@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.114';
-  var BUILD = '9d79cc5862';
+  var VERSION = '0.3.115';
+  var BUILD = '1c23c668fd';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -65,6 +65,7 @@
     'Deleted': 'Eliminado', 'Delete this site and its modules?': '¿Eliminar esta obra y sus módulos?',
     'In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.': 'En 3D: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo. Arrastre el espacio vacío para girar la vista.', 'in compositions': 'en composiciones', 'This module is used in several places': 'Este módulo se usa en varios lugares', 'stand-alone': 'independiente', 'Your changes can go to every copy, or only to this one.': 'Sus cambios pueden ir a todas las copias o solo a esta.', 'Change all copies': 'Cambiar todas las copias', 'Every composition updates': 'Se actualizan todas las composiciones', 'Only this copy': 'Solo esta copia', 'It becomes a new module': 'Pasa a ser un módulo nuevo', 'Save as a new module': 'Guardar como módulo nuevo', 'The copies keep the module as it was': 'Las copias conservan el módulo como estaba',
     'Compositions': 'Composiciones', 'New composition': 'Nueva composición', 'module placed': 'módulo colocado', 'modules placed': 'módulos colocados', 'Start your first composition': 'Empiece su primera composición', 'Place the modules that go together (a kitchen wall, a closet…). Modules you do not place stay stand-alone; the same module can be placed many times.': 'Coloque los módulos que van juntos (una pared de cocina, un clóset…). Los módulos que no coloque quedan independientes; el mismo módulo se puede colocar muchas veces.', 'Rename': 'Renombrar', 'Delete this composition?': '¿Eliminar esta composición?', 'Its modules stay in the project.': 'Sus módulos siguen en el proyecto.', 'Name of the composition': 'Nombre de la composición', 'Rename this composition': 'Renombrar esta composición', 'Project modules': 'Módulos del proyecto', 'placed': 'colocado(s)', 'Tap a module to place a copy here. The same module can go in many times; the cut list counts every copy.': 'Toque un módulo para colocar una copia aquí. El mismo módulo puede ir muchas veces; la lista de corte cuenta cada copia.', 'Remove from this composition': 'Quitar de esta composición', 'This composition is empty. Add the modules to place here; the same module can go in many times.': 'Esta composición está vacía. Agregue los módulos a colocar aquí; el mismo módulo puede ir muchas veces.', 'Panels over modules': 'Paneles sobre módulos', 'Panels over modules: top, back and sides…': 'Paneles sobre módulos: tope, panel trasero y laterales…', 'Tap the modules the panels go over (on every wall they cover), then Next.': 'Toque los módulos que cubren los paneles (en cada pared que cubren) y luego Siguiente.', 'Tap the modules the panels go over, then Next.': 'Toque los módulos que cubren los paneles y luego Siguiente.',
+    'Move': 'Mover', 'Duplicate (another copy)': 'Duplicar (otra copia)', 'Make independent': 'Hacer independiente', 'Made independent: it is a module of its own now.': 'Ahora es un módulo independiente.', 'Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.': 'Moviendo: haga clic para soltarlo, Esc para cancelar. Mantenga Alt para subirlo o bajarlo.', 'Right-click a module in 3D: Move, Edit, Duplicate, Make independent. Drag to turn the view. Ctrl+Z undoes.': 'Clic derecho en un módulo en 3D: Mover, Editar, Duplicar, Hacer independiente. Arrastre para girar la vista. Ctrl+Z deshace.',
     'Saving…': 'Guardando…', 'Not connected to your account yet.': 'Todavía no hay conexión con su cuenta.', 'Could not save to your account: ': 'No se pudo guardar en su cuenta: ',
     'Delete this module?': '¿Eliminar este módulo?', 'How many': 'Cantidad', 'Discard your changes?': '¿Descartar los cambios?',
     'This file is not a PanelPro project.': 'Este archivo no es un proyecto PanelPro.',
@@ -510,8 +511,8 @@
   function menuIcon(name) {
     return '<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">' + (MENU_ICONS[name] || '') + '</svg>';
   }
-  function menu(title, items) {
-    if (desk()) { window.PPDesk.menu(title, items); return; }
+  function menu(title, items, at) {
+    if (desk()) { window.PPDesk.menu(title, items, at); return; }
     var m = document.createElement('div');
     m.className = 'menu';
     m.innerHTML = '<div class="menu-sheet" role="menu">' + (title ? '<div class="menu-title">' + esc(title) + '</div>' : '') +
@@ -3111,7 +3112,7 @@
     if (/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '') || document.querySelector('.menu, .dpad-wrap, .docview, .ask, .rd-sheet, .rp-sheet, #pad:not([hidden])')) { return; }
     var redo = k === 'y' || e.shiftKey;
     if (E && /\/(m|new)\//.test(location.hash)) { e.preventDefault(); histGo(redo ? 1 : -1); }
-    else if (/\/compose$/.test(location.hash) && window.PPCompose && window.PPCompose.undo) { e.preventDefault(); window.PPCompose.undo(redo ? 1 : -1); }
+    else if (/\/compose\/[^/]+$/.test(location.hash) && window.PPCompose && window.PPCompose.undo) { e.preventDefault(); window.PPCompose.undo(redo ? 1 : -1); }
   });
 
   // Desktop editor keys: Ctrl+S save, Ctrl+D duplicate, Delete removes the module.

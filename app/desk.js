@@ -123,13 +123,17 @@
   }
 
   // ------------------------------------------------------------------ menus that open where you click
-  function menu(title, items) {
+  function menu(title, items, at) {
     var m = document.createElement('div');
     m.className = 'menu pop';
     m.innerHTML = '<div class="menu-sheet" role="menu">' + (title ? '<div class="menu-title">' + esc(title) + '</div>' : '') +
       items.map(function (it, i) { return '<button type="button" role="menuitem" data-i="' + i + '" class="' + (it.danger ? 'danger' : '') + '">' + A.menuItemHtml(it) + '</button>'; }).join('') + '</div>';
     document.body.appendChild(m);
-    place(m.firstChild, 'menu');
+    if (at) {                    // at the mouse (a right-click), kept inside the window
+      var bx = m.firstChild, w = bx.offsetWidth, h = bx.offsetHeight;
+      bx.style.left = Math.max(8, Math.min(at.x, innerWidth - w - 8)) + 'px';
+      bx.style.top = Math.max(8, Math.min(at.y, innerHeight - h - 8)) + 'px';
+    } else { place(m.firstChild, 'menu'); }
     var close = function () { m.remove(); document.removeEventListener('keydown', key, true); };
     var key = function (e) {
       var bs = Array.prototype.slice.call(m.querySelectorAll('button')), i = bs.indexOf(document.activeElement);
