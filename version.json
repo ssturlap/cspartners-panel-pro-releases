@@ -1,13 +1,15 @@
 {
-  "version": "0.3.116",
+  "version": "0.3.117",
   "date": "2026-12-16",
-  "title": "Renders carry the PanelPro mark",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.116.rbz",
+  "title": "Manual: modules placed as in the composition",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.117.rbz",
   "notes": [
-    "A render saved or shared (render window › Save image in the plugin and PanelPro Web; Renders gallery › Save image and Share) gets the CSPartners · Panel Pro…"
+    "PanelPro Web, project manual: a module turned 90° in the composition (e.g. a panel turned to stand as a back panel) and its distance from the wall come out…",
+    "Wall elevations (plugin and web): modules further back are drawn first, so a back panel stays behind the modules in front of it; every code shows on top, a…"
   ],
-  "title_es": "Los renders llevan la marca de PanelPro",
+  "title_es": "Manual: módulos ubicados como en la composición",
   "notes_es": [
-    "Un render guardado o compartido (ventana de render › Guardar imagen en el plugin y PanelPro Web; galería de Renders › Guardar imagen y Compartir) lleva la…"
+    "PanelPro Web, manual del proyecto: un módulo girado 90° en la composición (p. ej. un panel girado para quedar como respaldo) y su distancia a la pared salen…",
+    "Elevaciones de pared (plugin y web): los módulos más atrás se dibujan primero, así un respaldo queda detrás de los módulos delante de él; todos los códigos…"
   ]
 }

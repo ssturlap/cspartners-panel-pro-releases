@@ -881,6 +881,24 @@
       cancel: close
     });
   }
+  // The manual's places for a composition on one wall (not a SketchUp room): every copy where this
+  // screen puts it, as room places (the wall at y = 0, fronts towards −y) and its turn (degrees).
+  function manualPlaces(s, l) {
+    A = window.PPApp;
+    var keep = C, out = null;
+    try {
+      C = { site: s, lay: l, s: makeView(s, l), items: [], refreshing: true };
+      load0();
+      if (!C.room) {
+        out = C.items.map(function (it) {
+          var t = T(it);
+          return { id: it.m.id, mid: it.m.mid, x: t.x, y: t.y - C.D, z: t.z, r: rotOf(it) };
+        });
+      }
+    } catch (e) { out = null; }
+    C = keep;
+    return out;
+  }
   // From other screens (a module of the site was edited or removed): pieces made again.
   function refreshSite(s) {
     if (!s) { return false; }
@@ -1343,5 +1361,5 @@
     panel();
   }
 
-  window.PPCompose = { render: render, list: list, refresh: refreshSite, undo: function (d) { undo(d); } };
+  window.PPCompose = { render: render, list: list, refresh: refreshSite, manualPlaces: manualPlaces, undo: function (d) { undo(d); } };
 })();

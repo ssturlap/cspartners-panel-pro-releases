@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.116';
-  var BUILD = 'a1990638c3';
+  var VERSION = '0.3.117';
+  var BUILD = 'a9a5aec908';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -3474,6 +3474,40 @@
     ov.querySelector('[data-print]').onclick = function () { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { toast(e.message); } };
   }
 
+  // A built module turned by r degrees (90, 180, 270) about its origin, seen from above, counter-
+  // clockwise — as the composition's 3D view turns it: its parts and box, for the manual's drawings.
+  function turnedBuild(res, r) {
+    var n = (Math.round(r / 90) % 4 + 4) % 4;
+    if (!n) { return res; }
+    var parts = JSON.parse(JSON.stringify(res.parts));
+    function step(p) {                 // (x, y) → (−y, x)
+      if (p.shape === 'cyl') {
+        var c = p.center;
+        if (p.axis === 'x') { p.center = [-c[1], c[0], c[2]]; p.axis = 'y'; }
+        else if (p.axis === 'y') { p.center = [-c[1] - p.len, c[0], c[2]]; p.axis = 'x'; }
+        else { p.center = [-c[1], c[0], c[2]]; }
+        return;
+      }
+      if (p.axis === 'x') { p.axis = 'y'; p.pts = p.pts.map(function (q) { return [-q[0], q[1]]; }); }
+      else if (p.axis === 'y') { p.axis = 'x'; p.pos = -p.pos - p.thk; }
+      else { p.pts = p.pts.map(function (q) { return [-q[1], q[0]]; }); }
+      delete p.grooves;
+    }
+    parts.forEach(function (p) { for (var i = 0; i < n; i++) { step(p); } });
+    var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9], AX = { x: 0, y: 1, z: 2 }, PL = { x: [1, 2], y: [0, 2], z: [0, 1] };
+    parts.forEach(function (p) {
+      if (p.deco === 'grain') { return; }
+      if (p.shape === 'cyl') {
+        var a = AX[p.axis];
+        for (var k = 0; k < 3; k++) { var lo = p.center[k] - (k === a ? 0 : p.r), hi = p.center[k] + (k === a ? p.len : p.r); mn[k] = Math.min(mn[k], lo); mx[k] = Math.max(mx[k], hi); }
+        return;
+      }
+      var ai = AX[p.axis], uv = PL[p.axis];
+      mn[ai] = Math.min(mn[ai], p.pos, p.pos + p.thk); mx[ai] = Math.max(mx[ai], p.pos, p.pos + p.thk);
+      p.pts.forEach(function (q) { [0, 1].forEach(function (j) { mn[uv[j]] = Math.min(mn[uv[j]], q[j]); mx[uv[j]] = Math.max(mx[uv[j]], q[j]); }); });
+    });
+    return Object.assign({}, res, { parts: parts, movers: [], bbox: [mn, mx] });
+  }
   // A project placed in a room (from SketchUp): the walls and the plan for the installer pages.
   function roomDoc(s) {
     normSite(s);
@@ -3483,9 +3517,13 @@
     var inRoom = lay.items.some(function (it) { return it.room; });
     var byId = {};
     s.modules.forEach(function (m) { byId[m.id] = m; });
+    // one wall (arranged in PanelPro Web): the places and turns the composition gives each copy
+    var cp = !inRoom && window.PPCompose && window.PPCompose.manualPlaces ? window.PPCompose.manualPlaces(s, lay) : null, cpBy = {};
+    (cp || []).forEach(function (q) { cpBy[q.id] = q; });
     // arranged on one wall: their places there, backs against the wall
     var placeOf = function (it) {
       if (it.room) { return it.room; }
+      if (cpBy[it.id]) { var q = cpBy[it.id]; return { x: q.x, y: q.y, z: q.z, rot: 0, turn: q.r }; }
       if (inRoom || !it.pos || !isFinite(it.pos.x)) { return null; }
       var y = it.pos.wy != null && isFinite(it.pos.wy) ? -it.pos.wy : -(Number(byId[it.mid].params.depth) || 0);
       return { x: it.pos.x, y: y, z: Number(it.pos.z) || 0, rot: 0 };
@@ -3499,6 +3537,7 @@
         var m = { id: it.id, mid: m0.id, params: m0.params, updated: m0.updated, room: rm };
         var res = window.PPApp.buildModule(m);
         if (!res) { return; }
+        if (rm.turn) { res = turnedBuild(res, rm.turn); }   // turned in the composition: its parts turned with it
         var id = m.id, pre = id + ':';
         mods[id] = { parts: res.parts, bb: res.bbox, code: codes[m.mid] || '' };
         list.push({ id: id, code: codes[m.mid] || '', room: m.room, bbox: res.bbox });

@@ -75,7 +75,11 @@
     });
     if (x0 > x1) { return ''; }
     var W = x1 - x0, H = z1 - z0, fs = Math.max(W, H) / 40;
-    w.mods.forEach(function (m) {
+    // farthest from the viewer first: a back panel behind the modules stays behind them
+    var front = function (m) { var M = mods[m.id], bb = M && M.bb; return (m.perp || 0) + (bb ? bb[0][1] : 0); };
+    var labels = [], order = w.mods.slice().sort(function (a, c) { return front(c) - front(a); });
+    order.forEach(function (m, i) {
+      var behind = order.slice(i + 1);   // drawn after it: in front of it
       var M = mods[m.id];
       if (!M) { return; }
       var g = '<g transform="translate(' + n1(m.along - x0) + ' ' + n1(-m.z) + ')">';
@@ -84,10 +88,13 @@
         if (q) { g += '<polygon class="pt" fill="' + (p.role === 'front' ? '#e9edef' : p.role === 'base' ? '#9aa4a8' : '#f7f3ec') + '" points="' + q.map(function (k) { return n1(k[0]) + ',' + n1(-k[1]); }).join(' ') + '"/>'; }
       });
       var bb = M.bb || [[0, 0, 0], [0, 0, 0]], cx = (bb[0][0] + bb[1][0]) / 2, cz = (bb[0][2] + bb[1][2]) / 2;
-      g += '<circle cx="' + n1(cx) + '" cy="' + n1(-cz) + '" r="' + n1(fs * 1.05) + '" fill="#fff" stroke="#b4532a" stroke-width="2" vector-effect="non-scaling-stroke"/>' +
-        '<text class="cd" x="' + n1(cx) + '" y="' + n1(-cz) + '" font-size="' + n1(fs * 0.85) + '">' + esc(M.code || m.code || '') + '</text></g>';
-      out.push(g);
+      // a module mostly hidden behind others (a back panel): its code where it shows, near its top
+      if (behind.some(function (o) { return o.x0 < m.x1 - 1 && o.x1 > m.x0 + 1 && o.z <= m.z + bb[0][2] + 1; })) { cz = bb[1][2] - fs * 1.6; }
+      labels.push('<g transform="translate(' + n1(m.along - x0) + ' ' + n1(-m.z) + ')"><circle cx="' + n1(cx) + '" cy="' + n1(-cz) + '" r="' + n1(fs * 1.05) + '" fill="#fff" stroke="#b4532a" stroke-width="2" vector-effect="non-scaling-stroke"/>' +
+        '<text class="cd" x="' + n1(cx) + '" y="' + n1(-cz) + '" font-size="' + n1(fs * 0.85) + '">' + esc(M.code || m.code || '') + '</text></g>');
+      out.push(g + '</g>');
     });
+    out = out.concat(labels);
     // floor line, widths under each module (bases and uppers in two rows), overall length, heights
     out.push('<line x1="' + n1(-fs) + '" y1="0" x2="' + n1(W + fs) + '" y2="0" stroke="#1d2a30" stroke-width="2" vector-effect="non-scaling-stroke"/>');
     var low = w.mods.filter(function (m) { return m.z < 900; }), high = w.mods.filter(function (m) { return m.z >= 900; });
