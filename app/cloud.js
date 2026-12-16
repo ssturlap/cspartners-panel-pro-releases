@@ -256,6 +256,8 @@
   }
 
   // ------------------------------------------------------------------ projects
+  var sentSigs = {};   // site id → the last states we wrote (their echoes can come back late, out of order)
+  function sent(id, cur) { var l = sentSigs[id] = sentSigs[id] || []; l.push(J(cur.f) + J(cur.m)); if (l.length > 12) { l.shift(); } }
   function siteState(s) {
     var f = {}, m = {};
     Object.keys(s).forEach(function (k) { if (k !== 'modules') { f[k] = J(s[k]); } });
@@ -274,6 +276,7 @@
       var d = ch.doc.data(), f = d.f || {}, m = d.m || {};
       var prev = lastSites[id];
       if (prev && J(prev.f) === J(f) && J(prev.m) === J(m)) { return; } // our own write coming back
+      if ((sentSigs[id] || []).indexOf(J(f) + J(m)) >= 0 && !(ch.doc.metadata && ch.doc.metadata.hasPendingWrites)) { return; }   // an older write of ours, late: ours since is newer
       lastSites[id] = { f: Object.assign({}, f), m: Object.assign({}, m) };
       var fields = {};
       Object.keys(f).forEach(function (k) { fields[k] = P(f[k]); });
@@ -306,7 +309,7 @@
       var cur = siteState(s), prev = lastSites[s.id], ref = dref(base() + '/sites/' + s.id);
       if (JSON.stringify(cur).length > 950000) { A.toast(t('This project is too big to sync (over 1 MB).')); return; }
       if (!prev) {
-        lastSites[s.id] = cur;
+        lastSites[s.id] = cur; sent(s.id, cur);
         FB.setDoc(ref, { f: cur.f, m: cur.m, at: FB.serverTimestamp() }).catch(err);
         return;
       }
@@ -316,13 +319,22 @@
       Object.keys(cur.m).forEach(function (k) { if (cur.m[k] !== prev.m[k]) { up['m.' + k] = cur.m[k]; n++; } });
       Object.keys(prev.m).forEach(function (k) { if (!(k in cur.m)) { up['m.' + k] = FB.deleteField(); n++; } });
       if (!n) { return; }
-      lastSites[s.id] = cur;
+      lastSites[s.id] = cur; sent(s.id, cur);
       up.at = FB.serverTimestamp();
       FB.updateDoc(ref, up).catch(err);
     });
     Object.keys(lastSites).forEach(function (id) {
       if (!seen[id]) { delete lastSites[id]; FB.deleteDoc(dref(base() + '/sites/' + id)).catch(err); }
     });
+  }
+
+  // "Save" pressed: the whole project written again (not only what changed); resolves when stored
+  function saveSiteNow(s) {
+    if (!space) { return Promise.reject(new Error(t('Sign in first'))); }
+    var cur = siteState(s);
+    if (JSON.stringify(cur).length > 950000) { return Promise.reject(new Error(t('This project is too big to sync (over 1 MB).'))); }
+    lastSites[s.id] = cur; sent(s.id, cur);
+    return FB.setDoc(dref(base() + '/sites/' + s.id), { f: cur.f, m: cur.m, at: FB.serverTimestamp() });
   }
 
   // ------------------------------------------------------------------ materials, textures, settings
@@ -845,6 +857,7 @@
   window.PPCloud = {
     on: ON, t: t, start: start, route: route,
     sitesChanged: function (arr) { if (ON && started) { sitesChanged(arr); } },
+    saveSiteNow: function (s) { return ON && started ? saveSiteNow(s) : Promise.reject(new Error(t('Not connected to your account yet.'))); },
     prefsChanged: function (p) { if (ON && started) { prefsChanged(p); } },
     materialsChanged: function (list) { if (ON && started) { materialsChanged(list); } },
     texturePut: texturePut, textureDel: textureDel,

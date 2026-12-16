@@ -228,7 +228,7 @@
     'Board thickness': 'Espesor del tablero', 'Strip width': 'Ancho de la faja', 'Overhang — user side': 'Vuelo — lado del usuario', 'Overhang — client side': 'Vuelo — lado del cliente',
     'Overhang — left': 'Vuelo — izquierda', 'Overhang — right': 'Vuelo — derecha', 'Back panel (client side)': 'Panel trasero (lado del cliente)',
     'Full width, behind the pedestals': 'A todo lo ancho, detrás de los pedestales', 'Between the pedestals': 'Entre los pedestales', 'Down to the floor': 'Hasta el piso',
-    'Height under the desktop': 'Altura bajo la tapa', 'Set in from the back': 'Retirado desde atrás', 'Left side|desk': 'Lado izquierdo', 'Right side|desk': 'Lado derecho',
+    'Height under the desktop': 'Altura bajo la tapa', 'Grain': 'Veta', 'Horizontal (along the desk)': 'Horizontal (a lo largo del escritorio)', 'Vertical (up and down)': 'Vertical (de arriba abajo)', 'Set in from the back': 'Retirado desde atrás', 'Left side|desk': 'Lado izquierdo', 'Right side|desk': 'Lado derecho',
     'Pedestal': 'Pedestal', 'Cascade leg': 'Pata cascada', 'Nothing (wall or bracket)': 'Nada (pared o ménsula)', 'Position': 'Posición', 'At the end': 'En el extremo',
     'Distance from the left edge': 'Distancia desde el borde izquierdo', 'Distance from the right edge': 'Distancia desde el borde derecho', 'Centred': 'Centrado', 'Distance': 'Distancia',
     'Desktop, back panel and legs': 'Tapa, panel trasero y patas', 'Height (floor to the top of the desktop)': 'Alto (del piso a la superficie de la tapa)', 'Depth (desktop)': 'Fondo (tapa)',

@@ -244,6 +244,7 @@
       ['#', 'Back panel (client side)'],
       ['desk_back', 'Back panel (client side)', 'bool'],
       ['desk_back_mode', 'Back panel', 'sel', [['full', 'Full width, behind the pedestals'], ['between', 'Between the pedestals']], function (p) { return p.desk_back; }],
+      ['desk_back_grain', 'Grain', 'sel', [['h', 'Horizontal (along the desk)'], ['v', 'Vertical (up and down)']], function (p) { return p.desk_back; }],
       ['desk_back_floor', 'Down to the floor', 'bool', function (p) { return p.desk_back; }],
       ['desk_back_h', 'Height under the desktop', 'len', function (p) { return p.desk_back && !p.desk_back_floor; }],
       ['desk_back_inset', 'Set in from the back', 'len', function (p) { return p.desk_back && p.desk_back_mode === 'between'; }],

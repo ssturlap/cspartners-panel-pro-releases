@@ -37,7 +37,11 @@
   // the view back into the site: the composition's copies, new pieces made here (modules of the
   // site), params changed here (go to the module, so to every copy of it)
   function syncView() {
-    var site = C.site, lay = C.lay, now = new Date().toISOString();
+    var site = C.site, now = new Date().toISOString();
+    site.layouts = site.layouts || [];
+    var lay = site.layouts.find(function (l) { return l.id === C.lay.id; });
+    if (!lay) { lay = C.lay; site.layouts.push(lay); }
+    C.lay = lay;
     lay.items = C.s.modules.map(function (c) {
       var m = c.mid ? modOf(site, c.mid) : null;
       if (!m) {
@@ -1214,6 +1218,7 @@
     A.show(
       '<header class="top"><button type="button" class="icon-btn" id="back" aria-label="' + esc(t('Back')) + '">‹</button>' +
       '<h1>' + esc(lay.name) + '<span class="sub">' + esc(s.name) + '</span></h1>' +
+      '<button type="button" class="btn small primary csave" id="cSave">' + esc(t('Save')) + '</button>' +
       '<button type="button" class="icon-btn" id="cMore" aria-label="' + esc(t('More')) + '">⋯</button></header>' +
       '<div class="compose"><aside class="cpick" id="cpick"></aside><div class="cview view3d" id="cview"><div id="ctabs">' + tabsHtml() + '</div><svg id="csvg" class="csvg" preserveAspectRatio="xMidYMid meet"></svg>' +
       '<div class="side-bar" id="cSides" role="tablist">' + ['front', 'right', 'back', 'left', 'top'].map(function (k) {
@@ -1227,6 +1232,7 @@
     var host = document.getElementById('cview');
     host.insertBefore(A.viewer(), host.firstChild);
     document.getElementById('back').onclick = function () { A.go(compHash(s)); };
+    document.getElementById('cSave').onclick = function () { syncRoom(); syncView(); A.touch(C.site); A.saveNow(C.site); };
     wirePick();
     document.getElementById('cMode').onclick = function () {
       if (!A.has3d()) { return; }

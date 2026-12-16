@@ -1,15 +1,17 @@
 {
-  "version": "0.3.113",
+  "version": "0.3.114",
   "date": "2026-12-16",
-  "title": "PanelPro Web: move modules in the 3D view of a composition",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.113.rbz",
+  "title": "Desk back panel grain; Save button in compositions",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.114.rbz",
   "notes": [
-    "On a computer, in a composition's 3D view: drag a module to move it along the floor; hold Alt while dragging to raise or lower it. Its sides snap to the…",
-    "The move is saved like a move in 2D (Undo works) and the 2D views follow."
+    "Desk › Back panel (client side): Grain — Horizontal (along the desk, as before) or Vertical (up and down). The cut list length and width and the banded top…",
+    "PanelPro Web, composition: a Save button at the top. It stores the whole project now (in your account when signed in, and on this device) and says Saved, or…",
+    "Fixed (PanelPro Web, signed in): a late copy of the project coming back from your account could undo the last moves in a composition."
   ],
-  "title_es": "PanelPro Web: mover módulos en la vista 3D de una composición",
+  "title_es": "Veta del panel trasero del escritorio; botón Guardar en composiciones",
   "notes_es": [
-    "En la computadora, en la vista 3D de una composición: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo.…",
-    "El movimiento se guarda como uno en 2D (Deshacer funciona) y las vistas 2D lo siguen."
+    "Escritorio › Panel trasero (lado del cliente): Veta — Horizontal (a lo largo del escritorio, como antes) o Vertical (de arriba abajo). El largo y ancho de…",
+    "PanelPro Web, composición: un botón Guardar arriba. Guarda todo el proyecto en ese momento (en su cuenta si inició sesión, y en este dispositivo) y dice…",
+    "Corregido (PanelPro Web, con sesión iniciada): una copia tardía del proyecto que volvía de su cuenta podía deshacer los últimos movimientos en una composición."
   ]
 }

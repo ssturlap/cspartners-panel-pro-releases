@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.113** — PanelPro Web: move modules in the 3D view of a composition  
-Download [cspartners_panel_pro_0.3.113.rbz](releases/cspartners_panel_pro_0.3.113.rbz) and install it in SketchUp:
+**Latest: 0.3.114** — Desk back panel grain; Save button in compositions  
+Download [cspartners_panel_pro_0.3.114.rbz](releases/cspartners_panel_pro_0.3.114.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.114 | [cspartners_panel_pro_0.3.114.rbz](releases/cspartners_panel_pro_0.3.114.rbz) |
 | 0.3.113 | [cspartners_panel_pro_0.3.113.rbz](releases/cspartners_panel_pro_0.3.113.rbz) |
 | 0.3.112 | [cspartners_panel_pro_0.3.112.rbz](releases/cspartners_panel_pro_0.3.112.rbz) |
 | 0.3.111 | [cspartners_panel_pro_0.3.111.rbz](releases/cspartners_panel_pro_0.3.111.rbz) |
