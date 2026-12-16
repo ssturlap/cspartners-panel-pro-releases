@@ -1,15 +1,13 @@
 {
-  "version": "0.3.118",
+  "version": "0.3.119",
   "date": "2026-12-16",
-  "title": "PanelPro Web: mirror a copy in a composition",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.118.rbz",
+  "title": "PanelPro Web: the module menu in 2D too",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.119.rbz",
   "notes": [
-    "Composition: Mirror left ↔ right and Mirror top ↔ bottom for one copy (panel on the right, and the 3D right-click menu). The copy stays the same module: a…",
-    "The project manual's installer pages draw mirrored copies mirrored."
+    "Composition, 2D (front, sides, back, top): right-click a module for the same menu as in 3D — Edit module, Duplicate, Mirror left ↔ right / top ↔ bottom,…"
   ],
-  "title_es": "PanelPro Web: espejo de una copia en una composición",
+  "title_es": "PanelPro Web: el menú del módulo también en 2D",
   "notes_es": [
-    "Composición: Espejo izquierda ↔ derecha y Espejo arriba ↔ abajo para una copia (panel de la derecha y el menú de clic derecho en 3D). La copia sigue siendo…",
-    "Las páginas de instalación del manual del proyecto dibujan en espejo las copias en espejo."
+    "Composición, 2D (frente, lados, atrás, arriba): clic derecho en un módulo para el mismo menú que en 3D — Editar módulo, Duplicar, Espejo izquierda ↔ derecha…"
   ]
 }

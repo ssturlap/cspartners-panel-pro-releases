@@ -605,6 +605,7 @@
     }
     function two() { var k = Object.keys(pts); return k.length >= 2 ? [pts[k[0]], pts[k[1]]] : null; }
     svg.addEventListener('pointerdown', function (e) {
+      if (e.button === 2) { return; }               // right button: the module menu (contextmenu), no drag
       pts[e.pointerId] = { x: e.clientX, y: e.clientY };
       svg.setPointerCapture(e.pointerId);
       e.preventDefault();
@@ -673,6 +674,13 @@
     }
     svg.addEventListener('pointerup', end);
     svg.addEventListener('pointercancel', end);
+    // right-click a module: the same menu as in 3D (without Move: here they are dragged)
+    svg.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      if (C.pick || isAll()) { return; }
+      var g = e.target.closest && e.target.closest('g.cmod');
+      if (g) { if (drag) { drag = null; } moduleMenu(g.getAttribute('data-mid'), { x: e.clientX, y: e.clientY }, false); draw2d(); }
+    });
     svg.addEventListener('wheel', function (e) {
       e.preventDefault();
       setView(zoomAt(e.clientX, e.clientY, Math.pow(1.0015, e.deltaY)), false);
@@ -952,19 +960,20 @@
     redraw(false); panel();
   }
   // Right-click a module in 3D: Move, Edit module, Duplicate (another copy), Make independent
-  function on3dMenu(key, at) {
+  function on3dMenu(key, at) { moduleMenu(key, at, true); }
+  // The module menu (right-click): in 3D with Move; in 2D modules are dragged, so no Move there
+  function moduleMenu(key, at, withMove) {
     var t = A.t, it = (isAll() ? C.all : C.items).find(function (x) { return x.m.id === key; });
     if (!it) { return; }
     C.sel = key; panel();
     var others = C.site.layouts.reduce(function (a, l) { return a + l.items.filter(function (x) { return x.mid === it.m.mid; }).length; }, 0) +
                  A.soloOf(modOf(C.site, it.m.mid) || {});
-    var list = [
-      { label: t('Move'), icon: 'move', run: function () { if (P3D.moveGroup(key)) { A.toast(t('Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.')); } } },
+    var list = (withMove ? [{ label: t('Move'), icon: 'move', run: function () { if (P3D.moveGroup(key)) { A.toast(t('Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.')); } } }] : []).concat([
       { label: t('Edit module'), icon: 'edit', run: function () { editCopy(it); } },
       { label: t('Duplicate (another copy)'), icon: 'copy', run: function () { duplicateCopy(it); } },
       { label: (it.m.mx ? '✓ ' : '') + t('Mirror left ↔ right'), icon: 'mirror', run: function () { mirrorCopy(it, 'mx'); } },
       { label: (it.m.mz ? '✓ ' : '') + t('Mirror top ↔ bottom'), icon: 'mirror', run: function () { mirrorCopy(it, 'mz'); } }
-    ];
+    ]);
     if (others > 1 && !it.m.comp) { list.push({ label: t('Make independent'), icon: 'building', run: function () { makeIndependent(it); } }); }
     list.push({ label: t('Remove from this composition'), icon: 'trash', danger: true, run: function () { removeCopy(it); } });
     A.menu(it.code + ' · ' + (it.m.params.name || t('Module')), list, at);
@@ -1052,7 +1061,7 @@
     var it = C.items.find(function (x) { return x.m.id === C.sel; });
     if (!it) {
       box.innerHTML = '<p class="meta-line">' + esc(t(C.items.length ? 'Drag modules to arrange them: they snap to the floor, the wall, side by side and on top of each other. Switch the view (front, sides, back, top) to line them up. Tap one to type its position or turn it.' : C.site.modules.length ? 'This composition is empty. Add the modules to place here; the same module can go in many times.' : 'Add modules to the site first.')) + '</p>' +
-        (C.items.length && A.has3d() && window.PPDesk && window.PPDesk.on() ? '<p class="meta-line">' + esc(t('Right-click a module in 3D: Move, Edit, Duplicate, Mirror, Make independent. Drag to turn the view. Ctrl+Z undoes.')) + '</p>' : '') +
+        (C.items.length && window.PPDesk && window.PPDesk.on() ? '<p class="meta-line">' + esc(t('Right-click a module for Edit, Duplicate, Mirror, Make independent (3D: also Move; drag to turn the view). Ctrl+Z undoes.')) + '</p>' : '') +
         (C.site.modules.length ? '<div class="crow cpick-btn"><button type="button" class="btn small primary" id="cAddM" style="flex:1">+ ' + esc(t('Add module')) + '</button></div>' : '');
       var ab = document.getElementById('cAddM');
       if (ab) { ab.onclick = addMenu; }
