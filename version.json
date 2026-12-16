@@ -1,15 +1,15 @@
 {
-  "version": "0.3.117",
+  "version": "0.3.118",
   "date": "2026-12-16",
-  "title": "Manual: modules placed as in the composition",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.117.rbz",
+  "title": "PanelPro Web: mirror a copy in a composition",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.118.rbz",
   "notes": [
-    "PanelPro Web, project manual: a module turned 90° in the composition (e.g. a panel turned to stand as a back panel) and its distance from the wall come out…",
-    "Wall elevations (plugin and web): modules further back are drawn first, so a back panel stays behind the modules in front of it; every code shows on top, a…"
+    "Composition: Mirror left ↔ right and Mirror top ↔ bottom for one copy (panel on the right, and the 3D right-click menu). The copy stays the same module: a…",
+    "The project manual's installer pages draw mirrored copies mirrored."
   ],
-  "title_es": "Manual: módulos ubicados como en la composición",
+  "title_es": "PanelPro Web: espejo de una copia en una composición",
   "notes_es": [
-    "PanelPro Web, manual del proyecto: un módulo girado 90° en la composición (p. ej. un panel girado para quedar como respaldo) y su distancia a la pared salen…",
-    "Elevaciones de pared (plugin y web): los módulos más atrás se dibujan primero, así un respaldo queda detrás de los módulos delante de él; todos los códigos…"
+    "Composición: Espejo izquierda ↔ derecha y Espejo arriba ↔ abajo para una copia (panel de la derecha y el menú de clic derecho en 3D). La copia sigue siendo…",
+    "Las páginas de instalación del manual del proyecto dibujan en espejo las copias en espejo."
   ]
 }

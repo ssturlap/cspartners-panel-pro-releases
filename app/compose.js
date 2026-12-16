@@ -30,6 +30,8 @@
       if (m.comp) { c.comp = m.comp; }
       if (it.pos) { c.pos = it.pos; }
       if (it.room) { c.room = it.room; }
+      if (it.mx) { c.mx = true; }
+      if (it.mz) { c.mz = true; }
       v.modules.push(c);
     });
     return v;
@@ -54,6 +56,8 @@
         C.s.modules.forEach(function (o) { if (o.mid === m.id) { o.params = m.params; o.updated = m.updated; } });
       }
       var it = { id: c.id, mid: c.mid };
+      if (c.mx) { it.mx = true; }          // mirrored left ↔ right / top ↔ bottom: this copy only, still the same module
+      if (c.mz) { it.mz = true; }
       if (c.room) { it.room = c.room; } else if (c.pos) { it.pos = c.pos; }
       return it;
     });
@@ -99,6 +103,7 @@
     s.modules.forEach(function (m) { codes[m.id] = mc[m.mid] || '?'; n[m.mid] = (n[m.mid] || 0) + 1; });
     C.all = s.modules.slice().sort(function (a, b) { return A.codeSort(codes)(a, b) || (a.order || 0) - (b.order || 0); }).map(function (m) {
       var res = A.buildModule(m);
+      if (res && (m.mx || m.mz)) { res = A.mirroredBuild(res, m.mx, m.mz); }
       k[m.mid] = (k[m.mid] || 0) + 1;                // copies of one module: G·1, G·2…
       return { m: m, res: res, bb: bboxOf(res), code: codes[m.id] + (n[m.mid] > 1 ? '·' + k[m.mid] : '') };
     });
@@ -892,7 +897,7 @@
       if (!C.room) {
         out = C.items.map(function (it) {
           var t = T(it);
-          return { id: it.m.id, mid: it.m.mid, x: t.x, y: t.y - C.D, z: t.z, r: rotOf(it) };
+          return { id: it.m.id, mid: it.m.mid, x: t.x, y: t.y - C.D, z: t.z, r: rotOf(it), mx: !!it.m.mx, mz: !!it.m.mz };
         });
       }
     } catch (e) { out = null; }
@@ -956,11 +961,20 @@
     var list = [
       { label: t('Move'), icon: 'move', run: function () { if (P3D.moveGroup(key)) { A.toast(t('Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.')); } } },
       { label: t('Edit module'), icon: 'edit', run: function () { editCopy(it); } },
-      { label: t('Duplicate (another copy)'), icon: 'copy', run: function () { duplicateCopy(it); } }
+      { label: t('Duplicate (another copy)'), icon: 'copy', run: function () { duplicateCopy(it); } },
+      { label: (it.m.mx ? '✓ ' : '') + t('Mirror left ↔ right'), icon: 'mirror', run: function () { mirrorCopy(it, 'mx'); } },
+      { label: (it.m.mz ? '✓ ' : '') + t('Mirror top ↔ bottom'), icon: 'mirror', run: function () { mirrorCopy(it, 'mz'); } }
     ];
     if (others > 1 && !it.m.comp) { list.push({ label: t('Make independent'), icon: 'building', run: function () { makeIndependent(it); } }); }
     list.push({ label: t('Remove from this composition'), icon: 'trash', danger: true, run: function () { removeCopy(it); } });
     A.menu(it.code + ' · ' + (it.m.params.name || t('Module')), list, at);
+  }
+  // Mirror this copy (the module stays shared: its changes still reach this copy, mirrored)
+  function mirrorCopy(it, k) {
+    if (it.m[k]) { delete it.m[k]; } else { it.m[k] = true; }
+    var key = it.m.id;
+    persist(); C.refreshing = true; load(); C.refreshing = false; C.sel = key; histPush(); shareKick();
+    fitBox(); redraw(false); panel();
   }
   function editCopy(it) {
     A.editFrom({ lid: C.lay.id, iid: it.m.id, mid: it.m.mid });
@@ -1038,7 +1052,7 @@
     var it = C.items.find(function (x) { return x.m.id === C.sel; });
     if (!it) {
       box.innerHTML = '<p class="meta-line">' + esc(t(C.items.length ? 'Drag modules to arrange them: they snap to the floor, the wall, side by side and on top of each other. Switch the view (front, sides, back, top) to line them up. Tap one to type its position or turn it.' : C.site.modules.length ? 'This composition is empty. Add the modules to place here; the same module can go in many times.' : 'Add modules to the site first.')) + '</p>' +
-        (C.items.length && A.has3d() && window.PPDesk && window.PPDesk.on() ? '<p class="meta-line">' + esc(t('Right-click a module in 3D: Move, Edit, Duplicate, Make independent. Drag to turn the view. Ctrl+Z undoes.')) + '</p>' : '') +
+        (C.items.length && A.has3d() && window.PPDesk && window.PPDesk.on() ? '<p class="meta-line">' + esc(t('Right-click a module in 3D: Move, Edit, Duplicate, Mirror, Make independent. Drag to turn the view. Ctrl+Z undoes.')) + '</p>' : '') +
         (C.site.modules.length ? '<div class="crow cpick-btn"><button type="button" class="btn small primary" id="cAddM" style="flex:1">+ ' + esc(t('Add module')) + '</button></div>' : '');
       var ab = document.getElementById('cAddM');
       if (ab) { ab.onclick = addMenu; }
@@ -1057,6 +1071,8 @@
       '<div class="crow"><button type="button" class="btn small" id="cEdit" style="flex:1">' + esc(t('Edit module')) + '</button>' +
       '<button type="button" class="btn small" id="cFloor" style="flex:1">' + esc(t('Put on the floor')) + '</button>' +
       '<button type="button" class="btn small" id="cTurn" style="flex:1">↻ ' + esc(t('Turn 90°')) + '</button></div>' +
+      '<div class="crow"><button type="button" class="btn small" id="cMx" style="flex:1" aria-pressed="' + !!it.m.mx + '">⇋ ' + esc(t('Mirror left ↔ right')) + '</button>' +
+      '<button type="button" class="btn small" id="cMz" style="flex:1" aria-pressed="' + !!it.m.mz + '">⇅ ' + esc(t('Mirror top ↔ bottom')) + '</button></div>' +
       '<div class="crow"><button type="button" class="btn small" id="cDel" style="flex:1">' + esc(t('Remove from this composition')) + '</button></div>' +
       (it.m.params.panel || it.m.params.slab ? '' : '<div class="crow"><button type="button" class="btn small" id="cRun" style="flex:1">' + esc(t('Panels for a run…')) + '</button></div>') +
       (compOf(it.m.id) ? '<div class="crow"><button type="button" class="btn small" id="cComp" style="flex:1">' + esc(t('Panels over modules: top, back and sides…')) + '</button></div>' : '');
@@ -1078,6 +1094,8 @@
       A.go('#/site/' + encodeURIComponent(C.site.id) + '/m/' + encodeURIComponent(it.m.mid));
     };
     document.getElementById('cDel').onclick = function () { removeCopy(it); };
+    document.getElementById('cMx').onclick = function () { mirrorCopy(it, 'mx'); };
+    document.getElementById('cMz').onclick = function () { mirrorCopy(it, 'mz'); };
     document.getElementById('cFloor').onclick = function () { var t0 = T(it); it.m.pos.z = -it.bb.z0; if (it.m.pos.wy != null) { setY(it, t0.y); } save(); fitBox(); redraw(false); panel(); };
     document.getElementById('cTurn').onclick = function () { turn(it); };
     var rb = document.getElementById('cRun');

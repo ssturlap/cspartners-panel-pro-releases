@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.117';
-  var BUILD = 'a9a5aec908';
+  var VERSION = '0.3.118';
+  var BUILD = 'd091bdd86a';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -65,7 +65,7 @@
     'Deleted': 'Eliminado', 'Delete this site and its modules?': '¿Eliminar esta obra y sus módulos?',
     'In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.': 'En 3D: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo. Arrastre el espacio vacío para girar la vista.', 'in compositions': 'en composiciones', 'This module is used in several places': 'Este módulo se usa en varios lugares', 'stand-alone': 'independiente', 'Your changes can go to every copy, or only to this one.': 'Sus cambios pueden ir a todas las copias o solo a esta.', 'Change all copies': 'Cambiar todas las copias', 'Every composition updates': 'Se actualizan todas las composiciones', 'Only this copy': 'Solo esta copia', 'It becomes a new module': 'Pasa a ser un módulo nuevo', 'Save as a new module': 'Guardar como módulo nuevo', 'The copies keep the module as it was': 'Las copias conservan el módulo como estaba',
     'Compositions': 'Composiciones', 'New composition': 'Nueva composición', 'module placed': 'módulo colocado', 'modules placed': 'módulos colocados', 'Start your first composition': 'Empiece su primera composición', 'Place the modules that go together (a kitchen wall, a closet…). Modules you do not place stay stand-alone; the same module can be placed many times.': 'Coloque los módulos que van juntos (una pared de cocina, un clóset…). Los módulos que no coloque quedan independientes; el mismo módulo se puede colocar muchas veces.', 'Rename': 'Renombrar', 'Delete this composition?': '¿Eliminar esta composición?', 'Its modules stay in the project.': 'Sus módulos siguen en el proyecto.', 'Name of the composition': 'Nombre de la composición', 'Rename this composition': 'Renombrar esta composición', 'Project modules': 'Módulos del proyecto', 'placed': 'colocado(s)', 'Tap a module to place a copy here. The same module can go in many times; the cut list counts every copy.': 'Toque un módulo para colocar una copia aquí. El mismo módulo puede ir muchas veces; la lista de corte cuenta cada copia.', 'Remove from this composition': 'Quitar de esta composición', 'This composition is empty. Add the modules to place here; the same module can go in many times.': 'Esta composición está vacía. Agregue los módulos a colocar aquí; el mismo módulo puede ir muchas veces.', 'Panels over modules': 'Paneles sobre módulos', 'Panels over modules: top, back and sides…': 'Paneles sobre módulos: tope, panel trasero y laterales…', 'Tap the modules the panels go over (on every wall they cover), then Next.': 'Toque los módulos que cubren los paneles (en cada pared que cubren) y luego Siguiente.', 'Tap the modules the panels go over, then Next.': 'Toque los módulos que cubren los paneles y luego Siguiente.',
-    'Move': 'Mover', 'Duplicate (another copy)': 'Duplicar (otra copia)', 'Make independent': 'Hacer independiente', 'Made independent: it is a module of its own now.': 'Ahora es un módulo independiente.', 'Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.': 'Moviendo: haga clic para soltarlo, Esc para cancelar. Mantenga Alt para subirlo o bajarlo.', 'Right-click a module in 3D: Move, Edit, Duplicate, Make independent. Drag to turn the view. Ctrl+Z undoes.': 'Clic derecho en un módulo en 3D: Mover, Editar, Duplicar, Hacer independiente. Arrastre para girar la vista. Ctrl+Z deshace.',
+    'Mirror left ↔ right': 'Espejo izquierda ↔ derecha', 'Mirror top ↔ bottom': 'Espejo arriba ↔ abajo', 'Move': 'Mover', 'Duplicate (another copy)': 'Duplicar (otra copia)', 'Make independent': 'Hacer independiente', 'Made independent: it is a module of its own now.': 'Ahora es un módulo independiente.', 'Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.': 'Moviendo: haga clic para soltarlo, Esc para cancelar. Mantenga Alt para subirlo o bajarlo.', 'Right-click a module in 3D: Move, Edit, Duplicate, Mirror, Make independent. Drag to turn the view. Ctrl+Z undoes.': 'Clic derecho en un módulo en 3D: Mover, Editar, Duplicar, Espejo, Hacer independiente. Arrastre para girar la vista. Ctrl+Z deshace.',
     'Saving…': 'Guardando…', 'Not connected to your account yet.': 'Todavía no hay conexión con su cuenta.', 'Could not save to your account: ': 'No se pudo guardar en su cuenta: ',
     'Delete this module?': '¿Eliminar este módulo?', 'How many': 'Cantidad', 'Discard your changes?': '¿Descartar los cambios?',
     'This file is not a PanelPro project.': 'Este archivo no es un proyecto PanelPro.',
@@ -3474,6 +3474,48 @@
     ov.querySelector('[data-print]').onclick = function () { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { toast(e.message); } };
   }
 
+  // A built module mirrored in its own box: mx left ↔ right, mz top ↔ bottom (a copy in a composition;
+  // the panels and their sizes are the same, only where they sit and which way doors open change).
+  var mirCache = {};
+  function mirroredBuild(res, mx, mz) {
+    if (!res || (!mx && !mz)) { return res; }
+    var k = mirCache.res === res ? mirCache[(mx ? 'x' : '') + (mz ? 'z' : '')] : null;
+    if (k) { return k; }
+    var bb = res.bbox, Sx = bb[0][0] + bb[1][0], Sz = bb[0][2] + bb[1][2];
+    var parts = JSON.parse(JSON.stringify(res.parts)), movers = JSON.parse(JSON.stringify(res.movers || []));
+    parts.forEach(function (p) {
+      if (p.shape === 'cyl') {
+        var c = p.center;
+        if (mx) { c[0] = p.axis === 'x' ? Sx - c[0] - p.len : Sx - c[0]; }
+        if (mz) { c[2] = p.axis === 'z' ? Sz - c[2] - p.len : Sz - c[2]; }
+        return;
+      }
+      if (mx) {
+        if (p.axis === 'x') { p.pos = Sx - p.pos - p.thk; }
+        else { p.pts = p.pts.map(function (q) { return [Sx - q[0], q[1]]; }); }
+        if (p.rc) { p.rc = [Sx - p.rc[0], p.rc[1]]; p.rz = -(p.rz || 0); }
+      }
+      if (mz) {
+        if (p.axis === 'z') { p.pos = Sz - p.pos - p.thk; }
+        else { p.pts = p.pts.map(function (q) { return [q[0], Sz - q[1]]; }); }
+      }
+      delete p.grooves;
+    });
+    movers.forEach(function (m) {
+      if (m.pivot) {
+        if (mx) { m.pivot[0] = Sx - m.pivot[0]; }
+        if (mz) { m.pivot[2] = Sz - m.pivot[2]; }
+      }
+      if (m.kind !== 'drawer' && m.angle) {
+        // a mirror turns the opening the other way: side doors with left ↔ right, flaps with top ↔ bottom
+        if ((mx && m.axis === 'z') || (mz && m.axis === 'x')) { m.angle = -m.angle; }
+      }
+    });
+    var out = Object.assign({}, res, { parts: parts, movers: movers });
+    if (mirCache.res !== res) { mirCache = { res: res }; }
+    mirCache[(mx ? 'x' : '') + (mz ? 'z' : '')] = out;
+    return out;
+  }
   // A built module turned by r degrees (90, 180, 270) about its origin, seen from above, counter-
   // clockwise — as the composition's 3D view turns it: its parts and box, for the manual's drawings.
   function turnedBuild(res, r) {
@@ -3523,7 +3565,7 @@
     // arranged on one wall: their places there, backs against the wall
     var placeOf = function (it) {
       if (it.room) { return it.room; }
-      if (cpBy[it.id]) { var q = cpBy[it.id]; return { x: q.x, y: q.y, z: q.z, rot: 0, turn: q.r }; }
+      if (cpBy[it.id]) { var q = cpBy[it.id]; return { x: q.x, y: q.y, z: q.z, rot: 0, turn: q.r, mx: q.mx, mz: q.mz }; }
       if (inRoom || !it.pos || !isFinite(it.pos.x)) { return null; }
       var y = it.pos.wy != null && isFinite(it.pos.wy) ? -it.pos.wy : -(Number(byId[it.mid].params.depth) || 0);
       return { x: it.pos.x, y: y, z: Number(it.pos.z) || 0, rot: 0 };
@@ -3537,6 +3579,7 @@
         var m = { id: it.id, mid: m0.id, params: m0.params, updated: m0.updated, room: rm };
         var res = window.PPApp.buildModule(m);
         if (!res) { return; }
+        if (rm.mx || rm.mz || it.mx || it.mz) { res = mirroredBuild(res, rm.mx || it.mx, rm.mz || it.mz); }   // mirrored copy
         if (rm.turn) { res = turnedBuild(res, rm.turn); }   // turned in the composition: its parts turned with it
         var id = m.id, pre = id + ':';
         mods[id] = { parts: res.parts, bb: res.bbox, code: codes[m.mid] || '' };
@@ -3960,7 +4003,7 @@
   // Helpers for the composition view (web/compose.js).
   window.PPApp = {
     t: t, esc: esc, fmt: fmt, L: L, LU: LU, U: U, show: show, go: go, menu: menu, toast: toast, openPad: openPad,
-    persist: function () { persist(); }, saveNow: saveNow, codesOf: codesOf, normSite: normSite, editFrom: function (o) { editFrom = o; }, placedOf: placedOf, syncQty: syncQty, soloOf: soloOf, touch: function (x) { touch(x); }, codeSort: codeSort, dimsOf: dimsOf, matInfo: matInfo,
+    persist: function () { persist(); }, saveNow: saveNow, codesOf: codesOf, normSite: normSite, editFrom: function (o) { editFrom = o; }, mirroredBuild: mirroredBuild, placedOf: placedOf, syncQty: syncQty, soloOf: soloOf, touch: function (x) { touch(x); }, codeSort: codeSort, dimsOf: dimsOf, matInfo: matInfo,
     viewer: ensureViewer, vtTip: vtTip, sideLabel: sideLabel, has3d: function () { ensureViewer(); return has3d; }, dimsShown: dimsShown, openRender: openRender, openShare: openShare, shareRefresh: shareRefresh,
     loadPref: load, savePref: save, uid: uid, menuItemHtml: menuItemHtml, version: VERSION, build: BUILD, checkUpdate: checkUpdate, ask: ask, vtBtn: vtBtn, setOpenBtn: setOpenBtn, diagBtn: diagBtn, wireDiag: wireDiag, lang: function () { return lang; }, site: site, uk: uk,
     prefsOpt: function () { return prefs.opt; }, shareFile: shareFile, pickFile: pickFile,
