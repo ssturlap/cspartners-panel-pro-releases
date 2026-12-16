@@ -1,19 +1,17 @@
 {
-  "version": "0.3.108",
-  "date": "2026-12-15",
-  "title": "PanelPro Web: the desk in one section, inherited sizes, thickness first",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.108.rbz",
+  "version": "0.3.109",
+  "date": "2026-12-16",
+  "title": "PanelPro Web: name always in view, pedestal Dimensions",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.109.rbz",
   "notes": [
-    "PanelPro Web, a desk: no more Module and Desk sections — one row of parts, starting with Dimensions (name, how many, width, height, depth), then Desktop,…",
-    "A pedestal shows its height and depth next to its width, greyed and marked \"inherited\": they come from the desk.",
-    "Box › Construction: Panel thickness comes first (every carcass joint has it), then the construction type, the joint and what that joint brings.",
-    "On a computer the app's side menu stays open while a module is open."
+    "PanelPro Web on a computer: the module's name sits over the desk / pedestal buttons and stays there whatever section or part is open.",
+    "A pedestal's first section is called Dimensions (width, and the height and depth it inherits from the desk), on the computer and the phone.",
+    "Box › Construction: Construction type first, then Panel thickness, then the carcass joint and what that joint brings."
   ],
-  "title_es": "PanelPro Web: el escritorio en una sección, medidas heredadas, el espesor primero",
+  "title_es": "PanelPro Web: el nombre siempre a la vista, Medidas del pedestal",
   "notes_es": [
-    "PanelPro Web, un escritorio: ya no hay secciones Módulo y Escritorio — una sola fila de partes, empezando por Medidas (nombre, cantidad, ancho, alto,…",
-    "Un pedestal muestra su alto y su fondo junto al ancho, en gris y con la marca \"heredado\": vienen del escritorio.",
-    "Caja › Construcción: el espesor del tablero va primero (toda construcción de caja lo tiene), luego el tipo de construcción, la unión y lo propio de esa unión.",
-    "En la computadora el menú lateral de la app queda abierto mientras hay un módulo abierto."
+    "PanelPro Web en la computadora: el nombre del módulo va sobre los botones de escritorio / pedestal y queda ahí en cualquier sección o parte.",
+    "La primera sección de un pedestal se llama Medidas (el ancho, y el alto y fondo que hereda del escritorio), en la computadora y en el teléfono.",
+    "Caja › Construcción: primero el tipo de construcción, luego el espesor del tablero, luego la unión de la caja y lo propio de esa unión."
   ]
 }

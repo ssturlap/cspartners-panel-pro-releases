@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.108';
-  var BUILD = '5337d95391';
+  var VERSION = '0.3.109';
+  var BUILD = 'd119fc9974';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -2554,7 +2554,7 @@
     var p = FP(), ped = p !== E.params;
     var scrollY = body.scrollTop;
     // the name (computer), how many and the sizes: the first part of the Module section
-    var lead = (desk() ? '<input class="ed-name" data-text="name" value="' + esc(p.name || '') + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '">' : '') +
+    var lead = '' +
       // how many of this module the project has (cut list, manual and estimate count them all)
       (ped ? '' : '<div class="qtyrow"><span>' + esc(t('How many')) + '</span><div class="qstep"><button type="button" data-qty="-1" aria-label="−">−</button>' +
       '<b id="qtyVal">' + (E.qty || 1) + '</b><button type="button" data-qty="1" aria-label="+">+</button></div></div>') +
@@ -2591,15 +2591,15 @@
     var pcName = function (x) { return x.title || t('General'); };
     if (desk()) {
       // computer, the phone's order laid out wide: who (desk / pedestal), the section, the part
-      html += '<div class="ed-nav">' + (E.params.desk ? '<div class="ed-units">' + unitBtns('ed-unit').join('') + '</div>' : '') +
+      html += '<div class="ed-nav"><input class="ed-name" data-text="name" value="' + esc(E.params.name || '') + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '">' + (E.params.desk ? '<div class="ed-units">' + unitBtns('ed-unit').join('') + '</div>' : '') +
         (tabs.length < 2 ? '' : '<div class="ed-secs">' + tabs.map(function (x) {
-          return '<button type="button" data-tab="' + x[0] + '" aria-pressed="' + (x[0] === tab[0]) + '" title="' + esc(secSummary(x[0], p)) + '">' + esc(t(x[1])) + '</button>';
+          return '<button type="button" data-tab="' + x[0] + '" aria-pressed="' + (x[0] === tab[0]) + '" title="' + esc(secSummary(x[0], p)) + '">' + esc(tabName(x, p)) + '</button>';
         }).join('') + '</div>') +
         (pcs.length > 1 ? '<div class="ed-pcs">' + pcs.map(function (x, k) { return '<button type="button" data-pc="' + k + '" aria-pressed="' + (k === pi) + '">' + esc(pcName(x)) + '</button>'; }).join('') + '</div>' : '') + '</div>';
     } else {
       // phone: the section (tap: every section and its parts), then its parts as buttons that wrap
       if (E.params.desk) { html += '<div class="ed-units">' + unitBtns('ed-unit').join('') + '</div>'; }
-      html += '<div class="ed-secbar"><button type="button" class="ed-secbtn" data-secsheet="1"><b>' + esc(t(tab[1])) + '</b><small>' + esc(secSummary(tab[0], p)) + '</small><i>▾</i></button>' +
+      html += '<div class="ed-secbar"><button type="button" class="ed-secbtn" data-secsheet="1"><b>' + esc(tabName(tab, p)) + '</b><small>' + esc(secSummary(tab[0], p)) + '</small><i>▾</i></button>' +
         (pcs.length > 1 ? '<div class="ed-pcs">' + pcs.map(function (x, k) { return '<button type="button" data-pc="' + k + '" aria-pressed="' + (k === pi) + '">' + esc(pcName(x)) + '</button>'; }).join('') + '</div>' : '') + '</div>';
     }
     html += '<div class="tabbody">' + (pc.html ? '<div class="box fields">' + pc.html + '</div>' : '') + '</div>';
@@ -2635,11 +2635,13 @@
   // The settings of a tab as html; a group title with nothing under it is left out.
   // A section's settings split into parts at its group titles: [{ title (null = General), html }].
   // The first part may start with some html of its own (Module: name and sizes; Layout: its editor).
+  // a pedestal's Module section only holds its sizes: "Dimensions"
+  function tabName(x, p) { return t(x[0] === 'module' && p && p.in_desk ? 'Dimensions' : x[1]); }
   // Box › Construction: what every joint has (the panel thickness) before what one joint brings
   function boxDefs() {
     var l = (F().SECTIONS.box || []).slice(), i = l.findIndex(function (d) { return d[0] === 't'; });
     if (i < 0) { return l; }
-    var td = l.splice(i, 1)[0], h = l.findIndex(function (d) { return d[0] === '#' && d[1] === 'Construction'; });
+    var td = l.splice(i, 1)[0], h = l.findIndex(function (d) { return d[0] === 'construction'; });
     l.splice(h + 1, 0, td);
     return l;
   }
@@ -2698,7 +2700,7 @@
     var ub = unitBtns('ed-unit'), ui = units().findIndex(function (x) { return x[0] === E.unit; });
     m.innerHTML = ub.slice(0, ui + 1).join('') + tabs.map(function (x) {
       var on = x[0] === tab[0];
-      return '<button type="button" class="ed-mi' + (on ? ' on' : '') + '" data-sec="' + x[0] + '"><b>' + esc(t(x[1])) + '</b><small>' + esc(secSummary(x[0], p)) + '</small></button>' +
+      return '<button type="button" class="ed-mi' + (on ? ' on' : '') + '" data-sec="' + x[0] + '"><b>' + esc(tabName(x, p)) + '</b><small>' + esc(secSummary(x[0], p)) + '</small></button>' +
         (on && pcs.length > 1 ? pcs.map(function (y, k) {
           return '<button type="button" class="ed-sub' + (k === pi ? ' on' : '') + '" data-pc="' + k + '">' + esc(y.title || t('General')) + '</button>';
         }).join('') : '');
@@ -2730,7 +2732,7 @@
     w.innerHTML = '<div class="ss-box"><div class="ss-h"><b>' + esc(t('Sections')) + '</b><button type="button" class="icon-btn" data-ssclose="1" aria-label="' + esc(t('Close')) + '">✕</button></div>' +
       tabs.map(function (x) {
         var pcs = tabPieces(x, p, x[0] === 'module' ? '-' : x[0] === 'layout' ? '-' : '');
-        return '<button type="button" class="ed-mi' + (x[0] === E.tab ? ' on' : '') + '" data-sec="' + x[0] + '"><b>' + esc(t(x[1])) + '</b><small>' + esc(secSummary(x[0], p)) + '</small></button>' +
+        return '<button type="button" class="ed-mi' + (x[0] === E.tab ? ' on' : '') + '" data-sec="' + x[0] + '"><b>' + esc(tabName(x, p)) + '</b><small>' + esc(secSummary(x[0], p)) + '</small></button>' +
           (pcs.length > 1 ? pcs.map(function (y, k) {
             return '<button type="button" class="ed-sub' + (x[0] === E.tab && k === E.pi ? ' on' : '') + '" data-sec="' + x[0] + '" data-pc="' + k + '">' + esc(y.title || t('General')) + '</button>';
           }).join('') : '');
@@ -2946,6 +2948,8 @@
         changed(false);
       } else if ((a = el.getAttribute('data-sel'))) {
         p[a] = el.value; changed(false);
+      } else if (el.classList.contains('ed-name')) {
+        E.params.name = el.value.trim(); E.dirty = true;
       } else if ((a = el.getAttribute('data-text'))) {
         p[a] = el.value.trim();
         if (/^mat_/.test(a)) { F().followMats(p); }
