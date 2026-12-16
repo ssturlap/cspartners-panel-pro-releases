@@ -1,19 +1,13 @@
 {
-  "version": "0.3.115",
+  "version": "0.3.116",
   "date": "2026-12-16",
-  "title": "PanelPro Web: right-click menu for modules in the 3D composition",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.115.rbz",
+  "title": "Renders carry the PanelPro mark",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.116.rbz",
   "notes": [
-    "Composition, 3D, on a computer: dragging only turns the view now. Right-click a module: Move (it follows the mouse along the floor, Alt held: up and down;…",
-    "Ctrl+Z / Ctrl+Shift+Z undo and redo in compositions again (moves in 2D and 3D, copies added or removed).",
-    "The Save button at the top of a composition is a normal size on a computer.",
-    "3D preview (plugin too): Ctrl+Z no longer switches the left button to zoom."
+    "A render saved or shared (render window › Save image in the plugin and PanelPro Web; Renders gallery › Save image and Share) gets the CSPartners · Panel Pro…"
   ],
-  "title_es": "PanelPro Web: menú de clic derecho para módulos en la composición 3D",
+  "title_es": "Los renders llevan la marca de PanelPro",
   "notes_es": [
-    "Composición, 3D, en la computadora: arrastrar ahora solo gira la vista. Clic derecho en un módulo: Mover (sigue al mouse por el piso, con Alt: arriba y…",
-    "Ctrl+Z / Ctrl+Shift+Z deshacen y rehacen otra vez en las composiciones (movimientos en 2D y 3D, copias agregadas o quitadas).",
-    "El botón Guardar arriba de una composición tiene un tamaño normal en la computadora.",
-    "Vista 3D (también en el plugin): Ctrl+Z ya no cambia el botón izquierdo a zoom."
+    "Un render guardado o compartido (ventana de render › Guardar imagen en el plugin y PanelPro Web; galería de Renders › Guardar imagen y Compartir) lleva la…"
   ]
 }

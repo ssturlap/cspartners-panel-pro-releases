@@ -193,9 +193,12 @@
     function saveCur() {
       var u = S.cur && img(S.cur.id, S.v);
       if (!u) { return; }
-      var m = /^data:([^;]+);base64,(.*)$/.exec(u);
-      var name = (ctx.title || 'PanelPro').replace(/[^\w\- ]+/g, '').trim() + ' render v' + S.v + (m[1] === 'image/png' ? '.png' : '.jpg');
-      ctx.save(m[2], m[1], name);
+      stamp(u, function (su) {       // with the PanelPro mark in the corner
+        var m = /^data:([^;]+);base64,(.*)$/.exec(su);
+        if (!m) { return; }
+        var name = (ctx.title || 'PanelPro').replace(/[^\w\- ]+/g, '').trim() + ' render v' + S.v + (m[1] === 'image/png' ? '.png' : '.jpg');
+        ctx.save(m[2], m[1], name);
+      });
     }
 
     function verLabel(x) { return 'v' + x.v + (x.parent ? ' ← v' + x.parent : '') + (x.prompt ? ' · ' + x.prompt : ''); }
@@ -313,5 +316,43 @@
     }, function (e) { S.err = (e && e.message) || ''; draw(); });
   }
 
-  window.PPRender = { open: open, SCENE_LABEL: SCENE_LABEL };
+  // The PanelPro mark on a saved / shared picture: bottom-right corner, a dark rounded tag with the
+  // three gold bars and "CSPartners · Panel Pro", sized to the picture. url: data URL or blob URL;
+  // done(dataURL) — the picture with the mark (JPEG unless it was PNG); the original if drawing fails.
+  function stamp(url, done) {
+    var im = new Image();
+    im.onload = function () {
+      try {
+        var W = im.naturalWidth, H = im.naturalHeight, c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        var x = c.getContext('2d');
+        x.drawImage(im, 0, 0);
+        var u = Math.max(10, Math.round(Math.min(W, H) * 0.022));   // text size
+        var font = '700 ' + u + 'px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+        var font2 = '500 ' + u + 'px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+        x.font = font; var wCS = x.measureText('CS').width, wP = x.measureText('Partners').width;
+        x.font = font2; var wR = x.measureText(' · Panel Pro').width;
+        var bw = u * 0.36, bg = u * 0.22, markW = 3 * bw + 2 * bg, pad = u * 0.7, gap = u * 0.55;
+        var tw = pad + markW + gap + wCS + wP + wR + pad, th = u * 2.1, m = Math.round(u * 1.1);
+        var x0 = W - m - tw, y0 = H - m - th, r = th * 0.28;
+        x.fillStyle = 'rgba(29, 42, 48, 0.82)';
+        x.beginPath(); x.moveTo(x0 + r, y0); x.lineTo(x0 + tw - r, y0); x.quadraticCurveTo(x0 + tw, y0, x0 + tw, y0 + r);
+        x.lineTo(x0 + tw, y0 + th - r); x.quadraticCurveTo(x0 + tw, y0 + th, x0 + tw - r, y0 + th); x.lineTo(x0 + r, y0 + th);
+        x.quadraticCurveTo(x0, y0 + th, x0, y0 + th - r); x.lineTo(x0, y0 + r); x.quadraticCurveTo(x0, y0, x0 + r, y0); x.fill();
+        var base = y0 + th / 2 + u * 0.55, mh = u * 1.1;
+        x.fillStyle = '#f3c623';
+        [1, 0.62, 1].forEach(function (k, i) { x.fillRect(x0 + pad + i * (bw + bg), base - mh * k, bw, mh * k); });
+        var tx = x0 + pad + markW + gap, ty = y0 + th / 2;
+        x.textBaseline = 'middle';
+        x.font = font; x.fillStyle = '#ffffff'; x.fillText('CS', tx, ty);
+        x.fillStyle = '#f3c623'; x.fillText('Partners', tx + wCS, ty);
+        x.font = font2; x.fillStyle = '#ffffff'; x.fillText(' · Panel Pro', tx + wCS + wP, ty);
+        done(/^data:image\/png/.test(url) ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.92));
+      } catch (e) { done(url); }
+    };
+    im.onerror = function () { done(url); };
+    im.src = url;
+  }
+
+  window.PPRender = { open: open, SCENE_LABEL: SCENE_LABEL, stamp: stamp };
 })();

@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.115';
-  var BUILD = '1c23c668fd';
+  var VERSION = '0.3.116';
+  var BUILD = 'a1990638c3';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -605,7 +605,13 @@
   // picture to see it big, save it, or open it in the render window to change it.
   // Share a picture (data URL) with the phone's share sheet (WhatsApp, mail…); where the browser
   // can't share files, it is saved instead.
-  function shareImage(url, name, title) {
+  function shareImage(url0, name, title) {
+    // with the PanelPro mark in the corner
+    if (window.PPRender && window.PPRender.stamp && !shareImage.stamped) {
+      window.PPRender.stamp(url0, function (u) { shareImage.stamped = true; try { shareImage(u, name, title); } finally { shareImage.stamped = false; } });
+      return;
+    }
+    var url = url0;
     var save = function () {
       var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       toast(t('Picture saved.'));
@@ -681,8 +687,9 @@
           img(rid, v, null).then(function (u) { url = u; box.querySelector('.gal-big').innerHTML = '<img alt="" src="' + u + '">'; });
           box.querySelector('[data-g="save"]').onclick = function () {
             if (!url) { return; }
-            var a = document.createElement('a'); a.href = url; a.download = (s.name + ' ' + (r.title || '').split(' · ')[0] + ' v' + v).replace(/[^\w\- ]+/g, '') + '.jpg';
-            document.body.appendChild(a); a.click(); a.remove();
+            var nm = (s.name + ' ' + (r.title || '').split(' · ')[0] + ' v' + v).replace(/[^\w\- ]+/g, '') + '.jpg';
+            var dl = function (u2) { var a = document.createElement('a'); a.href = u2; a.download = nm; document.body.appendChild(a); a.click(); a.remove(); };
+            if (window.PPRender && window.PPRender.stamp) { window.PPRender.stamp(url, dl); } else { dl(url); }
           };
           box.querySelector('[data-g="share"]').onclick = function () { if (url) { shareImage(url, fname(r, v), r.title || s.name); } };
           box.querySelector('[data-g="open"]').onclick = function () { close(); openRender.target = ''; openRender(s, r.title || s.name, [], null, { rid: rid, v: v }); };
