@@ -1448,3 +1448,38 @@ body.desk .ed2 .tabbody .box.fields > :is(.readout, .matrow, .mattools, .measure
 .lay2-l .lmode { width: 100%; }
 /* phone: a tick's sub-options indented under it too */
 body:not(.desk) .box.fields .sub { margin: 0 0 6px 6px; padding-left: 12px; border-left: 3px solid var(--tape); }
+
+/* ---------------------------------------------------------------- compositions: list, module picker */
+.clist { max-width: 760px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.clist > .btn { align-self: flex-start; }
+.clist-rows { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.clist-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: 1px solid var(--line); cursor: pointer; }
+.clist-row:first-child { border-top: 0; }
+.clist-row:hover { background: #fdf3cf; }
+.clist-row .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.clist-row small { color: var(--muted); font-weight: 600; }
+.clist-ico .mi { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.clist-ico span { display: none; }
+.cpick { display: none; }
+@media (min-width: 960px) {
+  .cpick { display: flex; flex-direction: column; gap: 6px; width: 250px; flex: none; padding: 14px 10px; border-right: 1px solid var(--line); overflow-y: auto; }
+  .cpanel .cpick-btn { display: none; }
+}
+.cpick-h { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 4px 4px; }
+.cpick-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font: inherit; color: inherit; }
+.cpick-row:hover { border-color: #d9a900; background: #fdf3cf; }
+.cpick-row .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cpick-row b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cpick-row small { color: var(--muted); font-size: 12px; }
+.cpick-n { font-size: 11px; font-weight: 800; background: #fdf3cf; color: #231d00; border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+.cpick-plus { font-size: 20px; font-weight: 700; color: #d9a900; }
+.cpick .meta-line { font-size: 12px; margin: 6px 4px; }
+/* the editor's "How many": copies placed in compositions */
+.qtyrow .qplaced { flex-basis: 100%; text-align: right; color: var(--muted); font-weight: 600; }
+.qtyrow { flex-wrap: wrap; }
+/* a question with several answers, or a name to type */
+.ask-choices { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.ask-choices .btn { flex-direction: column; align-items: flex-start; height: auto; padding: 10px 14px; text-align: left; }
+.ask-choices .btn small { font-weight: 500; opacity: .85; }
+.ask-choices .btn.ghost { align-items: center; border-color: transparent; background: none; }
+.ask-in { width: 100%; margin-top: 10px; padding: 10px 12px; font: inherit; border: 1px solid var(--line); border-radius: 10px; }

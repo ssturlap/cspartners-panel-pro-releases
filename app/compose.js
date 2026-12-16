@@ -5,11 +5,58 @@
  * module ({ x, z } in mm: x = left of the carcass from the composition's left, z = height of the
  * module's base above the floor) and travel with the site in the project file.
  * Every module is still built by the shared engine; this screen only places the results.
+ *
+ * A site has several compositions (s.layouts, see normSite in app.js). Each starts empty; its
+ * items are copies of the site's modules (the same module can be placed many times). This screen
+ * works on a "view" of one composition: C.s.modules = one object per copy ({ id: copy id, mid:
+ * module id, params: the module's, pos / room: the copy's place }), C.s.comps = its panels over
+ * modules. syncView() writes the view back to the site (copies, new pieces, changed params).
  */
 (function () {
   'use strict';
   var A = null; // app helpers (window.PPApp)
-  var C = null; // { s, items: [{ m, res, bb, code }], sel, mode }
+  var C = null; // { site, lay, s: view, items: [{ m, res, bb, code }], sel, mode }
+
+  // ------------------------------------------------------------------ the view of one composition
+  function modOf(site, id) { return site.modules.find(function (m) { return m.id === id; }) || null; }
+  function makeView(site, lay) {
+    var v = { id: site.id, name: site.name, comps: lay.comps || [], modules: [] };
+    Object.defineProperty(v, 'next_order', { get: function () { return site.next_order; }, set: function (x) { site.next_order = x; } });
+    Object.defineProperty(v, 'updated', { get: function () { return site.updated; }, set: function (x) { site.updated = x; } });
+    lay.items.forEach(function (it) {
+      var m = modOf(site, it.mid);
+      if (!m) { return; }
+      var c = { id: it.id, mid: m.id, params: m.params, updated: m.updated, order: m.order };
+      if (m.comp) { c.comp = m.comp; }
+      if (it.pos) { c.pos = it.pos; }
+      if (it.room) { c.room = it.room; }
+      v.modules.push(c);
+    });
+    return v;
+  }
+  // the view back into the site: the composition's copies, new pieces made here (modules of the
+  // site), params changed here (go to the module, so to every copy of it)
+  function syncView() {
+    var site = C.site, lay = C.lay, now = new Date().toISOString();
+    lay.items = C.s.modules.map(function (c) {
+      var m = c.mid ? modOf(site, c.mid) : null;
+      if (!m) {
+        m = { id: A.uid(), order: c.order != null ? c.order : site.next_order++, created: now, updated: c.updated || now, params: c.params, solo: 0 };
+        if (c.comp) { m.comp = c.comp; }
+        site.modules.push(m);
+        c.mid = m.id;
+      } else if (m.params !== c.params) {
+        m.params = c.params; m.updated = c.updated || now;
+        C.s.modules.forEach(function (o) { if (o.mid === m.id) { o.params = m.params; o.updated = m.updated; } });
+      }
+      var it = { id: c.id, mid: c.mid };
+      if (c.room) { it.room = c.room; } else if (c.pos) { it.pos = c.pos; }
+      return it;
+    });
+    lay.comps = C.s.comps || [];
+    A.normSite(site);
+  }
+  function persist() { syncView(); A.touch(C.site); A.persist(); }
 
   var SNAP_PX = 14;
 
@@ -23,6 +70,11 @@
   // cabinets) side by side at their own height, both runs starting at the left.
   function autoPlace(items) {
     var xf = 0, xu = 0;
+    items.forEach(function (it) {                    // new copies go to the right of the placed ones
+      if (!(it.m.pos && isFinite(it.m.pos.x))) { return; }
+      var x1 = it.m.pos.x + it.bb.x1;
+      if ((Number(it.m.pos.z) || 0) > 0 && Number(it.m.params.elevation) > 0) { xu = Math.max(xu, x1); } else { xf = Math.max(xf, x1); }
+    });
     items.forEach(function (it) {
       if (it.m.pos && isFinite(it.m.pos.x)) { return; }
       var elev = Number(it.m.params.elevation) || 0;
@@ -35,14 +87,16 @@
   function load() {
     load0();
     if (!C.refreshing && refreshComps()) {        // modules of a composition changed: its pieces are made again
-      C.refreshing = true; A.persist(); load0(); C.refreshing = false;
+      C.refreshing = true; persist(); load0(); C.refreshing = false;
     }
   }
   function load0() {
-    var s = C.s, codes = A.codesOf(s);
-    C.all = s.modules.slice().sort(A.codeSort(codes)).map(function (m) {
+    var s = C.s, mc = A.codesOf(C.site), codes = {}, n = {}, k = {};
+    s.modules.forEach(function (m) { codes[m.id] = mc[m.mid] || '?'; n[m.mid] = (n[m.mid] || 0) + 1; });
+    C.all = s.modules.slice().sort(function (a, b) { return A.codeSort(codes)(a, b) || (a.order || 0) - (b.order || 0); }).map(function (m) {
       var res = A.buildModule(m);
-      return { m: m, res: res, bb: bboxOf(res), code: codes[m.id] || '?' };
+      k[m.mid] = (k[m.mid] || 0) + 1;                // copies of one module: G·1, G·2…
+      return { m: m, res: res, bb: bboxOf(res), code: codes[m.id] + (n[m.mid] > 1 ? '·' + k[m.mid] : '') };
     });
     C.room = null;
     if (C.all.some(function (it) { return it.m.room; })) { loadRoom(); return; }
@@ -80,7 +134,7 @@
                       z: Number(it.m.params.elevation) || 0, rot: w.rot };
         end += it.bb.x1 - it.bb.x0;
       });
-      A.persist();
+      persist();
       try { L = roomCall(); } catch (e2) { A.toast(e2.message); }
     }
     C.room = L;
@@ -111,10 +165,10 @@
                     z: it.m.pos.z, rot: r.rot != null ? r.rot : w.rot };
     });
   }
-  function save() { syncRoom(); A.persist(); histPush(); shareKick(); }
+  function save() { syncRoom(); persist(); histPush(); shareKick(); }
   // ------------------------------------------------------------------ shared 3D view of this composition
-  function shareTarget() { return 'c:' + (C.room ? String(C.tab) : 'main'); }
-  function shareTitle() { return A.t('Composition') + (C.room && C.wall ? ' — ' + (C.wall.name || '') : '') + ' · ' + C.s.name; }
+  function shareTarget() { return C.lay.legacy ? 'c:' + (C.room ? String(C.tab) : 'main') : 'c:' + C.lay.id + (C.room ? ':' + String(C.tab) : ''); }
+  function shareTitle() { return (C.lay.name || A.t('Composition')) + (C.room && C.wall ? ' — ' + (C.wall.name || '') : '') + ' · ' + C.site.name; }
   function shareData() {
     var parts = [], movers = [], places = null;
     if (isAll()) {
@@ -135,11 +189,11 @@
   }
   // a link to this composition is brought up to date after a change (and when the screen opens:
   // its modules may have been edited since)
-  function shareKick() { if (A.shareRefresh) { A.shareRefresh(C.s, shareTarget(), shareTitle(), shareData()); } }
+  function shareKick() { if (A.shareRefresh) { A.shareRefresh(C.site, shareTarget(), shareTitle(), shareData()); } }
   // ------------------------------------------------------------------ undo / redo
   // Every change of the composition (moves, pieces, compositions) is kept: Ctrl+Z / Ctrl+Shift+Z
   // (Ctrl+Y) or the ↶ ↷ buttons step back and forth.
-  function histSnap() { return JSON.stringify({ modules: C.s.modules, comps: C.s.comps || [] }); }
+  function histSnap() { return JSON.stringify({ modules: C.site.modules, layouts: C.site.layouts }); }
   function histPush() {
     if (!C || !C.hist) { return; }
     var j = histSnap();
@@ -156,8 +210,10 @@
     if (i < 0 || i >= C.hist.length) { return; }
     C.hi = i;
     var o = JSON.parse(C.hist[i]);
-    C.s.modules = o.modules; C.s.comps = o.comps;
-    C.s.updated = new Date().toISOString();
+    C.site.modules = o.modules; C.site.layouts = o.layouts;
+    C.site.updated = new Date().toISOString();
+    C.lay = C.site.layouts.find(function (l) { return l.id === C.lay.id; }) || C.lay;
+    C.s = makeView(C.site, C.lay);
     A.persist();
     C.sel = null; C.pick = null;
     C.refreshing = true; load(); C.refreshing = false;
@@ -801,7 +857,7 @@
     sheet.addEventListener('click', function (e) { if (e.target === sheet) { close(); } });
     window.PPCompForm.render(sheet.firstChild, {
       t: t, show: function (v) { return A.L(v); }, units: A.U(), lang: A.lang(), opts: c.opts, focus: isNew ? 'stone' : null,
-      name: t('Composition') + ' · ' + c.mods.length + ' ' + t('modules'),
+      name: t('Panels over modules') + ' · ' + c.mods.length + ' ' + t('modules'),
       parse: function (x) { var v = window.PP_CALC ? window.PP_CALC(x) : parseFloat(String(x).replace(',', '.')); return v == null || !isFinite(v) ? null : v * A.uk(); },
       mats: list.map(function (x) { return x.name; }),
       plan: function (opts, done) {
@@ -814,7 +870,7 @@
         if (!opts.top && !opts.back && !opts.sides) {        // nothing left: no composition
           C.s.comps = C.s.comps.filter(function (x) { return x !== c; });
         }
-        A.persist(); close();
+        persist(); close();
         C.pick = null; C.pickFor = null; load(); fitBox(); redraw(false); panel(); histPush();
         A.toast(t('Pieces') + ': ' + res.pieces.length);
       },
@@ -823,13 +879,17 @@
   }
   // From other screens (a module of the site was edited or removed): pieces made again.
   function refreshSite(s) {
-    if (!s || !s.comps || !s.comps.length) { return false; }
-    var keep = C;
+    if (!s) { return false; }
     A = window.PPApp;
-    C = { s: s, items: [], refreshing: true };
-    var changed = false;
-    try { load0(); changed = refreshComps(); } catch (e) { changed = false; }
+    A.normSite(s);
+    var keep = C, changed = false;
+    (s.layouts || []).forEach(function (l) {
+      if (!l.comps || !l.comps.length) { return; }
+      C = { site: s, lay: l, s: makeView(s, l), items: [], refreshing: true };
+      try { load0(); if (refreshComps()) { syncView(); changed = true; } } catch (e) { /* */ }
+    });
     C = keep;
+    if (C && C.site === s) { C.s = makeView(s, C.lay); }
     return changed;
   }
 
@@ -861,7 +921,7 @@
     if (!box) { return; }
     var t = A.t, esc = A.esc;
     if (C.pick) {
-      box.innerHTML = '<p class="meta-line">' + esc(t(C.pickFor === 'comp' ? (C.room ? 'Tap the modules of the composition (on every wall it covers), then Next.' : 'Tap the modules of the composition, then Next.') : 'Tap the modules of the run, then Next.')) + '</p>' +
+      box.innerHTML = '<p class="meta-line">' + esc(t(C.pickFor === 'comp' ? (C.room ? 'Tap the modules the panels go over (on every wall they cover), then Next.' : 'Tap the modules the panels go over, then Next.') : 'Tap the modules of the run, then Next.')) + '</p>' +
         '<div class="crow"><b class="grow">' + C.pick.length + ' ' + esc(t('selected')) + '</b>' +
         '<button type="button" class="btn small" id="cPickNo">' + esc(t('Cancel')) + '</button>' +
         '<button type="button" class="btn small primary" id="cPickGo"' + (C.pick.length ? '' : ' disabled') + '>' + esc(t('Next')) + '</button></div>';
@@ -880,7 +940,10 @@
     }
     var it = C.items.find(function (x) { return x.m.id === C.sel; });
     if (!it) {
-      box.innerHTML = '<p class="meta-line">' + esc(t(C.items.length ? 'Drag modules to arrange them: they snap to the floor, the wall, side by side and on top of each other. Switch the view (front, sides, back, top) to line them up. Tap one to type its position or turn it.' : 'Add modules to the site first.')) + '</p>';
+      box.innerHTML = '<p class="meta-line">' + esc(t(C.items.length ? 'Drag modules to arrange them: they snap to the floor, the wall, side by side and on top of each other. Switch the view (front, sides, back, top) to line them up. Tap one to type its position or turn it.' : C.site.modules.length ? 'This composition is empty. Add the modules to place here; the same module can go in many times.' : 'Add modules to the site first.')) + '</p>' +
+        (C.site.modules.length ? '<div class="crow cpick-btn"><button type="button" class="btn small primary" id="cAddM" style="flex:1">+ ' + esc(t('Add module')) + '</button></div>' : '');
+      var ab = document.getElementById('cAddM');
+      if (ab) { ab.onclick = addMenu; }
       return;
     }
     var w = wbox(it), gap = Math.round((C.D - w.y1) * 10) / 10;
@@ -896,8 +959,9 @@
       '<div class="crow"><button type="button" class="btn small" id="cEdit" style="flex:1">' + esc(t('Edit module')) + '</button>' +
       '<button type="button" class="btn small" id="cFloor" style="flex:1">' + esc(t('Put on the floor')) + '</button>' +
       '<button type="button" class="btn small" id="cTurn" style="flex:1">↻ ' + esc(t('Turn 90°')) + '</button></div>' +
+      '<div class="crow"><button type="button" class="btn small" id="cDel" style="flex:1">' + esc(t('Remove from this composition')) + '</button></div>' +
       (it.m.params.panel || it.m.params.slab ? '' : '<div class="crow"><button type="button" class="btn small" id="cRun" style="flex:1">' + esc(t('Panels for a run…')) + '</button></div>') +
-      (compOf(it.m.id) ? '<div class="crow"><button type="button" class="btn small" id="cComp" style="flex:1">' + esc(t('Composition: top, back and side panels…')) + '</button></div>' : '');
+      (compOf(it.m.id) ? '<div class="crow"><button type="button" class="btn small" id="cComp" style="flex:1">' + esc(t('Panels over modules: top, back and sides…')) + '</button></div>' : '');
     box.querySelectorAll('[data-cpos]').forEach(function (b) {
       b.onclick = function () {
         var k = b.getAttribute('data-cpos');
@@ -911,7 +975,11 @@
     box.querySelectorAll('[data-turn]').forEach(function (b) {
       b.onclick = function () { turnPanel(it, b.getAttribute('data-turn')); };
     });
-    document.getElementById('cEdit').onclick = function () { A.go('#/site/' + encodeURIComponent(C.s.id) + '/m/' + encodeURIComponent(it.m.id)); };
+    document.getElementById('cEdit').onclick = function () {
+      A.editFrom({ lid: C.lay.id, iid: it.m.id, mid: it.m.mid });
+      A.go('#/site/' + encodeURIComponent(C.site.id) + '/m/' + encodeURIComponent(it.m.mid));
+    };
+    document.getElementById('cDel').onclick = function () { removeCopy(it); };
     document.getElementById('cFloor').onclick = function () { var t0 = T(it); it.m.pos.z = -it.bb.z0; if (it.m.pos.wy != null) { setY(it, t0.y); } save(); fitBox(); redraw(false); panel(); };
     document.getElementById('cTurn').onclick = function () { turn(it); };
     var rb = document.getElementById('cRun');
@@ -931,7 +999,7 @@
       it.m.room = { x: Math.round((wc[0] - (c[0] * Math.cos(a1) - c[1] * Math.sin(a1))) * 10) / 10,
                     y: Math.round((wc[1] - (c[0] * Math.sin(a1) + c[1] * Math.cos(a1))) * 10) / 10,
                     z: rm.z, rot: ((Number(rm.rot) || 0) + 90) % 360 };
-      A.persist(); histPush(); shareKick();
+      persist(); histPush(); shareKick();
       var id = it.m.id;
       load();
       var wi = C.room ? C.room.walls.findIndex(function (w) { return w.mods.some(function (x) { return x.id === id; }); }) : -1;
@@ -1000,11 +1068,124 @@
     if (C.mode === '2d') { draw2d(); } else { P3D.resize(); draw3d(reset); }
   }
 
-  function render(s) {
+  // ------------------------------------------------------------------ the list of compositions
+  function compHash(s, l) { return '#/site/' + encodeURIComponent(s.id) + '/compose' + (l ? '/' + encodeURIComponent(l.id) : ''); }
+  function renameLay(s, l, then) {
+    A.ask({ title: A.t('Name of the composition'), input: l.name || '', ok: A.t('Save') }).then(function (v) {
+      if (!v) { return; }
+      l.name = v; A.touch(s); A.persist(); if (then) { then(); }
+    });
+  }
+  function newLay(s) {
+    var n = s.layouts.length + 1;
+    while (s.layouts.some(function (l) { return l.name === A.t('Composition') + ' ' + n; })) { n++; }
+    var l = { id: A.uid(), name: A.t('Composition') + ' ' + n, items: [], comps: [] };
+    s.layouts.push(l); A.touch(s); A.persist();
+    return l;
+  }
+  function list(s) {
     A = window.PPApp;
     var t = A.t, esc = A.esc;
-    var keep = C && C.s === s;
-    C = { s: s, items: [], sel: keep ? C.sel : null, tab: keep ? C.tab : null, pick: null, mode: A.has3d() ? A.loadPref('panelpro.web.cmode', '2d') : '2d',
+    A.normSite(s); A.persist();
+    // came from the project's Share › 3D view with one composition: straight into it
+    if (A.openRender.shareNext && s.layouts.length === 1) { A.go(compHash(s, s.layouts[0]), true); return; }
+    A.show(
+      '<header class="top"><button type="button" class="icon-btn" id="back" aria-label="' + esc(t('Back')) + '">‹</button>' +
+      '<h1>' + esc(t('Compositions')) + '<span class="sub">' + esc(s.name) + '</span></h1></header>' +
+      '<div class="clist"><button type="button" class="btn primary" id="cNew">+ ' + esc(t('New composition')) + '</button>' +
+      (s.layouts.length ? '<div class="clist-rows">' + s.layouts.map(function (l, i) {
+        var n = l.items.filter(function (it) { var m = s.modules.find(function (x) { return x.id === it.mid; }); return m && !m.comp; }).length;
+        return '<div class="clist-row" data-open="' + i + '"><span class="clist-ico">' + A.menuItemHtml({ label: '', icon: 'layout' }) + '</span>' +
+          '<span class="grow"><b>' + esc(l.name) + '</b><small>' + n + ' ' + esc(t(n === 1 ? 'module placed' : 'modules placed')) + '</small></span>' +
+          '<button type="button" class="icon-btn" data-more="' + i + '" aria-label="' + esc(t('More')) + '">⋯</button></div>';
+      }).join('') + '</div>' :
+        '<div class="empty"><h2>' + esc(t('Start your first composition')) + '</h2><p>' + esc(t('Place the modules that go together (a kitchen wall, a closet…). Modules you do not place stay stand-alone; the same module can be placed many times.')) + '</p></div>') +
+      '</div>'
+    );
+    document.getElementById('back').onclick = function () { A.go('#/site/' + encodeURIComponent(s.id)); };
+    document.getElementById('cNew').onclick = function () { A.go(compHash(s, newLay(s))); };
+    document.querySelectorAll('[data-open]').forEach(function (r) {
+      r.onclick = function (e) { if (e.target.closest('[data-more]')) { return; } A.go(compHash(s, s.layouts[Number(r.getAttribute('data-open'))])); };
+    });
+    document.querySelectorAll('[data-more]').forEach(function (b) {
+      b.onclick = function () {
+        var l = s.layouts[Number(b.getAttribute('data-more'))];
+        A.menu(l.name, [
+          { label: t('Rename'), icon: 'edit', run: function () { renameLay(s, l, function () { list(s); }); } },
+          { label: t('Duplicate'), icon: 'copy', run: function () {
+            var c = JSON.parse(JSON.stringify(l)), ids = {};
+            c.id = A.uid(); c.name = l.name + ' (' + t('copy') + ')'; delete c.legacy;
+            c.items.forEach(function (it) { var n = A.uid(); ids[it.id] = n; it.id = n; });
+            c.comps = [];                          // its panels over modules are made again there if wanted
+            c.items = c.items.filter(function (it) { var m = s.modules.find(function (x) { return x.id === it.mid; }); return m && !m.comp; });
+            s.layouts.splice(s.layouts.indexOf(l) + 1, 0, c); A.normSite(s); A.touch(s); A.persist(); list(s);
+          } },
+          { label: t('Delete'), icon: 'trash', danger: true, run: function () {
+            A.ask({ title: t('Delete this composition?'), text: l.name + '. ' + t('Its modules stay in the project.'), ok: t('Delete'), danger: true }).then(function (ok) {
+              if (!ok) { return; }
+              s.layouts = s.layouts.filter(function (x) { return x !== l; }); A.normSite(s); A.touch(s); A.persist(); list(s);
+            });
+          } }
+        ]);
+      };
+    });
+  }
+
+  // ------------------------------------------------------------------ placing copies
+  function pickHtml() {
+    var t = A.t, esc = A.esc, mc = A.codesOf(C.site), n = {};
+    C.s.modules.forEach(function (m) { n[m.mid] = (n[m.mid] || 0) + 1; });
+    var mods = C.site.modules.filter(function (m) { return !m.comp; }).sort(A.codeSort(mc));
+    return '<div class="cpick-h">' + esc(t('Project modules')) + '</div>' + (mods.length ? mods.map(function (m) {
+      return '<button type="button" class="cpick-row" data-addm="' + esc(m.id) + '"><span class="code">' + esc(mc[m.id] || '?') + '</span>' +
+        '<span class="grow"><b>' + esc(m.params.name || t('Module')) + '</b><small>' + esc(A.dimsOf(m.params)) + '</small></span>' +
+        (n[m.id] ? '<span class="cpick-n">' + n[m.id] + ' ' + esc(t('placed')) + '</span>' : '') + '<span class="cpick-plus">+</span></button>';
+    }).join('') : '<p class="meta-line">' + esc(t('Add modules to the site first.')) + '</p>') +
+      '<p class="meta-line">' + esc(t('Tap a module to place a copy here. The same module can go in many times; the cut list counts every copy.')) + '</p>';
+  }
+  function wirePick() {
+    var box = document.getElementById('cpick');
+    if (!box) { return; }
+    box.innerHTML = pickHtml();
+    box.querySelectorAll('[data-addm]').forEach(function (b) { b.onclick = function () { addCopy(b.getAttribute('data-addm')); }; });
+  }
+  function addMenu() {
+    var mc = A.codesOf(C.site);
+    var mods = C.site.modules.filter(function (m) { return !m.comp; }).sort(A.codeSort(mc));
+    A.menu(A.t('Add module'), mods.map(function (m) {
+      return { label: (mc[m.id] || '?') + ' · ' + (m.params.name || A.t('Module')) + ' — ' + A.dimsOf(m.params), icon: 'plus', run: function () { addCopy(m.id); } };
+    }));
+  }
+  function addCopy(mid) {
+    var m = modOf(C.site, mid);
+    if (!m) { return; }
+    var c = { id: A.uid(), mid: m.id, params: m.params, updated: m.updated, order: m.order };
+    if (C.room && C.wall) {                           // in a room: at the end of the wall open now
+      var w = C.wall, res = A.buildModule(c), bb = bboxOf(res);
+      var end = C.items.reduce(function (a, it) { return Math.max(a, it.m.pos.x + it.bb.x1); }, 0), along = end - bb.x0, perp = C.wallBack - bb.y1;
+      c.room = { x: w.origin[0] + w.u[0] * along + w.n[0] * perp, y: w.origin[1] + w.u[1] * along + w.n[1] * perp, z: Number(m.params.elevation) || 0, rot: w.rot };
+    }
+    C.s.modules.push(c);
+    persist();
+    load(); C.sel = c.id; histPush(); shareKick();
+    fitBox(); redraw(false); panel(); wirePick();
+  }
+  function removeCopy(it) {
+    C.s.modules = C.s.modules.filter(function (m) { return m !== it.m; });
+    (C.s.comps || []).forEach(function (c) { c.pieces = c.pieces.filter(function (id) { return id !== it.m.id; }); });
+    C.sel = null;
+    persist(); load(); histPush(); shareKick();
+    fitBox(); redraw(false); panel(); wirePick();
+  }
+
+  function render(s, lid) {
+    A = window.PPApp;
+    var t = A.t, esc = A.esc;
+    A.normSite(s);
+    var lay = s.layouts.find(function (l) { return l.id === lid; });
+    if (!lay) { A.go(compHash(s), true); return; }
+    var keep = C && C.site === s && C.lay === lay;
+    C = { site: s, lay: lay, s: makeView(s, lay), items: [], sel: keep ? C.sel : null, tab: keep ? C.tab : null, pick: null, mode: A.has3d() ? A.loadPref('panelpro.web.cmode', '2d') : '2d',
           side: VIEWS[A.loadPref('panelpro.web.cside', 'front')] ? A.loadPref('panelpro.web.cside', 'front') : 'front',
           hist: keep ? C.hist : null, hi: keep ? C.hi : 0 };
     load();
@@ -1012,9 +1193,9 @@
     fitBox();
     A.show(
       '<header class="top"><button type="button" class="icon-btn" id="back" aria-label="' + esc(t('Back')) + '">‹</button>' +
-      '<h1>' + esc(t('Composition')) + '<span class="sub">' + esc(s.name) + '</span></h1>' +
+      '<h1>' + esc(lay.name) + '<span class="sub">' + esc(s.name) + '</span></h1>' +
       '<button type="button" class="icon-btn" id="cMore" aria-label="' + esc(t('More')) + '">⋯</button></header>' +
-      '<div class="compose"><div class="cview view3d" id="cview"><div id="ctabs">' + tabsHtml() + '</div><svg id="csvg" class="csvg" preserveAspectRatio="xMidYMid meet"></svg>' +
+      '<div class="compose"><aside class="cpick" id="cpick"></aside><div class="cview view3d" id="cview"><div id="ctabs">' + tabsHtml() + '</div><svg id="csvg" class="csvg" preserveAspectRatio="xMidYMid meet"></svg>' +
       '<div class="side-bar" id="cSides" role="tablist">' + ['front', 'right', 'back', 'left', 'top'].map(function (k) {
         return '<button type="button" data-cside="' + k + '" aria-pressed="' + (C.side === k) + '">' + esc(A.sideLabel(k)) + '</button>';
       }).join('') + '</div>' +
@@ -1025,7 +1206,8 @@
     );
     var host = document.getElementById('cview');
     host.insertBefore(A.viewer(), host.firstChild);
-    document.getElementById('back').onclick = function () { history.back(); };
+    document.getElementById('back').onclick = function () { A.go(compHash(s)); };
+    wirePick();
     document.getElementById('cMode').onclick = function () {
       if (!A.has3d()) { return; }
       C.mode = C.mode === '2d' ? '3d' : '2d'; A.savePref('panelpro.web.cmode', C.mode); redraw(true);
@@ -1043,15 +1225,15 @@
     document.getElementById('cUndo').onclick = function () { undo(-1); };
     document.getElementById('cRedo').onclick = function () { undo(1); };
     undoState();
-    document.getElementById('cShare').onclick = function () { A.openShare(C.s, shareTarget(), 'comp', shareTitle(), shareData); };
-    if (C.s.shares && C.s.shares[shareTarget()]) { setTimeout(shareKick, 1500); }
+    document.getElementById('cShare').onclick = function () { A.openShare(C.site, shareTarget(), 'comp', shareTitle(), shareData); };
+    if (C.site.shares && C.site.shares[shareTarget()]) { setTimeout(shareKick, 1500); }
     // came from the project's Share › 3D view: open the share window straight away
     if (A.openRender.shareNext) { A.openRender.shareNext = false; setTimeout(function () { document.getElementById('cShare').click(); }, 300); }
     document.getElementById('cRender').onclick = function () {
       A.openRender.target = shareTarget();
       if (!A.has3d()) { A.toast(t('The 3D view is not available on this device.')); return; }
       if (C.mode !== '3d') { C.mode = '3d'; A.savePref('panelpro.web.cmode', '3d'); redraw(true); }
-      A.openRender(C.s, t('Composition') + ' · ' + C.s.name, C.items.map(function (it) { return it.m.params; }), function () {
+      A.openRender(C.site, shareTitle(), C.items.map(function (it) { return it.m.params; }), function () {
         var e = extents(), d = C.items.reduce(function (a, it) { return Math.max(a, it.bb ? it.bb.y1 - it.bb.y0 : 0); }, 0);
         return { w: e.x1 - e.x0, h: e.z1 - e.z0, d: d };
       });
@@ -1059,10 +1241,11 @@
     document.getElementById('cMore').onclick = function () {
       if (isAll()) { A.toast(t('Open a wall first.')); return; }
       var list = [{ label: t('Panels for a run…'), icon: 'runpanels', run: function () { startPick(null); } },
-                  { label: t('New composition: top, back and side panels…'), icon: 'runpanels', run: function () { startPick(null, true); } }];
+                  { label: t('Panels over modules: top, back and sides…'), icon: 'runpanels', run: function () { startPick(null, true); } }];
       (C.s.comps || []).forEach(function (c, i) {
-        list.push({ label: t('Composition') + ' ' + (i + 1) + ' (' + c.mods.length + ' ' + t('modules') + ')…', icon: 'runpanels', run: function () { openComp(c); } });
+        list.push({ label: t('Panels over modules') + ' ' + (i + 1) + ' (' + c.mods.length + ' ' + t('modules') + ')…', icon: 'runpanels', run: function () { openComp(c); } });
       });
+      list.push({ label: t('Rename this composition'), icon: 'edit', run: function () { renameLay(C.site, C.lay, function () { var h = document.querySelector('.top h1'); if (h) { h.firstChild.textContent = C.lay.name; } }); } });
       if (!C.room) {
         list.push({ label: t('Arrange again side by side'), icon: 'layout', run: function () {
           C.items.forEach(function (it) { delete it.m.pos; }); autoPlace(C.items); save(); fitBox(); redraw(true); panel();
@@ -1078,5 +1261,5 @@
     panel();
   }
 
-  window.PPCompose = { render: render, refresh: refreshSite, undo: function (d) { undo(d); } };
+  window.PPCompose = { render: render, list: list, refresh: refreshSite, undo: function (d) { undo(d); } };
 })();

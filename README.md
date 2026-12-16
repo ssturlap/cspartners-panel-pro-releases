@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.110** — PanelPro Web: tidier settings, sub-options under their tick, Layout drawing  
-Download [cspartners_panel_pro_0.3.110.rbz](releases/cspartners_panel_pro_0.3.110.rbz) and install it in SketchUp:
+**Latest: 0.3.111** — PanelPro Web: several compositions per project, the same module placed many times  
+Download [cspartners_panel_pro_0.3.111.rbz](releases/cspartners_panel_pro_0.3.111.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.111 | [cspartners_panel_pro_0.3.111.rbz](releases/cspartners_panel_pro_0.3.111.rbz) |
 | 0.3.110 | [cspartners_panel_pro_0.3.110.rbz](releases/cspartners_panel_pro_0.3.110.rbz) |
 | 0.3.109 | [cspartners_panel_pro_0.3.109.rbz](releases/cspartners_panel_pro_0.3.109.rbz) |
 | 0.3.108 | [cspartners_panel_pro_0.3.108.rbz](releases/cspartners_panel_pro_0.3.108.rbz) |
