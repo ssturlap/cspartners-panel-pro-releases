@@ -47,7 +47,7 @@
     lay.items = C.s.modules.map(function (c) {
       var m = c.mid ? modOf(site, c.mid) : null;
       if (!m) {
-        m = { id: A.uid(), order: c.order != null ? c.order : site.next_order++, created: now, updated: c.updated || now, params: c.params, solo: 0 };
+        m = { id: A.uid(), order: c.order != null ? c.order : site.next_order++, created: now, updated: c.updated || now, params: c.params, own: 0 };
         if (c.comp) { m.comp = c.comp; }
         site.modules.push(m);
         c.mid = m.id;
@@ -966,8 +966,7 @@
     var t = A.t, it = (isAll() ? C.all : C.items).find(function (x) { return x.m.id === key; });
     if (!it) { return; }
     C.sel = key; panel();
-    var others = C.site.layouts.reduce(function (a, l) { return a + l.items.filter(function (x) { return x.mid === it.m.mid; }).length; }, 0) +
-                 A.soloOf(modOf(C.site, it.m.mid) || {});
+    var mm = modOf(C.site, it.m.mid), others = mm ? A.totalOf(C.site, mm) : 1;
     var list = (withMove ? [{ label: t('Move'), icon: 'move', run: function () { if (P3D.moveGroup(key)) { A.toast(t('Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.')); } } }] : []).concat([
       { label: t('Edit module'), icon: 'edit', run: function () { editCopy(it); } },
       { label: t('Duplicate (another copy)'), icon: 'copy', run: function () { duplicateCopy(it); } },
@@ -1016,7 +1015,8 @@
     var m = modOf(C.site, it.m.mid);
     if (!m) { return; }
     var now = new Date().toISOString();
-    var nm = { id: A.uid(), order: C.site.next_order++, created: now, updated: now, params: JSON.parse(JSON.stringify(m.params)), preset: m.preset || null, solo: 0 };
+    var nm = { id: A.uid(), order: C.site.next_order++, created: now, updated: now, params: JSON.parse(JSON.stringify(m.params)), preset: m.preset || null, own: 0 };
+    A.copyLeaves(C.site, m);
     C.site.modules.push(nm);
     it.m.mid = nm.id; it.m.params = nm.params; it.m.updated = now;
     persist(); C.refreshing = true; load(); C.refreshing = false; histPush(); shareKick();
@@ -1025,9 +1025,9 @@
   }
   function draw3d(reset) {
     if (!A.has3d()) { return; }
-    var dk = window.PPDesk && window.PPDesk.on();
-    P3D.setGroupDrag(dk ? on3dDrag : null);
-    P3D.setGroupMenu(dk ? on3dMenu : null);
+    // 3D is for looking only (and opening doors and drawers): modules are added and moved in 2D (0.3.123)
+    P3D.setGroupDrag(null);
+    P3D.setGroupMenu(null);
     if (isAll()) { draw3dRoom(); if (reset) { P3D.reset('iso'); } return; }
     C.D = depthOf();
     var pp = placedParts();
@@ -1058,10 +1058,16 @@
       box.querySelectorAll('[data-wall]').forEach(function (b) { b.onclick = function () { setTab(Number(b.getAttribute('data-wall'))); }; });
       return;
     }
+    if (C.mode === '3d') {
+      box.innerHTML = '<p class="meta-line">' + esc(t('3D is for viewing: tap a door or drawer to open it. Switch to 2D to add, move or edit modules.')) + '</p>' +
+        '<div class="crow"><button type="button" class="btn small primary" id="cTo2d" style="flex:1">' + esc(t('Switch to 2D')) + '</button></div>';
+      document.getElementById('cTo2d').onclick = function () { setMode('2d'); };
+      return;
+    }
     var it = C.items.find(function (x) { return x.m.id === C.sel; });
     if (!it) {
       box.innerHTML = '<p class="meta-line">' + esc(t(C.items.length ? 'Drag modules to arrange them: they snap to the floor, the wall, side by side and on top of each other. Switch the view (front, sides, back, top) to line them up. Tap one to type its position or turn it.' : C.site.modules.length ? 'This composition is empty. Add the modules to place here; the same module can go in many times.' : 'Add modules to the site first.')) + '</p>' +
-        (C.items.length && window.PPDesk && window.PPDesk.on() ? '<p class="meta-line">' + esc(t('Right-click a module for Edit, Duplicate, Mirror, Make independent (3D: also Move; drag to turn the view). Ctrl+Z undoes.')) + '</p>' : '') +
+        (C.items.length && window.PPDesk && window.PPDesk.on() ? '<p class="meta-line">' + esc(t('Right-click a module for Edit, Duplicate, Mirror, Make independent. Ctrl+Z undoes.')) + '</p>' : '') +
         (C.site.modules.length ? '<div class="crow cpick-btn"><button type="button" class="btn small primary" id="cAddM" style="flex:1">+ ' + esc(t('Add module')) + '</button></div>' : '');
       var ab = document.getElementById('cAddM');
       if (ab) { ab.onclick = addMenu; }
@@ -1182,6 +1188,12 @@
     });
   }
 
+  function setMode(m) {
+    if (m === '3d' && !A.has3d()) { return; }
+    C.mode = m; A.savePref('panelpro.web.cmode', m);
+    if (m === '3d') { C.sel = null; }
+    redraw(true); panel(); wirePick();
+  }
   function redraw(reset) {
     var host = document.getElementById('cview');
     if (!host) { return; }
@@ -1272,7 +1284,13 @@
     var box = document.getElementById('cpick');
     if (!box) { return; }
     box.innerHTML = pickHtml();
-    box.querySelectorAll('[data-addm]').forEach(function (b) { b.onclick = function () { addCopy(b.getAttribute('data-addm')); }; });
+    var v3 = C.mode === '3d';                         // modules go in from the 2D view only
+    box.classList.toggle('off3d', v3);
+    box.querySelectorAll('[data-addm]').forEach(function (b) {
+      b.disabled = v3;
+      b.onclick = function () { if (C.mode !== '3d') { addCopy(b.getAttribute('data-addm')); } };
+    });
+    if (v3) { box.insertAdjacentHTML('afterbegin', '<p class="meta-line cpick-3d">' + A.esc(A.t('Switch to 2D to add modules.')) + '</p>'); }
   }
   function addMenu() {
     var mc = A.codesOf(C.site);
@@ -1337,7 +1355,7 @@
     wirePick();
     document.getElementById('cMode').onclick = function () {
       if (!A.has3d()) { return; }
-      C.mode = C.mode === '2d' ? '3d' : '2d'; A.savePref('panelpro.web.cmode', C.mode); redraw(true);
+      setMode(C.mode === '2d' ? '3d' : '2d');
     };
     document.querySelectorAll('[data-cside]').forEach(function (b) {
       b.onclick = function () {
@@ -1359,7 +1377,7 @@
     document.getElementById('cRender').onclick = function () {
       A.openRender.target = shareTarget();
       if (!A.has3d()) { A.toast(t('The 3D view is not available on this device.')); return; }
-      if (C.mode !== '3d') { C.mode = '3d'; A.savePref('panelpro.web.cmode', '3d'); redraw(true); }
+      if (C.mode !== '3d') { setMode('3d'); }
       A.openRender(C.site, shareTitle(), C.items.map(function (it) { return it.m.params; }), function () {
         var e = extents(), d = C.items.reduce(function (a, it) { return Math.max(a, it.bb ? it.bb.y1 - it.bb.y0 : 0); }, 0);
         return { w: e.x1 - e.x0, h: e.z1 - e.z0, d: d };

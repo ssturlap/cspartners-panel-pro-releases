@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.122';
-  var BUILD = '57a2aa6300';
+  var VERSION = '0.3.123';
+  var BUILD = '03757187d7';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -63,7 +63,7 @@
     'Sheets (estimate incl. 15% waste)': 'Tableros (estimado con 15% de desperdicio)', 'Toe kick bars (4 m)': 'Barras de zócalo (4 m)',
     'bars': 'barras', 'bar': 'barra', 'pieces': 'piezas', 'Saved': 'Guardado', 'Added to the site': 'Agregado a la obra',
     'Deleted': 'Eliminado', 'Delete this site and its modules?': '¿Eliminar esta obra y sus módulos?',
-    'In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.': 'En 3D: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo. Arrastre el espacio vacío para girar la vista.', 'in compositions': 'en composiciones', 'This module is used in several places': 'Este módulo se usa en varios lugares', 'stand-alone': 'independiente', 'Your changes can go to every copy, or only to this one.': 'Sus cambios pueden ir a todas las copias o solo a esta.', 'Change all copies': 'Cambiar todas las copias', 'Every composition updates': 'Se actualizan todas las composiciones', 'Only this copy': 'Solo esta copia', 'It becomes a new module': 'Pasa a ser un módulo nuevo', 'Save as a new module': 'Guardar como módulo nuevo', 'The copies keep the module as it was': 'Las copias conservan el módulo como estaba',
+    'In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.': 'En 3D: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo. Arrastre el espacio vacío para girar la vista.', 'in compositions': 'en composiciones', '3D is for viewing: tap a door or drawer to open it. Switch to 2D to add, move or edit modules.': 'El 3D es solo para ver: toque una puerta o gaveta para abrirla. Cambie a 2D para agregar, mover o editar módulos.', 'Switch to 2D': 'Cambiar a 2D', 'Switch to 2D to add modules.': 'Cambie a 2D para agregar módulos.', 'Right-click a module for Edit, Duplicate, Mirror, Make independent. Ctrl+Z undoes.': 'Clic derecho en un módulo: Editar, Duplicar, Espejo, Independizar. Ctrl+Z deshace.', 'not in a composition': 'sueltos', 'not in a composition|one': 'suelto', 'Remove a copy from the composition first.': 'Primero quite una copia de la composición.', 'This module is used in several places': 'Este módulo se usa en varios lugares', 'stand-alone': 'independiente', 'Your changes can go to every copy, or only to this one.': 'Sus cambios pueden ir a todas las copias o solo a esta.', 'Change all copies': 'Cambiar todas las copias', 'Every composition updates': 'Se actualizan todas las composiciones', 'Only this copy': 'Solo esta copia', 'It becomes a new module': 'Pasa a ser un módulo nuevo', 'Save as a new module': 'Guardar como módulo nuevo', 'The copies keep the module as it was': 'Las copias conservan el módulo como estaba',
     'Compositions': 'Composiciones', 'New composition': 'Nueva composición', 'module placed': 'módulo colocado', 'modules placed': 'módulos colocados', 'Start your first composition': 'Empiece su primera composición', 'Place the modules that go together (a kitchen wall, a closet…). Modules you do not place stay stand-alone; the same module can be placed many times.': 'Coloque los módulos que van juntos (una pared de cocina, un clóset…). Los módulos que no coloque quedan independientes; el mismo módulo se puede colocar muchas veces.', 'Rename': 'Renombrar', 'Delete this composition?': '¿Eliminar esta composición?', 'Its modules stay in the project.': 'Sus módulos siguen en el proyecto.', 'Name of the composition': 'Nombre de la composición', 'Rename this composition': 'Renombrar esta composición', 'Project modules': 'Módulos del proyecto', 'placed': 'colocado(s)', 'Tap a module to place a copy here. The same module can go in many times; the cut list counts every copy.': 'Toque un módulo para colocar una copia aquí. El mismo módulo puede ir muchas veces; la lista de corte cuenta cada copia.', 'Remove from this composition': 'Quitar de esta composición', 'This composition is empty. Add the modules to place here; the same module can go in many times.': 'Esta composición está vacía. Agregue los módulos a colocar aquí; el mismo módulo puede ir muchas veces.', 'Panels over modules': 'Paneles sobre módulos', 'Panels over modules: top, back and sides…': 'Paneles sobre módulos: tope, panel trasero y laterales…', 'Tap the modules the panels go over (on every wall they cover), then Next.': 'Toque los módulos que cubren los paneles (en cada pared que cubren) y luego Siguiente.', 'Tap the modules the panels go over, then Next.': 'Toque los módulos que cubren los paneles y luego Siguiente.',
     'Mirror left ↔ right': 'Espejo izquierda ↔ derecha', 'Mirror top ↔ bottom': 'Espejo arriba ↔ abajo', 'Move': 'Mover', 'Duplicate (another copy)': 'Duplicar (otra copia)', 'Make independent': 'Hacer independiente', 'Made independent: it is a module of its own now.': 'Ahora es un módulo independiente.', 'Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.': 'Moviendo: haga clic para soltarlo, Esc para cancelar. Mantenga Alt para subirlo o bajarlo.', 'Right-click a module for Edit, Duplicate, Mirror, Make independent (3D: also Move; drag to turn the view). Ctrl+Z undoes.': 'Clic derecho en un módulo: Editar, Duplicar, Espejo, Hacer independiente (en 3D también Mover; arrastre para girar la vista). Ctrl+Z deshace.',
     'It does not build': 'No se puede construir', 'warning': 'aviso', 'warnings': 'avisos', 'and hardware': 'y herrajes', 'Saving…': 'Guardando…', 'Not connected to your account yet.': 'Todavía no hay conexión con su cuenta.', 'Could not save to your account: ': 'No se pudo guardar en su cuenta: ',
@@ -202,22 +202,30 @@
   // ------------------------------------------------------------------ compositions (layouts) of a site
   // s.layouts = [{ id, name, items: [{ id, mid, pos | room }], comps }]: each item is one copy of the
   // module mid placed there; a module can be placed many times, in one composition or several.
-  // m.solo = its stand-alone units ("How many"); m.qty (what the engine counts) = solo + copies placed.
+  // m.own = the module's own count ("How many"); copies placed in compositions use those units first, so
+  // m.qty (what the engine counts) = the larger of own and the copies placed (0.3.123). m.solo is kept
+  // as the units not in any composition, so a phone still on an older version counts the same.
   // Older sites (every module placed once, m.pos / m.room) become "Composition 1" the first time.
   function placedOf(s, mid) {
     return (s.layouts || []).reduce(function (a, l) { return a + l.items.filter(function (it) { return it.mid === mid; }).length; }, 0);
   }
-  function soloOf(m) { return m.solo != null ? m.solo : (m.qty || 1); }
+  function ownOf(m) { return m.own != null ? m.own : (m.solo != null ? m.solo : (m.qty || 1)); }
+  function totalOf(s, m) { return Math.max(ownOf(m), placedOf(s, m.id)); }
+  function soloOf(m) { return m.solo != null ? m.solo : (m.qty || 1); }   // units not in any composition
   function syncQty(s) {
     if (!s.layouts) { return; }
     s.modules.forEach(function (m) {
       var n = placedOf(s, m.id);
-      if (m.solo == null) { m.solo = m.qty || 1; }
-      if (n + m.solo < 1) { m.solo = 1; }                  // a module always counts at least once
-      var q = n + m.solo;
+      // before 0.3.123 the count was stand-alone units + copies placed: the total stays what it was
+      if (m.own == null) { m.own = (m.solo != null ? m.solo : (m.qty || 1)) + n; }
+      if (Math.max(m.own, n) < 1) { m.own = 1; }           // a module always counts at least once
+      var q = Math.max(m.own, n);
+      m.solo = q - n;
       if (q > 1) { m.qty = q; } else { delete m.qty; }
     });
   }
+  // a placed copy leaves this module (made independent, or a module of its own): it took one of its units
+  function copyLeaves(s, m) { syncQty(s); if (m.own > 0) { m.own--; } }
   function normSite(s) {
     var legacy = s.modules.filter(function (m) { return m.room || (m.pos && isFinite(m.pos.x)); });
     if (!s.layouts) { s.layouts = []; }
@@ -1975,7 +1983,7 @@
       catch (e) { go('#/site/' + encodeURIComponent(s.id), true); return; }
       // a new module goes step by step through the tabs (Save & next); an edited one saves in place
       if (mod) { normSite(s); }
-      E = { site: s, mod: mod, presetKey: mod ? mod.preset || null : presetKey, params: params, unit: 'desk', dirty: !mod, changed: {}, wizard: !mod, qty: mod ? soloOf(mod) : 1 };
+      E = { site: s, mod: mod, presetKey: mod ? mod.preset || null : presetKey, params: params, unit: 'desk', dirty: !mod, changed: {}, wizard: !mod, qty: mod ? totalOf(s, mod) : 1 };
       // opened from a copy in a composition: "Only this copy" can split it off (see sharedGate)
       E.from = mod && editFrom && editFrom.mid === mod.id ? editFrom : null; editFrom = null;
       E.hist = [JSON.stringify(params)]; E.hi = 0;   // undo / redo (Ctrl+Z, Ctrl+Shift+Z / Ctrl+Y, the ↶ ↷ buttons)
@@ -2671,7 +2679,7 @@
       // how many of this module the project has (cut list, manual and estimate count them all)
       (ped ? '' : '<div class="qtyrow"><span>' + esc(t('How many')) + '</span><div class="qstep"><button type="button" data-qty="-1" aria-label="−">−</button>' +
       '<b id="qtyVal">' + E.qty + '</b><button type="button" data-qty="1" aria-label="+">+</button></div>' +
-      (E.mod && placedOf(E.site, E.mod.id) ? '<small class="qplaced">+ ' + placedOf(E.site, E.mod.id) + ' ' + esc(t('in compositions')) + '</small>' : '') + '</div>') +
+      '<small class="qplaced" id="qtyPlaced">' + qtyNote() + '</small></div>') +
       '<div class="measure' + (ped ? ' ped' : '') + '">' + (p.panel ? panelDims(p).map(function (d) {
       // a loose panel: Length (the grain) × Width × Thickness, whichever way it stands
       return '<button type="button" data-pdim="' + d[0] + '" class="' + (E.changed[d[1]] ? 'changed' : '') + '"><span class="lbl">' + esc(t(d[2])) + '</span>' +
@@ -2725,9 +2733,10 @@
     body.scrollTop = scrollY;
     body.querySelectorAll('[data-qty]').forEach(function (b) {
       b.onclick = function () {
-        var lo = E.mod && placedOf(E.site, E.mod.id) ? 0 : 1;   // placed in a composition: the stand-alone units can be none
-        E.qty = Math.max(lo, Math.min(99, E.qty + Number(b.getAttribute('data-qty'))));
-        $('#qtyVal').textContent = E.qty; E.dirty = true;
+        var n = E.mod ? placedOf(E.site, E.mod.id) : 0, v = E.qty + Number(b.getAttribute('data-qty'));
+        if (v < n) { toast(t('Remove a copy from the composition first.')); return; }   // the compositions use them
+        E.qty = Math.max(1, Math.min(99, v));
+        $('#qtyVal').textContent = E.qty; $('#qtyPlaced').innerHTML = qtyNote(); E.dirty = true;
       };
     });
     E.tabs = tabs.map(function (x) { return x[0]; });
@@ -3165,6 +3174,13 @@
       if (st) { st.hidden = true; }
     }
   }
+  // under How many: how many of them the compositions use, and how many are left on their own
+  function qtyNote() {
+    var n = E.mod ? placedOf(E.site, E.mod.id) : 0;
+    if (!n) { return ''; }
+    var loose = E.qty - n;
+    return n + ' ' + esc(t('in compositions')) + (loose > 0 ? ' · ' + loose + ' ' + esc(t(loose === 1 ? 'not in a composition|one' : 'not in a composition')) : '');
+  }
   // Put the module in the site (new) or update it; returns its id.
   function storeModule() {
     var s = E.site;
@@ -3173,11 +3189,12 @@
     if (E.mod) {
       if (E.mod.params && E.mod.params.edges) { E.params.edges = clone(E.mod.params.edges); } else { delete E.params.edges; }
       E.mod.params = clone(E.params); E.mod.updated = now();
-      E.mod.solo = E.qty; syncQty(s);
+      if (E.qty !== totalOf(s, E.mod)) { E.mod.own = E.qty; }   // untouched: a composition's extra copy stays its own
+      syncQty(s);
       if (window.PPCompose && (s.layouts || []).some(function (l) { return l.comps && l.comps.length; })) { window.PPCompose.refresh(s); }   // its composition's pieces follow
     } else {
       E.mod = { id: uid(), order: s.next_order++, created: now(), updated: now(), params: clone(E.params), preset: E.presetKey || null };
-      E.mod.solo = E.qty;
+      E.mod.own = E.qty; E.mod.solo = E.qty;
       if (E.qty > 1) { E.mod.qty = E.qty; }
       s.modules.push(E.mod);
       // the address follows (without leaving the editor)
@@ -3213,7 +3230,7 @@
     var s = E.site, m = E.mod;
     if (!m || E.shareOk || !s.layouts) { return false; }
     var n = placedOf(s, m.id);
-    if (!n || n + soloOf(m) < 2) { return false; }
+    if (!n || totalOf(s, m) < 2) { return false; }
     var nameIn = document.querySelector('[data-text="name"]') || $('#topName');
     var a = clone(E.params), b = clone(m.params);
     if (nameIn) { a.name = nameIn.value.trim(); }
@@ -3223,7 +3240,8 @@
       var k = l.items.filter(function (it) { return it.mid === m.id; }).length;
       return k ? l.name + ' (' + k + ')' : null;
     }).filter(Boolean);
-    if (soloOf(m)) { where.push(t('stand-alone') + ' (' + soloOf(m) + ')'); }
+    syncQty(s);
+    if (m.solo) { where.push(t('stand-alone') + ' (' + m.solo + ')'); }
     ask({ title: t('This module is used in several places'), text: where.join(' · ') + '. ' + t('Your changes can go to every copy, or only to this one.'),
           choices: [{ label: t('Change all copies'), sub: t('Every composition updates'), v: 'all' },
                     E.from ? { label: t('Only this copy'), sub: t('It becomes a new module'), v: 'one' } : { label: t('Save as a new module'), sub: t('The copies keep the module as it was'), v: 'new' }] })
@@ -3237,15 +3255,16 @@
   // the module being edited becomes a new module: for one copy in a composition, or stand-alone
   function forkModule(v) {
     var s = E.site, old = E.mod;
-    var nm = { id: uid(), order: s.next_order++, created: now(), updated: now(), params: clone(old.params), preset: old.preset || null, solo: v === 'one' ? 0 : 1 };
+    var nm = { id: uid(), order: s.next_order++, created: now(), updated: now(), params: clone(old.params), preset: old.preset || null, own: v === 'one' ? 0 : 1 };
+    if (v === 'one') { copyLeaves(s, old); }
     s.modules.push(nm);
     if (v === 'one') {
       var l = s.layouts.find(function (x) { return x.id === E.from.lid; }), it = l && l.items.find(function (x) { return x.id === E.from.iid; });
       if (it) { it.mid = nm.id; }
       E.from = { lid: E.from.lid, iid: E.from.iid, mid: nm.id };
     } else { E.from = null; }
-    E.mod = nm; E.qty = nm.solo;
     syncQty(s);
+    E.mod = nm; E.qty = totalOf(s, nm);
     try { history.replaceState(null, '', '#/site/' + encodeURIComponent(s.id) + '/m/' + encodeURIComponent(nm.id)); } catch (e) { /* */ }
   }
   function saveModule() {
@@ -3284,7 +3303,7 @@
   function separateNow(s, mod, boxes) {
     var at = mod ? s.modules.indexOf(mod) : s.modules.length, made = [];
     boxes.forEach(function (b) {
-      var m = { id: uid(), order: s.next_order++, created: now(), updated: now(), params: b.params, solo: mod ? soloOf(mod) : 1, z: b.z };
+      var m = { id: uid(), order: s.next_order++, created: now(), updated: now(), params: b.params, own: mod ? ownOf(mod) : 1, z: b.z };
       made.push(m);
     });
     // every copy of it in the compositions: one copy of each box, in the box's place
@@ -4013,7 +4032,7 @@
   // Helpers for the composition view (web/compose.js).
   window.PPApp = {
     t: t, esc: esc, fmt: fmt, L: L, LU: LU, U: U, show: show, go: go, menu: menu, toast: toast, openPad: openPad,
-    persist: function () { persist(); }, saveNow: saveNow, codesOf: codesOf, normSite: normSite, editFrom: function (o) { editFrom = o; }, mirroredBuild: mirroredBuild, placedOf: placedOf, syncQty: syncQty, soloOf: soloOf, touch: function (x) { touch(x); }, codeSort: codeSort, dimsOf: dimsOf, matInfo: matInfo,
+    persist: function () { persist(); }, saveNow: saveNow, codesOf: codesOf, normSite: normSite, editFrom: function (o) { editFrom = o; }, mirroredBuild: mirroredBuild, placedOf: placedOf, syncQty: syncQty, soloOf: soloOf, totalOf: totalOf, copyLeaves: copyLeaves, touch: function (x) { touch(x); }, codeSort: codeSort, dimsOf: dimsOf, matInfo: matInfo,
     viewer: ensureViewer, vtTip: vtTip, sideLabel: sideLabel, has3d: function () { ensureViewer(); return has3d; }, dimsShown: dimsShown, openRender: openRender, openShare: openShare, shareRefresh: shareRefresh,
     loadPref: load, savePref: save, uid: uid, menuItemHtml: menuItemHtml, version: VERSION, build: BUILD, checkUpdate: checkUpdate, ask: ask, vtBtn: vtBtn, setOpenBtn: setOpenBtn, diagBtn: diagBtn, wireDiag: wireDiag, lang: function () { return lang; }, site: site, uk: uk,
     prefsOpt: function () { return prefs.opt; }, shareFile: shareFile, pickFile: pickFile,

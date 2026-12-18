@@ -1,13 +1,15 @@
 {
-  "version": "0.3.122",
-  "date": "2026-12-16",
-  "title": "PanelPro Web: settings column without wrapped names",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.122.rbz",
+  "version": "0.3.123",
+  "date": "2026-12-18",
+  "title": "PanelPro Web: compositions use the module's own count; 3D is view only",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.123.rbz",
   "notes": [
-    "Computer, module settings: each setting's name takes its line and its control (tick, number, choices) sits at the end; a wide control goes under its name…"
+    "How many is now the total of the module: copies placed in compositions use those units first, and a composition only adds to the total when it holds more…",
+    "Composition, 3D view: for looking and opening doors and drawers only. Modules are added, moved and edited in 2D (the module list and the right-click menu…"
   ],
-  "title_es": "PanelPro Web: columna de ajustes sin nombres partidos",
+  "title_es": "PanelPro Web: las composiciones usan la cantidad del módulo; el 3D es solo para ver",
   "notes_es": [
-    "Computadora, ajustes del módulo: el nombre de cada ajuste ocupa su línea y su control (casilla, número, opciones) queda al final; un control ancho pasa…"
+    "Cantidad es ahora el total del módulo: las copias colocadas en composiciones usan primero esas unidades, y una composición solo suma al total cuando tiene…",
+    "Composición, vista 3D: solo para ver y abrir puertas y gavetas. Los módulos se agregan, mueven y editan en 2D (la lista de módulos y el menú de clic derecho…"
   ]
 }

@@ -1531,3 +1531,6 @@ body.desk .ed2 .ed-secs button { padding: 5px 10px; font-size: 11px; letter-spac
 body.desk .ed2 .ed-nav .ed-pcs { gap: 5px; }
 body.desk .ed2 .ed-nav .ed-pcs button { padding: 4px 10px; font-size: 12.5px; }
 body.desk .ed2 .ed-nav .ed-units .ed-unit { font-size: 10.5px; padding: 7px 4px; }
+.qtyrow .qplaced:empty { display: none; }
+.cpick.off3d .cpick-row { opacity: .45; cursor: not-allowed; }
+.cpick .cpick-3d { margin: 0 0 8px; font-weight: 600; color: var(--ink, inherit); }
