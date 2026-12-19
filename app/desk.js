@@ -21,6 +21,23 @@
   };
   function t(s) { return A.lang() === 'es' && ES[s] ? ES[s] : A.t(s); }
   function on() { return !!(MQ && MQ.matches); }
+  // a tablet (wide screen, a finger instead of a mouse): the same app with a touch layout — an icon
+  // strip instead of the sidebar, projects as cards, bigger buttons (0.3.125). Settings can force it.
+  var TQ = window.matchMedia ? window.matchMedia('(pointer: coarse) and (hover: none)') : null;
+  function tab() {
+    var f = null;
+    try { f = JSON.parse(localStorage.getItem('panelpro.web.tablet')); } catch (e) { f = null; }
+    if (f === 'on') { return on(); }
+    if (f === 'off') { return false; }
+    return on() && !!(TQ && TQ.matches);
+  }
+  function mark() { document.body.classList.toggle('desk', on()); document.body.classList.toggle('tab', tab()); }
+  // the words under the icons of the tablet strip
+  var SHORT = { 'Dashboard': ['Home', 'Inicio'], 'Projects': ['Projects', 'Proyectos'], 'Modules': ['Modules', 'Módulos'], 'Composition': ['Compose', 'Composición'],
+    'Cut list': ['Cut list', 'Corte'], 'Cutting plan': ['Plan', 'Plan'], 'Project manual': ['Manual', 'Manual'], 'Renders': ['Renders', 'Renders'],
+    'Materials': ['Materials', 'Materiales'], 'Accessories': ['Hardware', 'Accesorios'], 'Module catalog': ['Catalog', 'Catálogo'],
+    'Public gallery': ['Gallery', 'Galería'], 'Companies': ['Companies', 'Empresas'], 'Settings': ['Settings', 'Ajustes'] };
+  function short(k) { var x = SHORT[k]; return x ? x[A.lang() === 'es' ? 1 : 0] : t(k); }
   function esc(s) { return A.esc(s); }
   function cloud() { return window.PPCloud && window.PPCloud.on ? window.PPCloud : null; }
 
@@ -41,8 +58,10 @@
     gallery: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/>'
   };
   function ico(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>'; }
-  function navItem(href, key, label, active, sub) {
-    return '<a class="dk-nav' + (active ? ' on' : '') + (sub ? ' sub' : '') + '" href="' + href + '" title="' + esc(label) + '">' + ico(key) + '<span>' + esc(label) + '</span></a>';
+  function navItem(href, key, k, active, sub) {
+    var label = t(k);
+    return '<a class="dk-nav' + (active ? ' on' : '') + (sub ? ' sub' : '') + '" href="' + href + '" title="' + esc(label) + '">' + ico(key) +
+      '<span class="nl">' + esc(label) + '</span><span class="ns">' + esc(short(k)) + '</span></a>';
   }
   function sidebar() {
     var h = location.hash.replace(/^#\/?/, ''), p = h.split('/').map(decodeURIComponent);
@@ -50,26 +69,26 @@
     var site = p[0] === 'site' && p[1] ? A.site(p[1]) : null;
     var out = '<div class="dk-brand"><span class="dk-mark"><i></i><i></i><i></i></span><span><b>CS<span class="acc">Partners</span></b> · Panel Pro</span></div>';
     if (sp) { out += '<button type="button" class="dk-space" id="dkSpace"><small>' + esc(t('Projects')) + '</small><span>' + esc(sp.name) + '</span><em>▾</em></button>'; }
-    out += '<nav class="dk-navs">' + navItem('#/', 'home', t('Dashboard'), !p[0]) +
-      navItem('#/projects', 'projects', t('Projects'), p[0] === 'projects' || (p[0] === 'site' && !site));
+    out += '<nav class="dk-navs">' + navItem('#/', 'home', 'Dashboard', !p[0]) +
+      navItem('#/projects', 'projects', 'Projects', p[0] === 'projects' || (p[0] === 'site' && !site));
     if (site) {
       var base = '#/site/' + encodeURIComponent(site.id);
       out += '<div class="dk-proj"><div class="dk-proj-name" title="' + esc(site.name) + '">' + esc(site.name) + '</div>' +
-        navItem(base, 'modules', t('Modules'), !p[2] || p[2] === 'm' || p[2] === 'new' || p[2] === 'pick', true) +
-        navItem(base + '/compose', 'compose', t('Composition'), p[2] === 'compose', true) +
-        navItem(base + '/cut', 'cut', t('Cut list'), p[2] === 'cut', true) +
-        navItem(base + '/opt', 'opt', t('Cutting plan'), p[2] === 'opt', true) +
-        navItem(base + '/manual', 'doc', t('Project manual'), p[2] === 'manual', true) +
-        navItem(base + '/renders', 'gallery', t('Renders'), p[2] === 'renders', true) + '</div>';
+        navItem(base, 'modules', 'Modules', !p[2] || p[2] === 'm' || p[2] === 'new' || p[2] === 'pick', true) +
+        navItem(base + '/compose', 'compose', 'Composition', p[2] === 'compose', true) +
+        navItem(base + '/cut', 'cut', 'Cut list', p[2] === 'cut', true) +
+        navItem(base + '/opt', 'opt', 'Cutting plan', p[2] === 'opt', true) +
+        navItem(base + '/manual', 'doc', 'Project manual', p[2] === 'manual', true) +
+        navItem(base + '/renders', 'gallery', 'Renders', p[2] === 'renders', true) + '</div>';
     }
-    out += navItem('#/materials', 'materials', t('Materials'), p[0] === 'materials');
-    out += navItem('#/hardware', 'hardware', t('Accessories'), p[0] === 'hardware');
-    out += navItem('#/catalog', 'modules', t('Module catalog'), p[0] === 'catalog');
+    out += navItem('#/materials', 'materials', 'Materials', p[0] === 'materials');
+    out += navItem('#/hardware', 'hardware', 'Accessories', p[0] === 'hardware');
+    out += navItem('#/catalog', 'modules', 'Module catalog', p[0] === 'catalog');
     if (C) {
-      out += navItem('#/gallery', 'gallery', t('Public gallery'), p[0] === 'gallery');
-      out += navItem('#/companies', 'companies', t('Companies'), p[0] === 'companies' || p[0] === 'company');
+      out += navItem('#/gallery', 'gallery', 'Public gallery', p[0] === 'gallery');
+      out += navItem('#/companies', 'companies', 'Companies', p[0] === 'companies' || p[0] === 'company');
     }
-    out += navItem('#/settings', 'settings', t('Settings'), p[0] === 'settings') + '</nav>';
+    out += navItem('#/settings', 'settings', 'Settings', p[0] === 'settings') + '</nav>';
     if (u) {
       out += '<a class="dk-user' + (p[0] === 'account' || p[0] === 'plans' || p[0] === 'dev' ? ' on' : '') + '" href="#/account">' +
         (u.photoURL ? '<img alt="" src="' + esc(u.photoURL) + '" referrerpolicy="no-referrer">' : '<i>' + esc((u.displayName || u.email || '?')[0]) + '</i>') +
@@ -221,7 +240,7 @@
   // ------------------------------------------------------------------ start
   function init() {
     A = window.PPApp;
-    document.body.classList.toggle('desk', on());
+    mark();
     // remember what was clicked, so menus and number boxes open next to it
     document.addEventListener('pointerdown', function (e) {
       var b = e.target.closest && e.target.closest('button, a, [role="button"]');
@@ -231,10 +250,10 @@
       if (e.key === 'Enter' || e.key === ' ') { var b = document.activeElement; if (b && b.tagName === 'BUTTON') { lastClick = b; } }
     }, true);
     if (MQ) {
-      var flip = function () { document.body.classList.toggle('desk', on()); A.route(); };
+      var flip = function () { mark(); A.route(); };
       if (MQ.addEventListener) { MQ.addEventListener('change', flip); } else if (MQ.addListener) { MQ.addListener(flip); }
     }
   }
 
-  window.PPDesk = { on: on, wrap: wrap, after: after, fixDock: fixDock, menu: menu, pad: pad, init: init, t: t };
+  window.PPDesk = { on: on, tab: tab, wrap: wrap, after: after, fixDock: fixDock, menu: menu, pad: pad, init: init, t: t };
 })();

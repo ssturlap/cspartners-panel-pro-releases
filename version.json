@@ -1,13 +1,13 @@
 {
-  "version": "0.3.124",
+  "version": "0.3.125",
   "date": "2026-12-18",
-  "title": "Share link: 2D front drawing",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.124.rbz",
+  "title": "PanelPro Web: a tablet layout",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.125.rbz",
   "notes": [
-    "The shared view page has a 2D button: the module or composition drawn from the front (doors closed, in its material colours) with its overall width and…"
+    "On a tablet (a wide touch screen) the app has its own touch layout instead of a squeezed computer screen: a slim strip of icons with short names instead of…"
   ],
-  "title_es": "Enlace compartido: dibujo de frente en 2D",
+  "title_es": "PanelPro Web: diseño para tableta",
   "notes_es": [
-    "La página de la vista compartida tiene un botón 2D: el módulo o la composición dibujado de frente (puertas cerradas, en los colores de su material) con su…"
+    "En una tableta (pantalla táctil ancha) la aplicación tiene su propio diseño táctil en lugar de una pantalla de computadora apretada: una franja delgada de…"
   ]
 }

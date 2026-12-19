@@ -1534,3 +1534,68 @@ body.desk .ed2 .ed-nav .ed-units .ed-unit { font-size: 10.5px; padding: 7px 4px;
 .qtyrow .qplaced:empty { display: none; }
 .cpick.off3d .cpick-row { opacity: .45; cursor: not-allowed; }
 .cpick .cpick-3d { margin: 0 0 8px; font-weight: 600; color: var(--ink, inherit); }
+/* ---- tablet (0.3.125): a wide screen used with a finger — touch layout, not a squeezed computer screen */
+.dk-nav .ns { display: none; }
+body.desk.tab .dk { grid-template-columns: 78px minmax(0, 1fr); }
+body.desk.tab .dk-side { padding: 10px 5px; gap: 2px; align-items: stretch; }
+body.desk.tab .dk-brand { justify-content: center; padding: 4px 0 12px; }
+body.desk.tab .dk-brand > span:not(.dk-mark) { display: none; }
+body.desk.tab .dk-space { display: block; padding: 5px 4px; text-align: center; margin-bottom: 6px; }
+body.desk.tab .dk-space small, body.desk.tab .dk-space em { display: none; }
+body.desk.tab .dk-space span { display: block; font-size: 11px; }
+body.desk.tab .dk-navs { gap: 2px; }
+body.desk.tab .dk-nav, body.desk.tab .dk-nav.sub { flex-direction: column; justify-content: center; gap: 3px; padding: 7px 2px 6px; border-radius: 10px; text-align: center; }
+body.desk.tab .dk-nav svg, body.desk.tab .dk-nav.sub svg { width: 21px; height: 21px; }
+body.desk.tab .dk-nav .nl { display: none; }
+body.desk.tab .dk-nav .ns { display: block; font-size: 10.5px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; max-width: 100%; white-space: nowrap; }
+body.desk.tab .dk-proj { margin: 4px 0; padding: 4px 0; border-radius: 12px; background: rgba(255,255,255,.04); border: 0; }
+body.desk.tab .dk-proj-name { display: none; }
+body.desk.tab .dk-user { justify-content: center; padding: 6px 0; }
+body.desk.tab .dk-user span { display: none; }
+body.desk.tab .dk-upd { flex-direction: column; gap: 4px; padding: 6px 0 2px; }
+body.desk.tab .dk-updbtn { font-size: 0; width: 40px; height: 34px; padding: 0; }
+body.desk.tab .dk-updbtn::before { content: "↻"; font-size: 17px; }
+/* bigger buttons for a finger */
+body.desk.tab .icon-btn { min-width: 44px; min-height: 44px; }
+body.desk.tab .btn { min-height: 44px; }
+body.desk.tab .dk-search { min-height: 44px; }
+/* projects: cards, two to a row, every total in full words */
+body.desk.tab .page.page-wide { max-width: none; }
+body.desk.tab .dk-table, body.desk.tab .dk-table tbody { display: block; background: none; border: 0; border-radius: 0; overflow: visible; }
+body.desk.tab .dk-table thead { display: block; margin: 0 0 10px; }
+body.desk.tab .dk-table thead tr { display: flex; gap: 8px; }
+body.desk.tab .dk-table thead th { display: none; background: none; border: 0; }
+body.desk.tab .dk-table thead th:has(button) { display: block; }
+body.desk.tab .dk-table th button { width: auto; min-height: 40px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+body.desk.tab .dk-table tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 14px; }
+body.desk.tab .dk-table tr[data-site] { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; grid-template-areas: "pic name btns" "pic date btns" "stats stats stats";
+  column-gap: 12px; row-gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+body.desk.tab .dk-table tr[data-site] td { padding: 0; border: 0; background: none !important; }
+body.desk.tab .dk-table td.td-pic { grid-area: pic; width: auto; }
+body.desk.tab .dk-table td.td-pic img { width: 72px; height: 60px; }
+body.desk.tab .dk-table td.td-name { grid-area: name; align-self: end; }
+body.desk.tab .dk-table td.td-name b { font-size: 16px; }
+body.desk.tab .dk-table tr[data-site] td:nth-child(3) { grid-area: stats; padding-top: 10px; }
+body.desk.tab .dk-table tr[data-site] td:nth-child(4) { grid-area: date; text-align: left; color: var(--muted); font-size: 13px; align-self: start; }
+body.desk.tab .dk-table tr[data-site] td:nth-child(5) { grid-area: btns; align-self: center; }
+body.desk.tab .dk-table .rowbtns .icon-btn { width: 44px !important; height: 44px !important; }
+body.desk.tab .dk-table .pstats { display: flex; flex-wrap: wrap; gap: 6px; }
+body.desk.tab .dk-table .pst { flex: 1 1 auto; min-width: 0; }
+body.desk.tab .dk-table .pst small, body.desk.tab .dk-table .pst b { overflow: visible; text-overflow: clip; }
+body.desk.tab .dk-table .pst.money { flex: 1 1 140px; }
+/* the module editor and compositions: slimmer side columns, so the view keeps its room */
+body.desk.tab .edit-layout.ed2 { grid-template-columns: 210px minmax(0, 1fr) 380px; }
+@media (max-width: 1150px) { body.desk.tab .edit-layout.ed2 { grid-template-columns: 200px minmax(0, 1fr) 350px; } }
+/* the module list and the composition's list: names in full (two lines if needed), no picture */
+body.desk.tab .ws-head b { white-space: normal; line-height: 1.2; }
+body.desk.tab .ws-mod { padding: 8px 6px; }
+body.desk.tab .ws-mod img { display: none; }
+body.desk.tab .ws-mod .t1 { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; font-size: 14px; }
+body.desk.tab .ws-mod .t2 { font-size: 12.5px; }
+body.desk.tab .cpick { width: 210px; }
+body.desk.tab .cpick-row { flex-wrap: wrap; padding: 10px 8px; }
+body.desk.tab .cpick-row .grow { flex: 1 1 0; }
+body.desk.tab .cpick-row b { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
+body.desk.tab .cpick-row small { white-space: normal; line-height: 1.25; }
+body.desk.tab .cpick-row .cpick-n { order: 5; margin-left: 36px; }
+body.desk.tab .cpanel { width: 320px; }
