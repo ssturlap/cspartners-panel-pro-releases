@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.140** — PanelPro Web: the app's name under the logo (tablet)  
-Download [cspartners_panel_pro_0.3.140.rbz](releases/cspartners_panel_pro_0.3.140.rbz) and install it in SketchUp:
+**Latest: 0.3.141** — PanelPro Web: composition pictures, tidier cut list and plan  
+Download [cspartners_panel_pro_0.3.141.rbz](releases/cspartners_panel_pro_0.3.141.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.141 | [cspartners_panel_pro_0.3.141.rbz](releases/cspartners_panel_pro_0.3.141.rbz) |
 | 0.3.140 | [cspartners_panel_pro_0.3.140.rbz](releases/cspartners_panel_pro_0.3.140.rbz) |
 | 0.3.139 | [cspartners_panel_pro_0.3.139.rbz](releases/cspartners_panel_pro_0.3.139.rbz) |
 | 0.3.138 | [cspartners_panel_pro_0.3.138.rbz](releases/cspartners_panel_pro_0.3.138.rbz) |

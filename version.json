@@ -1,13 +1,13 @@
 {
-  "version": "0.3.140",
+  "version": "0.3.141",
   "date": "2026-12-19",
-  "title": "PanelPro Web: the app's name under the logo (tablet)",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.140.rbz",
+  "title": "PanelPro Web: composition pictures, tidier cut list and plan",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.141.rbz",
   "notes": [
-    "Tablet strip: \"PanelPro\" under the logo, both within the title bar's height."
+    "Compositions: each one is a card with a 3D picture of it (doors closed), instead of a plain list. Computer and tablet: the cut list's right column…"
   ],
-  "title_es": "PanelPro Web: el nombre de la aplicación bajo el logo (tableta)",
+  "title_es": "PanelPro Web: imágenes de las composiciones, lista y plan de corte más ordenados",
   "notes_es": [
-    "Franja de la tableta: \"PanelPro\" debajo del logo, ambos dentro de la altura de la barra de título."
+    "Composiciones: cada una es una tarjeta con una imagen 3D (puertas cerradas), en lugar de una lista simple. Computadora y tableta: la columna derecha de la…"
   ]
 }

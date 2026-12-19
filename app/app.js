@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.140';
-  var BUILD = 'e0cb3e0c17';
+  var VERSION = '0.3.141';
+  var BUILD = '30e4da3e56';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -3771,7 +3771,9 @@
     var html = '<div class="cards stats">' +
       '<div class="stat"><b>' + d.sheets + '</b><span>' + esc(t(d.sheets === 1 ? 'sheet' : 'sheets')) + '</span></div>' +
       '<div class="stat"><b>' + fmt(d.tape_m) + ' m</b><span>' + esc(t('edge tape')) + ' (+' + fmt(d.settings.tape_extra) + ' %)</span></div>' +
-      (tc ? '<div class="stat"><b>' + esc(R.money(tc, ctx)) + '</b><span>' + esc(t('Estimated cost')) + '</span></div>' : '') + '</div>' +
+      (tc ? '<div class="stat"><b>' + esc(R.money(tc, ctx)) + '</b><span>' + esc(t('Estimated cost')) + '</span></div>' : '') +
+      // computer and tablet (0.3.141): the PDF button in the same row as the totals
+      (desk() ? '<div class="stat-act"><button type="button" class="btn primary" id="optPrint">' + esc(t('Print / save PDF')) + '</button></div>' : '') + '</div>' +
       '<p class="meta-line">' + esc(t('Kerf') + ' ' + fmt(d.settings.kerf) + ' mm · ' + t('trim') + ' ' + fmt(d.settings.trim) + ' mm') + '</p>';
     d.groups.forEach(function (g) {
       var c = R.groupCost(g, ctx);
@@ -3787,11 +3789,12 @@
         }).join('') + '</div></section>';
     });
     body.innerHTML = html;
-    var dock = document.createElement('div');
-    dock.className = 'dock';
-    dock.innerHTML = '<button type="button" class="btn primary" id="optPrint">' + esc(t('Print / save PDF')) + '</button>';
-    screen.appendChild(dock);
-    if (desk()) { window.PPDesk.fixDock(); }
+    if (!desk()) {
+      var dock = document.createElement('div');
+      dock.className = 'dock';
+      dock.innerHTML = '<button type="button" class="btn primary" id="optPrint">' + esc(t('Print / save PDF')) + '</button>';
+      screen.appendChild(dock);
+    }
     $('#optPrint').onclick = function () { showDoc(R.optReport(d, ctx), t('Cutting plan')); };
     body.querySelectorAll('[data-rot]').forEach(function (cb) {
       cb.onchange = function () {

@@ -912,6 +912,54 @@
     C = keep;
     return out;
   }
+  // A picture of a composition for the list: its modules where they are placed, doors closed.
+  // Kept until a module or a placement changes.
+  var PREV = {};
+  function preview(s, l) {
+    if (!l || !window.P3D || !P3D.snapshot) { return null; }
+    var key = l.id + '|' + JSON.stringify(l.items) + '|' + s.modules.map(function (m) { return m.id + ':' + m.updated; }).join(',');
+    if (PREV[l.id] && PREV[l.id].key === key) { return PREV[l.id].url; }
+    var keep = C, d = null;
+    try { C = { site: s, lay: l, s: makeView(s, l), items: [], refreshing: true }; load0(); d = C.items.length ? shareData() : null; } catch (e) { d = null; }
+    C = keep;
+    var url = null;
+    try { url = d && d.parts.length ? P3D.snapshot(d.parts, A.matInfo, d.movers, { places: d.places, w: 1120, h: 680 }) : null; } catch (e) { url = null; }
+    PREV[l.id] = { key: key, url: url };
+    return url;
+  }
+  // the picture without its white margins (a little air kept), so the composition fills its card
+  var TRIM = {};
+  function trim(url, done) {
+    if (TRIM[url]) { done(TRIM[url]); return; }
+    var im = new Image();
+    im.onload = function () {
+      try {
+        var w = im.width, h = im.height, cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        var cx = cv.getContext('2d'); cx.drawImage(im, 0, 0);
+        var d = cx.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
+        for (var y = 0; y < h; y += 2) {
+          for (var x = 0; x < w; x += 2) {
+            var i = (y * w + x) * 4;
+            if (d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245) { if (x < x0) { x0 = x; } if (x > x1) { x1 = x; } if (y < y0) { y0 = y; } if (y > y1) { y1 = y; } }
+          }
+        }
+        if (x1 < 0) { TRIM[url] = url; done(url); return; }
+        var bw = x1 - x0, bh = y1 - y0, pad = Math.max(bw, bh) * 0.06;
+        // keep the card's shape (56:34) around what is drawn
+        var cw = bw + pad * 2, ch = bh + pad * 2, r = 56 / 34;
+        if (cw / ch > r) { ch = cw / r; } else { cw = ch * r; }
+        var sx = (x0 + x1) / 2 - cw / 2, sy = (y0 + y1) / 2 - ch / 2;
+        var out = document.createElement('canvas'); out.width = 560; out.height = 340;
+        var ox = out.getContext('2d'); ox.fillStyle = '#fff'; ox.fillRect(0, 0, 560, 340);
+        ox.drawImage(cv, sx, sy, cw, ch, 0, 0, 560, 340);
+        TRIM[url] = out.toDataURL('image/jpeg', 0.88);
+      } catch (e) { TRIM[url] = url; }
+      done(TRIM[url]);
+    };
+    im.onerror = function () { done(url); };
+    im.src = url;
+  }
   // From other screens (a module of the site was edited or removed): pieces made again.
   function refreshSite(s) {
     if (!s) { return false; }
@@ -1243,14 +1291,27 @@
       '<div class="clist"><button type="button" class="btn primary" id="cNew">+ ' + esc(t('New composition')) + '</button>' +
       (s.layouts.length ? '<div class="clist-rows">' + s.layouts.map(function (l, i) {
         var n = l.items.filter(function (it) { var m = s.modules.find(function (x) { return x.id === it.mid; }); return m && !m.comp; }).length;
-        return '<div class="clist-row" data-open="' + i + '"><span class="clist-ico">' + A.menuItemHtml({ label: '', icon: 'layout' }) + '</span>' +
-          '<span class="grow"><b>' + esc(l.name) + '</b><small>' + n + ' ' + esc(t(n === 1 ? 'module placed' : 'modules placed')) + '</small></span>' +
-          '<button type="button" class="icon-btn" data-more="' + i + '" aria-label="' + esc(t('More')) + '">⋯</button></div>';
+        // a card with a picture of the composition (0.3.141), drawn once the list is on screen
+        return '<div class="clist-row ccard" data-open="' + i + '"><span class="ccard-pic" data-cpic="' + i + '"><span class="clist-ico">' + A.menuItemHtml({ label: '', icon: 'layout' }) + '</span></span>' +
+          '<span class="ccard-foot"><span class="grow"><b>' + esc(l.name) + '</b><small>' + n + ' ' + esc(t(n === 1 ? 'module placed' : 'modules placed')) + '</small></span>' +
+          '<button type="button" class="icon-btn" data-more="' + i + '" aria-label="' + esc(t('More')) + '">⋯</button></span></div>';
       }).join('') + '</div>' :
         '<div class="empty"><h2>' + esc(t('Start your first composition')) + '</h2><p>' + esc(t('Place the modules that go together (a kitchen wall, a closet…). Modules you do not place stay stand-alone; the same module can be placed many times.')) + '</p></div>') +
       '</div>'
     );
     document.getElementById('back').onclick = function () { A.go('#/site/' + encodeURIComponent(s.id)); };
+    // the pictures, one after the other so the screen stays responsive
+    var pics = Array.prototype.slice.call(document.querySelectorAll('[data-cpic]'));
+    (function next() {
+      var el = pics.shift();
+      if (!el) { return; }
+      setTimeout(function () {
+        if (!el.isConnected) { return; }
+        var url = preview(s, s.layouts[Number(el.getAttribute('data-cpic'))]);
+        if (!url) { next(); return; }
+        trim(url, function (u) { el.innerHTML = '<img alt="" src="' + u + '">'; next(); });
+      }, 30);
+    })();
     document.getElementById('cNew').onclick = function () { A.go(compHash(s, newLay(s))); };
     document.querySelectorAll('[data-open]').forEach(function (r) {
       r.onclick = function (e) { if (e.target.closest('[data-more]')) { return; } A.go(compHash(s, s.layouts[Number(r.getAttribute('data-open'))])); };

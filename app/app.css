@@ -1743,3 +1743,22 @@ body.desk.tab .dk-app { display: block; font-style: normal; font-size: 11px; fon
 body.desk.tab .dk-mark { height: 32px; }
 body.desk.tab .dk-mark i { width: 10px; height: 32px; }
 body.desk.tab .dk-mark i:nth-child(2) { height: 19px; }
+/* compositions: cards with a picture (0.3.141) */
+.clist { max-width: 1100px; }
+.clist-rows { background: none; border: 0; border-radius: 0; overflow: visible; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.clist-row.ccard { flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+.clist-row.ccard:first-child { border-top: 1px solid var(--line); }
+.clist-row.ccard:hover { background: var(--card); border-color: var(--tape-deep); }
+.ccard-pic { display: flex; align-items: center; justify-content: center; aspect-ratio: 56 / 34; background: #fff; border-bottom: 1px solid var(--line); color: var(--muted); }
+.ccard-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ccard-pic .clist-ico .mi { width: 34px; height: 34px; }
+.ccard-foot { display: flex; align-items: center; gap: 8px; padding: 10px 8px 10px 14px; }
+/* computer and tablet (0.3.141): the cut list's right column starts at the top (no room left for the phone's bar) */
+body.desk .cut-side { top: 0; }
+body.desk .cut-side > :first-child { margin-top: 0; }
+body.desk .cut-side { position: static; }
+/* the cutting plan's PDF button in the totals row (computer and tablet, 0.3.141) */
+body.desk .stats { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+body.desk .stats .stat-act { display: flex; align-items: center; justify-content: flex-end; }
+body.desk .stats .stat-act .btn { min-height: 52px; padding: 0 22px; }
+body.desk .stats .stat-act .btn { width: auto; flex: none; }
