@@ -1,13 +1,13 @@
 {
-  "version": "0.3.134",
+  "version": "0.3.135",
   "date": "2026-12-19",
-  "title": "PanelPro Web: module settings stay inside their column",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.134.rbz",
+  "title": "PanelPro Web: more room for the module settings",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.135.rbz",
   "notes": [
-    "Computer and tablet: a long choice list (Base type) or a row of quick sizes (toe kick height, setback) pushed the settings column wider than the screen.…"
+    "Computer and tablet, module editor: Checks and Pieces & hardware moved out of the settings column to the foot of the preview, as two small cards that open…"
   ],
-  "title_es": "PanelPro Web: los ajustes del módulo no se salen de su columna",
+  "title_es": "PanelPro Web: más espacio para los ajustes del módulo",
   "notes_es": [
-    "Computadora y tableta: una lista de opciones larga (Tipo de base) o una fila de medidas rápidas (altura y retiro del zócalo) ensanchaba la columna de…"
+    "Computadora y tableta, editor de módulos: Comprobaciones y Piezas y herrajes salieron de la columna de ajustes y pasaron al pie de la vista previa, como dos…"
   ]
 }

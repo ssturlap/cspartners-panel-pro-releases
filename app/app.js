@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.134';
-  var BUILD = '5338f4a2ea';
+  var VERSION = '0.3.135';
+  var BUILD = '14633a98f9';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -2029,6 +2029,8 @@
       '<div class="edit-layout' + (desk() ? ' ws ed2' : ' ed2') + '">' + (desk() ? deskModsHtml(s, mod ? mod.id : 'new') : '') +
       '<div class="view3d" id="v3d"><svg class="elev" id="elev" preserveAspectRatio="xMidYMid meet"></svg>' +
       '<span class="view-hint" id="viewHint"></span><div class="dimchips" id="dimChips"></div>' +
+      // computer and tablet (0.3.135): checks and pieces sit at the foot of the view, opening upward
+      (desk() ? '<aside class="ed-checks vchk" id="edChecks"></aside>' : '') +
       '<div class="side-bar" id="sideBar" role="tablist">' + SIDES.map(function (k) { return '<button type="button" data-side="' + k + '">' + esc(sideLabel(k)) + '</button>'; }).join('') + '</div>' +
       '<div class="view-tools"><button type="button" id="dimBtn" class="vt vt-txt" data-label="2D / 3D" aria-label="2D / 3D"><b class="vt-t">' + (view.mode === '3d' ? '2D' : '3D') + '</b>' + vtTip('2D / 3D') + '</button>' +
       vtBtn('dimsBtn', 'sizes', t('Sizes'), ' aria-pressed="' + dimsShown() + '"') + vtBtn('viewBtn', 'view', t('View'), ' aria-pressed="' + visHidden() + '"') +
@@ -2036,7 +2038,6 @@
       // computer (0.3.120): the view fills the middle; the settings are the right-hand column, with the
       // checks and the pieces folded at their foot
       '<div class="edit-side"><div class="page" id="editBody"></div>' +
-      (desk() ? '<aside class="ed-checks" id="edChecks"></aside>' : '') +
       '<div class="dock"><span class="steps" id="steps"></span><button type="button" class="btn primary" id="saveMod">' + esc(mod ? t('Save') : t('Add to site')) + '</button></div></div>' +
       '</div>'
     );
