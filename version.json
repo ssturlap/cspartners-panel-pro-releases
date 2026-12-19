@@ -1,13 +1,13 @@
 {
-  "version": "0.3.137",
+  "version": "0.3.138",
   "date": "2026-12-19",
-  "title": "PanelPro Web: project and client in the title bar",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.137.rbz",
+  "title": "PanelPro Web: title bar reads Project (client) – module",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.138.rbz",
   "notes": [
-    "Computer and tablet, module editor: the project's name and its client moved from the top of the module list to the title bar, beside the module's name; tap…"
+    "Computer and tablet, module editor: the title bar reads \"APTO MARLENE (MARLENE) – TORRE LAVADERO\": the project and its client first (tap for the project's…"
   ],
-  "title_es": "PanelPro Web: obra y cliente en la barra de título",
+  "title_es": "PanelPro Web: la barra de título dice Obra (cliente) – módulo",
   "notes_es": [
-    "Computadora y tableta, editor de módulos: el nombre de la obra y su cliente pasaron de arriba de la lista de módulos a la barra de título, junto al nombre…"
+    "Computadora y tableta, editor de módulos: la barra de título dice \"APTO MARLENE (MARLENE) – TORRE LAVADERO\": primero la obra y su cliente (tóquelos para el…"
   ]
 }

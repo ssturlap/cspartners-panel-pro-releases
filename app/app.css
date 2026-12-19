@@ -1715,3 +1715,10 @@ body.desk .top .top-name { flex: 0 1 auto; width: auto; max-width: 45%; }
 .top-proj i { font-style: normal; font-size: 11px; }
 .top-proj:hover { border-color: var(--line); background: #f6f8f8; }
 body.desk .ws-mods .ws-add { margin-top: 12px; }
+/* 0.3.138: "Project (client) – module" */
+.top-proj { padding-left: 6px; }
+.top-proj b { font-size: 17px; color: var(--ink); }
+.top-proj span { font-size: 15px; color: var(--muted); }
+.top-proj span::before { content: none; }
+.top-dash { flex: none; color: var(--muted); font-size: 17px; }
+body.desk .top .top-name { margin-left: 0; }
