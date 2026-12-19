@@ -630,7 +630,8 @@
     xs.forEach(function (v) { if (Math.abs(x - v) < tol) { x = v; } });
     it.x = r1(Math.max(0, Math.min(W - w, x)));
     fd.moved = true;
-    drawPlan();
+    var el = document.querySelector('#spSvg [data-fitem="' + it.id + '"]'), f = footPoly(sp, it);   // only its outline moves
+    if (el && f) { el.setAttribute('points', f.map(function (z) { return r1(z[0]) + ',' + r1(-z[1]); }).join(' ')); } else { drawPlan(); }
   }
   function closeRoom() {
     var sp = SP.sp;
@@ -790,44 +791,42 @@
     var k = p.axis === 'x' ? 0 : 1;
     return { y0: Math.min.apply(0, p.pts.map(function (q) { return q[k]; })) };
   }
+  // dragging a module along the wall: the drag lives outside the drawing (redraws used to forget it), and while
+  // the finger moves only the dragged group is shifted (no full redraw), so it follows the finger smoothly
+  var WD = null;
   function wireDrag(svg, i) {
-    var drag = null;
     svg.onpointerdown = function (e) {
       var g = e.target.closest('[data-item]');
       if (!g) { if (SP.sel) { SP.sel = null; drawWall(); panel(); acts(); } return; }
       var it = SP.sp.items.find(function (x) { return x.id === g.getAttribute('data-item'); });
       if (!it) { return; }
-      var q = svgPt(e), b = boxOf(it);
-      drag = { it: it, x0: it.x, z0: it.z || 0, px: q[0], pz: q[1], w: b.x1 - b.x0, h: b.z1 - b.z0, moved: false };
-      SP.sel = it.id;
-      svg.setPointerCapture(e.pointerId);
+      var q = svgPt(e), b = boxOf(it), W = lenOf(SP.sp, i), H = SP.sp.walls[i].h || 2600;
+      var xs = [0, W - (b.x1 - b.x0)], zs = [0];
+      wallItems(i).forEach(function (o) {
+        if (o === it) { return; }
+        var ob = boxOf(o), ow = ob.x1 - ob.x0, oh = ob.z1 - ob.z0;
+        xs.push(o.x + ow, o.x - (b.x1 - b.x0), o.x); zs.push((o.z || 0) + oh, (o.z || 0) - (b.z1 - b.z0));
+      });
+      WD = { it: it, g: g, x0: it.x, z0: it.z || 0, px: q[0], pz: q[1], w: b.x1 - b.x0, h: b.z1 - b.z0, W: W, H: H, xs: xs, zs: zs, tol: Math.max(W, H) / 60, moved: false, pid: e.pointerId };
+      try { svg.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
       e.preventDefault();
     };
     svg.onpointermove = function (e) {
-      if (!drag) { return; }
-      var q = svgPt(e), dx = q[0] - drag.px, dz = q[1] - drag.pz;
-      if (!drag.moved && Math.hypot(dx, dz) < 15) { return; }
-      drag.moved = true;
-      var W = lenOf(SP.sp, i), H = SP.sp.walls[i].h || 2600, tol = Math.max(W, H) / 60;
-      var x = drag.x0 + dx, z = Math.max(0, drag.z0 + dz);
-      // snaps: the wall's ends, the floor, the sides and tops of the others
-      var xs = [0, W - drag.w], zs = [0];
-      wallItems(i).forEach(function (o) {
-        if (o === drag.it) { return; }
-        var b = boxOf(o), ow = b.x1 - b.x0, oh = b.z1 - b.z0;
-        xs.push(o.x + ow, o.x - drag.w, o.x); zs.push((o.z || 0) + oh, (o.z || 0) - drag.h);
-      });
-      xs.forEach(function (v) { if (Math.abs(x - v) < tol) { x = v; } });
-      zs.forEach(function (v) { if (v >= 0 && Math.abs(z - v) < tol) { z = v; } });
-      drag.it.x = r1(Math.max(0, Math.min(W - drag.w, x)));
-      drag.it.z = r1(Math.max(0, Math.min(H - drag.h, z)));
-      drawWall();
+      if (!WD) { return; }
+      var q = svgPt(e), dx = q[0] - WD.px, dz = q[1] - WD.pz;
+      if (!WD.moved && Math.hypot(dx, dz) < WD.tol / 2) { return; }
+      if (!WD.moved) { WD.moved = true; SP.sel = WD.it.id; WD.g.classList.add('on'); }
+      var x = WD.x0 + dx, z = Math.max(0, WD.z0 + dz);
+      WD.xs.forEach(function (v) { if (Math.abs(x - v) < WD.tol) { x = v; } });
+      WD.zs.forEach(function (v) { if (v >= 0 && Math.abs(z - v) < WD.tol) { z = v; } });
+      x = Math.max(0, Math.min(WD.W - WD.w, x)); z = Math.max(0, Math.min(WD.H - WD.h, z));
+      WD.it.x = r1(x); WD.it.z = r1(z);
+      WD.g.setAttribute('transform', 'translate(' + r1(x - WD.x0) + ' ' + r1(-(z - WD.z0)) + ')');
     };
-    svg.onpointerup = function () {
-      if (!drag) { return; }
-      var moved = drag.moved;
-      drag = null;
-      if (moved) { save(SP.site); }
+    svg.onpointerup = svg.onpointercancel = function () {
+      if (!WD) { return; }
+      var d = WD; WD = null;
+      if (d.moved) { save(SP.site); } else { SP.sel = d.it.id; }   // a tap chooses it
       drawWall(); panel(); acts();
     };
   }

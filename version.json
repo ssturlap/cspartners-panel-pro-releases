@@ -1,17 +1,15 @@
 {
-  "version": "0.3.154",
+  "version": "0.3.155",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Spaces — no side panel on the walls",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.154.rbz",
+  "title": "PanelPro Web: Spaces — modules follow your finger",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.155.rbz",
   "notes": [
-    "Wall view: the right panel is gone, so the wall uses the full width. Tap a module and its buttons show on the drawing: Position… (a window for distance from…",
-    "With nothing chosen, the drawing shows \"Done with this wall\" (and + Add module on the phone). After you add a module nothing is chosen, so you can add the…",
-    "The buttons sit above the drawing on every screen, so they no longer cover the dimensions."
+    "Wall view: dragging a module now follows the finger (or mouse) the whole way. Before, the drawing redrew after every small step and forgot the drag, so a…",
+    "Plan: dragging a module only moves its outline while the finger is down, so it stays smooth on phones and tablets."
   ],
-  "title_es": "PanelPro Web: Espacios — sin panel lateral en las paredes",
+  "title_es": "PanelPro Web: Espacios — los módulos siguen su dedo",
   "notes_es": [
-    "Vista de pared: ya no hay panel derecho, así la pared usa todo el ancho. Toque un módulo y sus botones aparecen sobre el dibujo: Posición… (una ventana para…",
-    "Sin nada elegido, el dibujo muestra \"Listo con esta pared\" (y + Agregar módulo en el teléfono). Después de agregar un módulo no queda nada elegido, así…",
-    "Los botones están arriba del dibujo en todas las pantallas, así ya no tapan las medidas."
+    "Vista de pared: al arrastrar un módulo, ahora sigue al dedo (o al ratón) todo el recorrido. Antes, el dibujo se redibujaba en cada pasito y olvidaba el…",
+    "Plano: al arrastrar un módulo solo se mueve su contorno mientras el dedo está abajo, así va fluido en teléfonos y tabletas."
   ]
 }
