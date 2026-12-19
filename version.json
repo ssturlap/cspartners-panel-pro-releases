@@ -1,15 +1,19 @@
 {
-  "version": "0.3.151",
+  "version": "0.3.152",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Spaces — wider plan and 3D",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.151.rbz",
+  "title": "PanelPro Web: Spaces — compositions on the walls",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.152.rbz",
   "notes": [
-    "Computer and tablet: the left column is gone from the plan and the 3D view, so the drawing uses the full width. Its hint is now in the note under the…",
-    "Tapping corners: the right panel shows from the first tap, so the drawing no longer shifts while you draw."
+    "Open a wall: under the project modules there is now a list of the project's compositions (on the phone: + Add module lists them too). Tap one to put the…",
+    "It stays linked: change the composition in Composition and the space changes with it. Drag it along the wall like a module. It shows with a dashed outline,…",
+    "The 3D room and the plan show it, and \"Edit composition\" opens it.",
+    "Counting: a composition in a space counts through the space, and not a second time on its own."
   ],
-  "title_es": "PanelPro Web: Espacios — plano y 3D más anchos",
+  "title_es": "PanelPro Web: Espacios — composiciones en las paredes",
   "notes_es": [
-    "Computadora y tableta: la columna izquierda ya no aparece en el plano ni en la vista 3D, así el dibujo usa todo el ancho. Su indicación está ahora en la…",
-    "Tocar esquinas: el panel derecho aparece desde el primer toque, así el dibujo ya no se mueve mientras dibuja."
+    "Abra una pared: debajo de los módulos del proyecto ahora está la lista de composiciones del proyecto (en el teléfono, + Agregar módulo también las muestra).…",
+    "Queda enlazada: cambie la composición en Composición y el espacio cambia con ella. Arrástrela por la pared como un módulo. Se ve con contorno punteado, su…",
+    "El 3D del cuarto y el plano la muestran, y \"Editar composición\" la abre.",
+    "Conteo: una composición en un espacio cuenta por el espacio, y no otra vez por separado."
   ]
 }

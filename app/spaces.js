@@ -48,12 +48,48 @@
     var b = r && r.bbox;
     return b && b[0] && b[1] ? { x0: b[0][0], y0: b[0][1], z0: b[0][2], x1: b[1][0], y1: b[1][1], z1: b[1][2] } : { x0: 0, y0: 0, z0: 0, x1: 600, y1: 600, z1: 720 };
   }
-  // where an item's module sits in the room: its group's place for the 3D view
+  function layOf(id) { return (SP.site.layouts || []).find(function (l) { return l.id === id; }); }
+  function rotXY(deg, x, y) { var a = deg * Math.PI / 180, c = Math.cos(a), s2 = Math.sin(a); return [c * x - s2 * y, s2 * x + c * y]; }
+  // an item's pieces: a module alone, or a composition (linked: it follows the composition) as one block;
+  // b = the block's box (x along the wall, y towards it — the back is y1 —, z up)
+  var GEO = {};
+  function geo(it) {
+    if (it.mid) {
+      var r = resOf(it);
+      return r ? { b: bbOf(r), mods: [{ mid: it.mid, res: r, place: { x: 0, y: 0, z: 0, rz: 0 } }] } : null;
+    }
+    var l = layOf(it.lid);
+    if (!l || !window.PPCompose || !PPCompose.pieces) { return null; }
+    var key = l.id + '|' + JSON.stringify(l.items) + '|' + JSON.stringify(l.comps || []) + '|' + l.items.map(function (li) { var m = modOf(li.mid); return m ? m.updated : 0; }).join(',');
+    if (GEO[l.id] && GEO[l.id].key === key) { return GEO[l.id].g; }
+    var ps = PPCompose.pieces(SP.site, l), g = null;
+    if (ps && ps.length) {
+      var b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9, z0: 1e9, z1: -1e9 };
+      ps.forEach(function (p) {
+        var q = bbOf(p.res);
+        [[q.x0, q.y0], [q.x1, q.y0], [q.x0, q.y1], [q.x1, q.y1]].forEach(function (c) {
+          var w = rotXY(p.place.rz, c[0], c[1]);
+          b.x0 = Math.min(b.x0, p.place.x + w[0]); b.x1 = Math.max(b.x1, p.place.x + w[0]);
+          b.y0 = Math.min(b.y0, p.place.y + w[1]); b.y1 = Math.max(b.y1, p.place.y + w[1]);
+        });
+        b.z0 = Math.min(b.z0, p.place.z + q.z0); b.z1 = Math.max(b.z1, p.place.z + q.z1);
+      });
+      g = { b: b, mods: ps };
+    }
+    GEO[l.id] = { key: key, g: g };
+    return g;
+  }
+  function boxOf(it) { var g = geo(it); return g ? g.b : { x0: 0, y0: 0, z0: 0, x1: 600, y1: 600, z1: 720 }; }
+  function itemName(it) {
+    if (it.lid) { var l = layOf(it.lid); return l ? l.name : t('Composition'); }
+    var m = modOf(it.mid); return m ? (m.params.name || t('Module')) : '';
+  }
+  // where an item sits in the room: its block's frame (the place of a lone module's group in 3D)
   function placeOf(sp, it) {
-    var i = wallIx(sp, it.wall), r = resOf(it);
-    if (i < 0 || !r) { return null; }
-    var w = wallView(sp, i), b = bbOf(r), ax = it.x - b.x0;
-    return { r: r, b: b, place: { x: w.p0[0] + w.u[0] * ax + w.nin[0] * b.y1, y: w.p0[1] + w.u[1] * ax + w.nin[1] * b.y1, z: (it.z || 0) - b.z0, rz: w.rz } };
+    var i = wallIx(sp, it.wall), g = geo(it);
+    if (i < 0 || !g) { return null; }
+    var w = wallView(sp, i), b = g.b, ax = it.x - b.x0;
+    return { g: g, b: b, place: { x: w.p0[0] + w.u[0] * ax + w.nin[0] * b.y1, y: w.p0[1] + w.u[1] * ax + w.nin[1] * b.y1, z: (it.z || 0) - b.z0, rz: w.rz } };
   }
 
   // ------------------------------------------------------------------ data
@@ -485,9 +521,9 @@
   function clampItems() {
     var sp = SP.sp;
     sp.items.forEach(function (it) {
-      var i = wallIx(sp, it.wall), r = resOf(it);
-      if (i < 0 || !r) { return; }
-      var b = bbOf(r), w = b.x1 - b.x0;
+      var i = wallIx(sp, it.wall), g = geo(it);
+      if (i < 0 || !g) { return; }
+      var b = g.b, w = b.x1 - b.x0;
       it.x = Math.max(0, Math.min(it.x, lenOf(sp, i) - w));
     });
   }
@@ -538,25 +574,41 @@
     var kf = Math.min(k, perPx(WV) * 5.5);   // text size
     var h = '<rect class="sp-wallbg" x="0" y="' + (-H) + '" width="' + r1(W) + '" height="' + r1(H) + '"/>' +
       '<line class="sp-floor" x1="' + r1(-k * 6) + '" y1="0" x2="' + r1(W + k * 6) + '" y2="0"/>';
+    var codes = SP.codes || (SP.codes = A.codesOf(SP.site));
     wallItems(i).forEach(function (it) {
-      var r = resOf(it);
-      if (!r) { return; }
-      var b = bbOf(r), ox = it.x - b.x0, oz = (it.z || 0) - b.z0, polys = '';
-      r.parts.slice().sort(function (a, c) { return (box(c).y0 - box(a).y0); }).forEach(function (p) {
-        if (p.deco) { return; }
-        var g = null;
-        try { g = R.frontPoly(p); } catch (e) { g = null; }
-        if (!g) { return; }
-        var mi = A.matInfo(p.mat) || {};
-        polys += '<polygon points="' + g.map(function (q) { return r1(q[0] + ox) + ',' + r1(-(q[1] + oz)) + ''; }).join(' ') + '" fill="' + (p.role === 'hardware' ? '#9aa4a8' : (mi.avg || mi.color || '#ece7db')) + '"/>';
+      var gg = geo(it);
+      if (!gg) { return; }
+      var b = gg.b, polys = '', labels = '';
+      // farthest pieces first, so the nearer ones cover them
+      gg.mods.slice().sort(function (a, c) { return c.place.y - a.place.y; }).forEach(function (pc) {
+        var ox = it.x - b.x0 + pc.place.x, oz = (it.z || 0) - b.z0 + pc.place.z, rz = ((Math.round(pc.place.rz) % 360) + 360) % 360, q = bbOf(pc.res);
+        if (rz) {   // a piece turned inside the composition: its outline seen from the front
+          var xs = [[q.x0, q.y0], [q.x1, q.y0], [q.x0, q.y1], [q.x1, q.y1]].map(function (c) { return rotXY(rz, c[0], c[1])[0]; });
+          var a0 = Math.min.apply(0, xs), a1 = Math.max.apply(0, xs);
+          polys += '<rect x="' + r1(ox + a0) + '" y="' + r1(-(oz + q.z1)) + '" width="' + r1(a1 - a0) + '" height="' + r1(q.z1 - q.z0) + '" fill="#e6dfcf"/>';
+        } else {
+          pc.res.parts.slice().sort(function (a, c) { return (box(c).y0 - box(a).y0); }).forEach(function (p) {
+            if (p.deco) { return; }
+            var g = null;
+            try { g = R.frontPoly(p); } catch (e) { g = null; }
+            if (!g) { return; }
+            var mi = A.matInfo(p.mat) || {};
+            polys += '<polygon points="' + g.map(function (z) { return r1(z[0] + ox) + ',' + r1(-(z[1] + oz)) + ''; }).join(' ') + '" fill="' + (p.role === 'hardware' ? '#9aa4a8' : (mi.avg || mi.color || '#ece7db')) + '"/>';
+          });
+        }
+        if (it.lid && codes[pc.mid]) {
+          var cx = ox + (rz ? 0 : (q.x0 + q.x1) / 2), cz = oz + (q.z0 + q.z1) / 2;
+          labels += '<text class="sp-code sp-subcode" x="' + r1(cx) + '" y="' + r1(-cz) + '" font-size="' + r1(kf * 1.9) + '">' + esc(codes[pc.mid]) + '</text>';
+        }
       });
-      var m = modOf(it.mid), codes = SP.codes || (SP.codes = A.codesOf(SP.site));
-      h += '<g class="sp-item' + (SP.sel === it.id ? ' on' : '') + '" data-item="' + esc(it.id) + '">' + polys +
-        '<rect class="sp-hit" x="' + r1(it.x) + '" y="' + r1(-(it.z || 0) - (b.z1 - b.z0)) + '" width="' + r1(b.x1 - b.x0) + '" height="' + r1(b.z1 - b.z0) + '"/>' +
-        '<text class="sp-code" x="' + r1(it.x + (b.x1 - b.x0) / 2) + '" y="' + r1(-(it.z || 0) - (b.z1 - b.z0) / 2) + '" font-size="' + r1(kf * 2.4) + '">' + esc((m && codes[m.id]) || '') + '</text></g>';
+      var W2 = b.x1 - b.x0, H2 = b.z1 - b.z0, top = -(it.z || 0) - H2;
+      h += '<g class="sp-item' + (it.lid ? ' sp-comp' : '') + (SP.sel === it.id ? ' on' : '') + '" data-item="' + esc(it.id) + '">' + polys + labels +
+        '<rect class="sp-hit" x="' + r1(it.x) + '" y="' + r1(top) + '" width="' + r1(W2) + '" height="' + r1(H2) + '"/>' +
+        (it.lid ? '<text class="sp-code sp-cname" x="' + r1(it.x + W2 / 2) + '" y="' + r1(top - kf * 1.2) + '" font-size="' + r1(kf * 2.2) + '">⧉ ' + esc(itemName(it)) + '</text>'
+          : '<text class="sp-code" x="' + r1(it.x + W2 / 2) + '" y="' + r1(-(it.z || 0) - H2 / 2) + '" font-size="' + r1(kf * 2.4) + '">' + esc(codes[it.mid] || '') + '</text>') + '</g>';
     });
     // sizes under the floor: each module, then the wall
-    var row = wallItems(i).map(function (it) { var b = bbOf(resOf(it)); return [it.x, it.x + b.x1 - b.x0]; }).sort(function (a, c) { return a[0] - c[0]; });
+    var row = wallItems(i).map(function (it) { var b = boxOf(it); return [it.x, it.x + b.x1 - b.x0]; }).sort(function (a, c) { return a[0] - c[0]; });
     var dim = function (a, c, y, txt) {
       return '<line class="sp-dim" x1="' + r1(a) + '" y1="' + r1(y) + '" x2="' + r1(c) + '" y2="' + r1(y) + '"/>' +
         '<line class="sp-dim" x1="' + r1(a) + '" y1="' + r1(y - k) + '" x2="' + r1(a) + '" y2="' + r1(y + k) + '"/><line class="sp-dim" x1="' + r1(c) + '" y1="' + r1(y - k) + '" x2="' + r1(c) + '" y2="' + r1(y + k) + '"/>' +
@@ -583,7 +635,7 @@
       if (!g) { if (SP.sel) { SP.sel = null; drawWall(); panel(); } return; }
       var it = SP.sp.items.find(function (x) { return x.id === g.getAttribute('data-item'); });
       if (!it) { return; }
-      var q = svgPt(e), b = bbOf(resOf(it));
+      var q = svgPt(e), b = boxOf(it);
       drag = { it: it, x0: it.x, z0: it.z || 0, px: q[0], pz: q[1], w: b.x1 - b.x0, h: b.z1 - b.z0, moved: false };
       SP.sel = it.id;
       svg.setPointerCapture(e.pointerId);
@@ -600,7 +652,7 @@
       var xs = [0, W - drag.w], zs = [0];
       wallItems(i).forEach(function (o) {
         if (o === drag.it) { return; }
-        var b = bbOf(resOf(o)), ow = b.x1 - b.x0, oh = b.z1 - b.z0;
+        var b = boxOf(o), ow = b.x1 - b.x0, oh = b.z1 - b.z0;
         xs.push(o.x + ow, o.x - drag.w, o.x); zs.push((o.z || 0) + oh, (o.z || 0) - drag.h);
       });
       xs.forEach(function (v) { if (Math.abs(x - v) < tol) { x = v; } });
@@ -618,14 +670,14 @@
     };
   }
   // put a module on the open wall: on the floor, after the last one (or where it fits)
-  function addItem(mid) {
+  function addItem(mid, lid) {
     var sp = SP.sp, i = curWall();
     if (i < 0) { return; }
-    var it = { id: A.uid(), mid: mid, wall: sp.walls[i].id, x: 0, z: 0 };
-    var r = resOf(it);
-    if (!r) { A.toast(t('This module cannot be built.')); return; }
-    var b = bbOf(r), w = b.x1 - b.x0, W = lenOf(sp, i), end = 0;
-    wallItems(i).forEach(function (o) { if ((o.z || 0) < 1) { var ob = bbOf(resOf(o)); end = Math.max(end, o.x + ob.x1 - ob.x0); } });
+    var it = lid ? { id: A.uid(), lid: lid, wall: sp.walls[i].id, x: 0, z: 0 } : { id: A.uid(), mid: mid, wall: sp.walls[i].id, x: 0, z: 0 };
+    var g = geo(it);
+    if (!g) { A.toast(t(lid ? 'This composition has no modules yet.' : 'This module cannot be built.')); return; }
+    var b = g.b, w = b.x1 - b.x0, W = lenOf(sp, i), end = 0;
+    wallItems(i).forEach(function (o) { if ((o.z || 0) < 1) { var ob = boxOf(o); end = Math.max(end, o.x + ob.x1 - ob.x0); } });
     if (end + w > W + 0.5) { A.toast(t('It does not fit on the floor of this wall: placed at its end; move it where it goes.')); end = Math.max(0, W - w); }
     it.x = r1(end);
     sp.items.push(it);
@@ -646,10 +698,12 @@
     sp.items.forEach(function (it) {
       var o = placeOf(sp, it);
       if (!o) { return; }
-      var pre = it.id + ':';
-      places[it.id] = o.place;
-      o.r.parts.forEach(function (q) { var c = Object.assign({}, q, { grp: it.id }); if (q.mover) { c.mover = pre + q.mover; } parts.push(c); });
-      (o.r.movers || []).forEach(function (m) { movers.push(Object.assign({}, m, { id: pre + m.id, grp: it.id })); });
+      o.g.mods.forEach(function (pc, k) {
+        var grp = it.id + '#' + k, pre = grp + ':', w = rotXY(o.place.rz, pc.place.x, pc.place.y);
+        places[grp] = { x: o.place.x + w[0], y: o.place.y + w[1], z: o.place.z + pc.place.z, rz: o.place.rz + pc.place.rz };
+        pc.res.parts.forEach(function (q) { var c = Object.assign({}, q, { grp: grp }); if (q.mover) { c.mover = pre + q.mover; } parts.push(c); });
+        (pc.res.movers || []).forEach(function (m) { movers.push(Object.assign({}, m, { id: pre + m.id, grp: grp })); });
+      });
     });
     var mats = function (n) { return n === '__wall' ? { color: '#d9d4ca', alpha: 0.28 } : A.matInfo(n); };
     P3D.setGroupDrag(null); P3D.setGroupMenu(null);
@@ -663,14 +717,22 @@
     box.classList.toggle('sp-off', i < 0);   // plan and 3D: no side list (its hint is in the note under the view)
     if (i < 0) { box.innerHTML = ''; return; }
     var s = SP.site, codes = A.codesOf(s), on = {};
-    SP.sp.items.forEach(function (it) { on[it.mid] = (on[it.mid] || 0) + 1; });
+    SP.sp.items.forEach(function (it) { var k = it.lid || it.mid; on[k] = (on[k] || 0) + 1; });
+    var lays = (s.layouts || []).filter(function (l) { return l.items.length; });
     var mods = s.modules.filter(function (m) { return !m.comp; }).sort(A.codeSort(codes));
     box.innerHTML = '<h3 class="cpick-h">' + esc(t('Project modules')) + '</h3>' + mods.map(function (m) {
       return '<button type="button" class="cpick-row" data-addm="' + esc(m.id) + '"><span class="code">' + esc(codes[m.id] || '?') + '</span>' +
         '<span class="grow"><b>' + esc(m.params.name || t('Module')) + '</b><small>' + esc(A.dimsOf(m.params)) + '</small>' +
         (on[m.id] ? '<span class="cpick-n">' + on[m.id] + ' ' + esc(t('in this space')) + '</span>' : '') + '</span><span class="cpick-plus">+</span></button>';
-    }).join('') + '<p class="meta-line">' + esc(t('Tap a module to put it on this wall, on the floor after the others. Drag it where it goes; it snaps to the wall\u2019s ends, the floor and the other modules.')) + '</p>';
+    }).join('') +
+      (lays.length ? '<h3 class="cpick-h">' + esc(t('Project compositions')) + '</h3>' + lays.map(function (l) {
+        return '<button type="button" class="cpick-row" data-addl="' + esc(l.id) + '"><span class="code sp-lcode">⧉</span>' +
+          '<span class="grow"><b>' + esc(l.name) + '</b><small>' + esc(l.items.length + ' ' + t(l.items.length === 1 ? 'module' : 'modules')) + ' · ' + esc(t('linked')) + '</small>' +
+          (on[l.id] ? '<span class="cpick-n">' + on[l.id] + ' ' + esc(t('in this space')) + '</span>' : '') + '</span><span class="cpick-plus">+</span></button>';
+      }).join('') : '') +
+      '<p class="meta-line">' + esc(t('Tap a module or a composition to put it on this wall, on the floor after the others. Drag it where it goes; it snaps to the wall\u2019s ends, the floor and the other modules. A composition stays linked: change it in Composition and it changes here.')) + '</p>';
     box.querySelectorAll('[data-addm]').forEach(function (b) { b.onclick = function () { addItem(b.getAttribute('data-addm')); }; });
+    box.querySelectorAll('[data-addl]').forEach(function (b) { b.onclick = function () { addItem(null, b.getAttribute('data-addl')); }; });
   }
   function panel() {
     var box = document.getElementById('spPanel'), sp = SP.sp, i = curWall(), h = '', idle = false;
@@ -689,13 +751,13 @@
         row(t('Inside angle'), '<input class="text-in num" data-cf="ang" inputmode="decimal" value="' + esc(String(Math.round(angleAt(sp, SP.selC) * 10) / 10)) + '"><span class="sp-unit">°</span>') +
         '<p class="meta-line">' + esc(t('The walls after this corner turn; the ones not measured yet adjust.')) + '</p>' + misfitNote(sp);
     } else if (i >= 0 && SP.sel) {
-      var it = sp.items.find(function (x) { return x.id === SP.sel; }), m = it && modOf(it.mid);
+      var it = sp.items.find(function (x) { return x.id === SP.sel; }), m = it && (it.lid ? layOf(it.lid) : modOf(it.mid));
       if (!it || !m) { SP.sel = null; return panel(); }
-      h = '<h3 class="sp-ph">' + esc(m.params.name || t('Module')) + '</h3>' +
+      h = '<h3 class="sp-ph">' + (it.lid ? '⧉ ' : '') + esc(itemName(it)) + '</h3>' + (it.lid ? '<p class="meta-line">' + esc(t('Composition, linked: change it in Composition and it changes here.')) + '</p>' : '') +
         row(t('From the left'), '<input class="text-in num" data-if="x" inputmode="decimal" value="' + esc(String(r1(it.x / A.uk()))) + '">') +
         row(t('Off the floor'), '<input class="text-in num" data-if="z" inputmode="decimal" value="' + esc(String(r1((it.z || 0) / A.uk()))) + '">') +
-        '<div class="crow"><button type="button" class="btn small" data-act="mx" aria-pressed="' + !!it.mx + '" style="flex:1">' + esc(t('Mirror left ↔ right')) + '</button></div>' +
-        '<div class="crow"><button type="button" class="btn small" data-act="edit" style="flex:1">' + esc(t('Edit module')) + '</button>' +
+        (it.lid ? '' : '<div class="crow"><button type="button" class="btn small" data-act="mx" aria-pressed="' + !!it.mx + '" style="flex:1">' + esc(t('Mirror left ↔ right')) + '</button></div>') +
+        '<div class="crow"><button type="button" class="btn small" data-act="edit" style="flex:1">' + esc(t(it.lid ? 'Edit composition' : 'Edit module')) + '</button>' +
         '<button type="button" class="btn small danger" data-act="rm" style="flex:1">' + esc(t('Remove from the wall')) + '</button></div>' +
         '<div class="crow sp-addm"><button type="button" class="btn small primary" data-act="addm" style="flex:1">+ ' + esc(t('Add module')) + '</button></div>';
     } else if (i >= 0) {
@@ -746,13 +808,15 @@
         else if (a === 'again') { startOver(); }
         else if (a === 'close') { closeRoom(); }
         else if (a === 'mx' && it) { it.mx = !it.mx; done(); }
-        else if (a === 'edit' && it) { A.go('#/site/' + encodeURIComponent(SP.site.id) + '/m/' + encodeURIComponent(it.mid)); }
+        else if (a === 'edit' && it) { A.go('#/site/' + encodeURIComponent(SP.site.id) + (it.lid ? '/compose/' + encodeURIComponent(it.lid) : '/m/' + encodeURIComponent(it.mid))); }
         else if (a === 'rm' && it) { sp.items = sp.items.filter(function (x) { return x !== it; }); SP.sel = null; done(); }
         else if (a === 'addm') {
           var codes = A.codesOf(SP.site);
           A.menu(t('Add module'), SP.site.modules.filter(function (m) { return !m.comp; }).map(function (m) {
             return { label: (codes[m.id] ? codes[m.id] + ' · ' : '') + (m.params.name || t('Module')), icon: 'plus', run: function () { addItem(m.id); } };
-          }));
+          }).concat((SP.site.layouts || []).filter(function (l) { return l.items.length; }).map(function (l) {
+            return { label: '⧉ ' + l.name + ' (' + t('composition') + ')', icon: 'layout', run: function () { addItem(null, l.id); } };
+          })));
         }
       };
     });

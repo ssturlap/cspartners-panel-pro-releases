@@ -1493,5 +1493,22 @@
     panel();
   }
 
-  window.PPCompose = { render: render, list: list, refresh: refreshSite, manualPlaces: manualPlaces, undo: function (d) { undo(d); } };
+  // a composition's modules and where each stands in it (plan frame: x along, y towards the wall, z up),
+  // for Spaces, which places the composition as one linked block
+  function pieces(s, l) {
+    if (!l) { return null; }
+    A = A || window.PPApp;   // Spaces may ask before any composition screen has opened
+    var keep = C, out = null;
+    try {
+      C = { site: s, lay: l, s: makeView(s, l), items: [], refreshing: true };
+      load0();
+      out = (C.room ? C.all : C.items).filter(function (it) { return it.res; }).map(function (it) {
+        var r = C.room ? it.m.room : null, tp = r ? { x: r.x, y: r.y, z: r.z } : T(it);
+        return { mid: it.m.mid, res: it.res, place: { x: tp.x || 0, y: tp.y || 0, z: tp.z || 0, rz: r ? (r.rot || 0) : rotOf(it) } };
+      });
+    } catch (e) { out = null; if (window.console) { console.warn("pieces", e); } }
+    C = keep;
+    return out;
+  }
+  window.PPCompose = { render: render, list: list, refresh: refreshSite, manualPlaces: manualPlaces, pieces: pieces, undo: function (d) { undo(d); } };
 })();

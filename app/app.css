@@ -1838,3 +1838,8 @@ body.desk .spc .sp-addm { display: none; }
 .sp-unit { margin-left: 4px; font-weight: 700; }
 .sp-warn { margin: 4px 0 8px; padding: 8px 10px; border-radius: 8px; background: #fdecea; color: #8a1c12; font-size: 13px; }
 .spc .cpick.sp-off { display: none; }
+.sp-comp .sp-hit { stroke: #1d2a30; stroke-width: 1.5; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.sp-item.on.sp-comp .sp-hit { stroke: var(--tape-deep); stroke-width: 2.5; }
+.sp-subcode { opacity: .75; }
+.sp-cname { fill: #1d2a30; }
+.sp-lcode { background: #fdf3cf !important; color: #231d00 !important; }
