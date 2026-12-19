@@ -1781,3 +1781,4 @@ body.desk.tab .dk-mark i:nth-child(2) { height: 15px; }
 body.desk.tab .dk-app { font-size: 10.5px; }
 /* computer and tablet (0.3.144): your picture lives in the left strip only; the home bar's copy is the phone's */
 body.desk .top .avatar-btn { display: none; }
+.dash-recent + .dash-cards, .dash .empty + .dash-cards { margin-top: 22px; }

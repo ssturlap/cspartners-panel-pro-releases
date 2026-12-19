@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.144';
-  var BUILD = 'b45d668fa6';
+  var VERSION = '0.3.145';
+  var BUILD = 'a29ff643b5';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -1203,10 +1203,11 @@
       (desk() ? '' : '<button type="button" class="text-btn" id="langBtn" aria-label="' + esc(t('Language')) + '">' + (lang === 'es' ? 'EN' : 'ES') + '</button>') +
       '<button type="button" class="avatar-btn" id="moreBtn" aria-label="' + esc(t('Account')) + '">' + avatarHtml(cloud) + '</button></header>' +
       '<div class="page page-wide dash">' + heroHtml(cloud) + (cloud ? cloud.invitesHtml() : '') +
-      '<div class="dash-cards" id="dashCards">' + dashCards() + '</div>' +
+      // 0.3.145: recent projects first, then the most-used materials and modules
       '<div class="dash-h"><h2>' + esc(t('Recent projects')) + '</h2><a href="#/projects">' + esc(t('All projects')) + ' ›</a></div>' +
       (recent.length ? '<div class="list dash-recent">' + recent.map(siteCardHtml).join('') + '</div>'
         : '<div class="empty"><h2>' + esc(t('No sites yet')) + '</h2><p>' + esc(t('Start one for the room you are measuring.')) + '</p></div>') +
+      '<div class="dash-cards" id="dashCards">' + dashCards() + '</div>' +
       '</div>'
     );
     function wireCards() {

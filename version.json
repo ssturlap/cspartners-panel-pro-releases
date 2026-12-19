@@ -1,13 +1,13 @@
 {
-  "version": "0.3.144",
+  "version": "0.3.145",
   "date": "2026-12-19",
-  "title": "PanelPro Web: one profile picture",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.144.rbz",
+  "title": "PanelPro Web: Home — recent projects first",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.145.rbz",
   "notes": [
-    "Computer and tablet: your picture is only in the left strip (its menu: My account, Suggest changes); the copy at the top right of Home is gone. The phone…"
+    "Home: Recent projects come right under the welcome banner; the most-used materials and modules follow."
   ],
-  "title_es": "PanelPro Web: una sola foto de perfil",
+  "title_es": "PanelPro Web: Inicio — primero los proyectos recientes",
   "notes_es": [
-    "Computadora y tableta: su foto está solo en la franja izquierda (su menú: Mi cuenta, Sugerir cambios); se quitó la copia arriba a la derecha de Inicio. El…"
+    "Inicio: Proyectos recientes van justo debajo del saludo; después siguen los materiales y módulos más usados."
   ]
 }
