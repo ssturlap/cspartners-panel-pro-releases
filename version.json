@@ -1,13 +1,13 @@
 {
-  "version": "0.3.132",
+  "version": "0.3.133",
   "date": "2026-12-19",
-  "title": "Share link: 2D from every side, pictures on the phone",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.132.rbz",
+  "title": "PanelPro Web: module settings, clearly in two levels",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.133.rbz",
   "notes": [
-    "The 2D drawing has Front, Right, Back and Left, each with its width and height. The 3D view lost its Front button (2D shows the front). On the phone a…"
+    "Computer and tablet, module editor: the main sections (Module, Box, Layout, Fronts, Materials) are tabs with an icon and a gold underline; the parts of a…"
   ],
-  "title_es": "Enlace compartido: 2D de todos los lados, imágenes en el teléfono",
+  "title_es": "PanelPro Web: ajustes del módulo en dos niveles claros",
   "notes_es": [
-    "El dibujo 2D tiene Frente, Derecha, Atrás e Izquierda, cada uno con su ancho y alto. La vista 3D ya no tiene el botón Frente (el 2D muestra el frente). En…"
+    "Computadora y tableta, editor de módulos: las secciones principales (Módulo, Caja, Distribución, Frentes, Materiales) son pestañas con icono y subrayado…"
   ]
 }

@@ -1645,3 +1645,28 @@ body.desk.tab .dk-user img, body.desk.tab .dk-user i { width: 30px; height: 30px
 body.desk.tab .dk-upd { padding: 2px 0 0; gap: 2px; }
 body.desk.tab .dk-updbtn { width: 36px; height: 28px; }
 body.desk.tab .dk-updbtn::before { font-size: 15px; }
+/* ---- module editor, computer and tablet (0.3.133): the main sections as tabs; their parts fold
+   open one at a time with the settings right under the open one; a "you are here" line */
+body.desk .ed2 .ed-stabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; margin: 0 -18px -10px; padding: 0 10px; border-top: 1px solid var(--line); background: #fff; }
+body.desk .ed2 .ed-stabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 7px; border: 0; border-bottom: 3px solid transparent; border-radius: 0;
+  background: none; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .02em; text-transform: none; min-width: 0; box-shadow: none; }
+body.desk .ed2 .ed-stabs button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.desk .ed2 .ed-stabs svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+body.desk .ed2 .ed-stabs button[aria-pressed="true"] { color: var(--ink); background: none; border-bottom-color: var(--tape-deep); }
+body.desk .ed2 .ed-crumb { font-size: 12px; color: var(--muted); letter-spacing: .02em; padding: 4px 2px 8px; }
+body.desk .ed2 .ed-crumb b { color: var(--ink); }
+body.desk .ed2 .ed-crumb i { font-style: normal; margin: 0 2px; }
+body.desk .ed2 .ed-acc { display: grid; gap: 6px; }
+body.desk .ed2 .ed-ah { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 700; text-align: left; cursor: pointer; }
+body.desk .ed2 .ed-ah i { font-style: normal; color: var(--muted); }
+body.desk .ed2 .ed-ah.on { border-color: var(--tape-deep); background: var(--tape-pale, #fdf3cf); border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }
+body.desk .ed2 .ed-acc .tabbody { margin: -2px 0 8px; }
+/* checks and pieces: one short line above Save; they open upward when tapped */
+body.desk .ed2 #edChecks { display: flex; flex-wrap: wrap; column-gap: 14px; padding: 4px 18px; }
+body.desk .ed2 #edChecks .ed-fold { border: 0; flex: 0 1 auto; }
+body.desk .ed2 #edChecks .ed-fold[open] { flex: 1 1 100%; max-height: 32vh; overflow: auto; }
+body.desk .ed2 #edChecks .ed-fold summary { padding: 6px 0; font-size: 11px; }
+body.desk .ed2 .ed-stabs { padding: 0 2px; }
+body.desk .ed2 .ed-stabs button { font-size: 10.5px; letter-spacing: -0.01em; padding-left: 0; padding-right: 0; }
+body.desk .ed2 #edChecks .ed-fold[open] { max-height: 24vh; }

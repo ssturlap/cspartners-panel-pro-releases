@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.132';
-  var BUILD = 'dbccb770dd';
+  var VERSION = '0.3.133';
+  var BUILD = '7a64d39f07';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -2364,6 +2364,16 @@
   // The editor's sections, the same as the plugin's Configurator: each one is split into parts at its
   // group titles (Box › Construction, Back, Top, Base / toe kick, Decorative panels…); the slim menu
   // (computer) or the section button (phone) picks the section, then the part.
+  // the main sections' icons (computer and tablet tabs)
+  var SEC_ICON = {
+    module: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    box: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 7h16M4 17h16"/>',
+    layout: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 10h16M4 15h16M12 3v7"/>',
+    fronts: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M15 11v2"/>',
+    drawers: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M10 8h4M10 16h4"/>',
+    materials: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
+    desk: '<path d="M3 8h18M5 8v12M19 8v12M14 8v7h5"/>'
+  };
   var TABS = [['module', 'Module', ['module']],
               ['box', 'Box', [{ sec: 'box', until: DECO_TITLE }, { defs: [['elevation', 'Off the floor', 'len', null, 'here']] }, { sec: 'box', from: DECO_TITLE }]],
               ['layout', 'Layout', ['layout']],
@@ -2739,17 +2749,27 @@
     if (desk()) {
       // computer, the phone's order laid out wide: who (desk / pedestal), the section, the part
       html += '<div class="ed-nav"><input class="ed-name" data-text="name" value="' + esc(E.params.name || '') + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '">' + (E.params.desk ? '<div class="ed-units">' + unitBtns('ed-unit').join('') + '</div>' : '') +
-        (tabs.length < 2 ? '' : '<div class="ed-secs">' + tabs.map(function (x) {
-          return '<button type="button" data-tab="' + x[0] + '" aria-pressed="' + (x[0] === tab[0]) + '" title="' + esc(secSummary(x[0], p)) + '">' + esc(tabName(x, p)) + '</button>';
+        // the main sections: tabs with an icon, underlined (0.3.133); their parts fold open below, one at a time
+        (tabs.length < 2 ? '' : '<div class="ed-secs ed-stabs">' + tabs.map(function (x) {
+          return '<button type="button" data-tab="' + x[0] + '" aria-pressed="' + (x[0] === tab[0]) + '" title="' + esc(secSummary(x[0], p)) + '">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true">' + (SEC_ICON[x[0]] || SEC_ICON.module) + '</svg><span>' + esc(tabName(x, p)) + '</span></button>';
         }).join('') + '</div>') +
-        (pcs.length > 1 ? '<div class="ed-pcs">' + pcs.map(function (x, k) { return '<button type="button" data-pc="' + k + '" aria-pressed="' + (k === pi) + '">' + esc(pcName(x)) + '</button>'; }).join('') + '</div>' : '') + '</div>';
+        '</div>';
     } else {
       // phone: the section (tap: every section and its parts), then its parts as buttons that wrap
       if (E.params.desk) { html += '<div class="ed-units">' + unitBtns('ed-unit').join('') + '</div>'; }
       html += '<div class="ed-secbar"><button type="button" class="ed-secbtn" data-secsheet="1"><b>' + esc(tabName(tab, p)) + '</b><small>' + esc(secSummary(tab[0], p)) + '</small><i>▾</i></button>' +
         (pcs.length > 1 ? '<div class="ed-pcs">' + pcs.map(function (x, k) { return '<button type="button" data-pc="' + k + '" aria-pressed="' + (k === pi) + '">' + esc(pcName(x)) + '</button>'; }).join('') + '</div>' : '') + '</div>';
     }
-    html += '<div class="tabbody">' + (pc.html ? '<div class="box fields">' + pc.html + '</div>' : '') + '</div>';
+    var tbody = '<div class="tabbody">' + (pc.html ? '<div class="box fields">' + pc.html + '</div>' : '') + '</div>';
+    if (desk() && pcs.length > 1) {
+      // computer and tablet: every part of the section as a folding header, the open one's settings right under it
+      html += '<div class="ed-crumb">' + esc(tabName(tab, p)) + ' <i>›</i> <b>' + esc(pcName(pc)) + '</b></div>';
+      html += '<div class="ed-acc">' + pcs.map(function (x, k) {
+        return '<button type="button" class="ed-ah' + (k === pi ? ' on' : '') + '" data-pc="' + k + '" aria-expanded="' + (k === pi) + '"><span>' + esc(pcName(x)) + '</span><i>' + (k === pi ? '▾' : '▸') + '</i></button>' +
+          (k === pi ? tbody : '');
+      }).join('') + '</div>';
+    } else { html += tbody; }
     if (E.res && !desk()) { html += '<p class="meta-line">' + E.res.parts.filter(function (x) { return x.cut; }).length + ' ' + esc(t('parts')) + '</p>'; }
     E.pcs = pcs.map(pcName); E.pi = pi;
     renderSecMenu(tabs, tab, pcs, pi, p);
