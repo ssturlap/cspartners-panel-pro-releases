@@ -223,11 +223,12 @@
     var g0x = Math.floor(VB[0] / 500) * 500, g0y = Math.floor(VB[1] / 500) * 500;
     for (var gx = g0x; gx < VB[0] + VB[2]; gx += 500) { h += '<line x1="' + gx + '" y1="' + VB[1] + '" x2="' + gx + '" y2="' + (VB[1] + VB[3]) + '" class="sp-grid"/>'; }
     for (var gy = g0y; gy < VB[1] + VB[3]; gy += 500) { h += '<line x1="' + VB[0] + '" y1="' + gy + '" x2="' + (VB[0] + VB[2]) + '" y2="' + gy + '" class="sp-grid"/>'; }
-    // the walls: their thickness outward, a label inside
+    // the walls: their thickness outward, joined at the corners
+    var OC = outerCorners(sp);
     for (var i = 0; i < nWalls(sp); i++) {
       var wv = wallView(sp, i), wl = sp.walls[i], tt = wl.t || 150, s0 = wv.p0, s1 = [s0[0] + wv.u[0] * wv.len, s0[1] + wv.u[1] * wv.len];
       var o = function (q, d) { return [q[0] - wv.nin[0] * d, q[1] - wv.nin[1] * d]; };
-      var poly = [s0, s1, o(s1, tt), o(s0, tt)];
+      var ia = i, ib = (i + 1) % p.length, poly = [p[ia], p[ib], OC[ib][i] || o(s1, tt), OC[ia][i] || o(s0, tt)];
       h += '<polygon class="sp-wall' + (SP.sel === i ? ' on' : '') + '" data-wall="' + i + '" points="' + poly.map(function (q) { return r1(q[0]) + ',' + r1(-q[1]); }).join(' ') + '"/>';
       var off = -(tt + k * 3.2), mx = (s0[0] + s1[0]) / 2 + wv.nin[0] * off, my = (s0[1] + s1[1]) / 2 + wv.nin[1] * off;   // outside the wall, clear of the modules
       var ang = -Math.atan2(wv.u[1], wv.u[0]) * 180 / Math.PI;   // along the wall, never upside down
@@ -347,7 +348,9 @@
     var tol = Math.max(VB[2], VB[3]) / 28, total = 0;
     for (var i = 1; i < st.length; i++) { total += Math.hypot(st[i][0] - st[i - 1][0], st[i][1] - st[i - 1][1]); }
     if (st.length < 3 || total < tol * 4) { return false; }
-    var closed = Math.hypot(st[0][0] - st[st.length - 1][0], st[0][1] - st[st.length - 1][1]) < tol * 2.5;
+    var xs = st.map(function (z) { return z[0]; }), ys = st.map(function (z) { return z[1]; });
+    var size = Math.max(Math.max.apply(0, xs) - Math.min.apply(0, xs), Math.max.apply(0, ys) - Math.min.apply(0, ys));
+    var closed = Math.hypot(st[0][0] - st[st.length - 1][0], st[0][1] - st[st.length - 1][1]) < Math.max(tol * 3, size * 0.22);
     var p = rdp(st, tol);
     if (closed) { p[p.length - 1] = p[0].slice(); }
     var q = [p[0]];   // corners too close together become one
@@ -399,6 +402,47 @@
     for (var w = 0; w < sp.pts.length; w++) { var nw = newWall(sp); nw.guess = true; sp.walls.push(nw); }
   }
   // a corner's inside angle (closed rooms: every corner; open: the ones between two walls)
+  // the outer corner of each wall end: where the outer faces of two walls meet (mitred), else straight out
+  function outerCorners(sp) {
+    var p = sp.pts, n = nWalls(sp), out = p.map(function () { return {}; }), sg = area(sp) >= 0 ? 1 : -1;
+    if (!sp.closed && n) {   // an open room: which side is inside comes from the shape it would make if closed
+      var a2 = 0; for (var z = 0; z < p.length; z++) { var q0 = p[z], q1 = p[(z + 1) % p.length]; a2 += q0[0] * q1[1] - q1[0] * q0[1]; } sg = a2 >= 0 ? 1 : -1;
+    }
+    var W = [];
+    for (var i = 0; i < n; i++) {
+      var g = seg(sp, i), l = Math.hypot(g[1][0] - g[0][0], g[1][1] - g[0][1]) || 1, u = [(g[1][0] - g[0][0]) / l, (g[1][1] - g[0][1]) / l];
+      var t2 = sp.walls[i] ? (sp.walls[i].t || 150) : 150, nv = [u[1] * sg * t2, -u[0] * sg * t2];
+      W.push({ u: u, nv: nv, t: t2 });
+      out[i][i] = [g[0][0] + nv[0], g[0][1] + nv[1]];
+      out[(i + 1) % p.length][i] = [g[1][0] + nv[0], g[1][1] + nv[1]];
+    }
+    for (var j = 0; j < p.length; j++) {
+      var ai = j - 1, bi = j;
+      if (sp.closed) { ai = (j - 1 + n) % n; } else if (j === 0 || j === p.length - 1) { continue; }
+      var A0 = W[ai], B0 = W[bi]; if (!A0 || !B0) { continue; }
+      var pa = [p[j][0] + A0.nv[0], p[j][1] + A0.nv[1]], pb = [p[j][0] + B0.nv[0], p[j][1] + B0.nv[1]];
+      var den = A0.u[0] * B0.u[1] - A0.u[1] * B0.u[0];
+      if (Math.abs(den) < 1e-6) { continue; }
+      var tt = ((pb[0] - pa[0]) * B0.u[1] - (pb[1] - pa[1]) * B0.u[0]) / den, X = [pa[0] + A0.u[0] * tt, pa[1] + A0.u[1] * tt];
+      if (Math.hypot(X[0] - p[j][0], X[1] - p[j][1]) > Math.max(A0.t, B0.t) * 4) { continue; }   // very sharp corner: no long spike
+      out[j][ai] = X; out[j][bi] = X;
+    }
+    return out;
+  }
+  function closeRoom() {
+    var sp = SP.sp;
+    if (sp.closed || sp.pts.length < 3) { return; }
+    sp.closed = true; var nw = newWall(sp); nw.guess = true; sp.walls.push(nw);
+    // the new wall straight (near-square or 45° made exact); the walls not measured yet take up the difference
+    var E = edges(sp), e = E[E.length - 1], ang = Math.atan2(e.u[1], e.u[0]) * 180 / Math.PI, sn = Math.round(ang / 45) * 45;
+    if (Math.abs(ang - sn) < 11 && Math.abs(ang - sn) > 0.01) {
+      var rad = sn * Math.PI / 180; e.u = [Math.cos(rad), Math.sin(rad)];
+      closeUp(E, freeOf(sp, -1)); rebuild(sp, E);
+      sp.pts = sp.pts.map(function (z) { return [Math.round(z[0] / 10) * 10, Math.round(z[1] / 10) * 10]; });
+    }
+    clampItems();
+    SP.draw = false; SP.sel = null; SP.selC = null; done();
+  }
   function cornerOk(sp, k) { return sp.closed ? nWalls(sp) > 2 : k > 0 && k < sp.pts.length - 1; }
   function angleAt(sp, k) {
     var E = edges(sp), n = E.length, a = E[(k - 1 + n) % n], b = E[k % n], tr = turnOf(a.u, b.u);
@@ -656,8 +700,9 @@
       if (SP.sketch || (SP.draw && !nWalls(sp))) {
         h = '<div class="crow"><button type="button" class="btn small" data-act="cancel" style="flex:1">' + esc(t('Cancel')) + '</button></div>';
       } else if (nWalls(sp)) {
-        idle = !misfits(sp).length;
+        idle = !misfits(sp).length && sp.closed;
         h = misfitNote(sp) + (SP.draw ? '<div class="crow"><button type="button" class="btn small primary" data-act="draw" style="flex:1">' + esc(t('Drawing: tap the corners')) + '</button></div>' : '') +
+          (!sp.closed && sp.pts.length > 2 ? '<div class="crow"><button type="button" class="btn small primary" data-act="close" style="flex:1">' + esc(t('Close the room')) + '</button></div>' : '') +
           '<div class="crow"><button type="button" class="btn small" data-act="again" style="flex:1">' + esc(t('Draw again')) + '</button>' +
           '<button type="button" class="btn small" data-act="dellast" style="flex:1">' + esc(t('Delete the last wall')) + '</button></div>';
       } else { h = ''; }
@@ -692,6 +737,7 @@
         else if (a === 'draw') { SP.draw = !SP.draw; draw(); }
         else if (a === 'cancel') { SP.draw = false; SP.sketch = false; draw(); }
         else if (a === 'again') { startOver(); }
+        else if (a === 'close') { closeRoom(); }
         else if (a === 'mx' && it) { it.mx = !it.mx; done(); }
         else if (a === 'edit' && it) { A.go('#/site/' + encodeURIComponent(SP.site.id) + '/m/' + encodeURIComponent(it.mid)); }
         else if (a === 'rm' && it) { sp.items = sp.items.filter(function (x) { return x !== it; }); SP.sel = null; done(); }
