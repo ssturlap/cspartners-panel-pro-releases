@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.136';
-  var BUILD = '4e7ebe5d5d';
+  var VERSION = '0.3.137';
+  var BUILD = 'a38addb6a2';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -1645,9 +1645,8 @@
   // Desktop project workspace: modules on the left, the 3D view in the middle, settings on the right.
   function deskModsHtml(s, curId) {
     var codes = codesOf(s), mods = s.modules.slice().sort(codeSort(codes)), DT = window.PPDesk.t;
-    return '<aside class="ws-mods"><div class="ws-head"><b title="' + esc(s.name) + '">' + esc(s.name) + '</b>' +
-      '<button type="button" class="icon-btn" id="projMore" aria-label="' + esc(DT('Project menu')) + '">⋯</button></div>' +
-      (s.client ? '<div class="ws-client">' + esc(s.client) + '</div>' : '') +
+    // the project's name and client are in the title bar (0.3.137)
+    return '<aside class="ws-mods">' +
       '<button type="button" class="btn small primary ws-add" id="wsAdd">+ ' + esc(DT('Add module')) + '</button>' +
       '<div class="ws-list">' + mods.map(function (m) {
         return '<button type="button" class="ws-mod' + (m.id === curId ? ' on' : '') + '" data-wsmod="' + esc(m.id) + '">' +
@@ -2021,7 +2020,9 @@
       '<header class="top"><button type="button" class="icon-btn" id="back" aria-label="' + esc(t('Back')) + '">‹</button>' +
       // phone: the name is typed in the top bar, with the size chips beside it (no second title row)
       // computer and tablet (0.3.136): the name is typed in the title bar too — no second title over the settings
-      (desk() ? '<input class="top-name" id="topName" value="' + esc(p.name || title) + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '" title="' + esc(t('Module name')) + '">'
+      // …and the project and its client beside it (0.3.137): tap them for the project's menu
+      (desk() ? '<input class="top-name" id="topName" size="' + Math.max(8, String(p.name || title).length + 2) + '" value="' + esc(p.name || title) + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '" title="' + esc(t('Module name')) + '">' +
+                '<button type="button" class="top-proj" id="projMore" title="' + esc(window.PPDesk.t('Project menu')) + '"><b>' + esc(s.name) + '</b>' + (s.client ? '<span>' + esc(s.client) + '</span>' : '') + '<i>▾</i></button>'
               : '<input class="top-name" id="topName" value="' + esc(p.name || title) + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '">' +
                 '<div class="dimchips intop" data-dimhost="1"></div>') +
       '<button type="button" class="icon-btn" id="moreBtn" aria-label="' + esc(t('More')) + '">⋯</button></header>' +

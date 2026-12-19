@@ -1,13 +1,13 @@
 {
-  "version": "0.3.136",
+  "version": "0.3.137",
   "date": "2026-12-19",
-  "title": "PanelPro Web: name in the title bar, project tabs on a band, a bigger logo",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.136.rbz",
+  "title": "PanelPro Web: project and client in the title bar",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.137.rbz",
   "notes": [
-    "Computer and tablet, module editor: the module's name is typed in the title bar; the second name over the settings is gone. The project tabs (Modules,…"
+    "Computer and tablet, module editor: the project's name and its client moved from the top of the module list to the title bar, beside the module's name; tap…"
   ],
-  "title_es": "PanelPro Web: nombre en la barra de título, pestañas del proyecto en una banda, logo más grande",
+  "title_es": "PanelPro Web: obra y cliente en la barra de título",
   "notes_es": [
-    "Computadora y tableta, editor de módulos: el nombre del módulo se escribe en la barra de título; se quitó el segundo nombre encima de los ajustes. Las…"
+    "Computadora y tableta, editor de módulos: el nombre de la obra y su cliente pasaron de arriba de la lista de módulos a la barra de título, junto al nombre…"
   ]
 }

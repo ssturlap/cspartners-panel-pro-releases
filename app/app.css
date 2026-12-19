@@ -1705,3 +1705,13 @@ body.desk .ptab:hover { background: rgba(255,255,255,.6); }
 body.desk .ptab.on { background: #fff; }
 body.desk .ptabs { background: #e9eef0; }
 body.desk .top #moreBtn { margin-left: auto; }
+/* 0.3.137: the project and its client in the title bar, beside the module's name */
+body.desk .top .top-name { flex: 0 1 auto; width: auto; max-width: 45%; }
+.top-proj { flex: 0 1 auto; min-width: 0; display: inline-flex; align-items: baseline; gap: 8px; border: 1px solid transparent; border-radius: 8px; background: none;
+  padding: 5px 10px; font: inherit; color: var(--muted); cursor: pointer; white-space: nowrap; overflow: hidden; }
+.top-proj b { font-size: 14px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+.top-proj span { font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+.top-proj span::before { content: "· "; }
+.top-proj i { font-style: normal; font-size: 11px; }
+.top-proj:hover { border-color: var(--line); background: #f6f8f8; }
+body.desk .ws-mods .ws-add { margin-top: 12px; }
