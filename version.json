@@ -1,13 +1,13 @@
 {
-  "version": "0.3.139",
+  "version": "0.3.140",
   "date": "2026-12-19",
-  "title": "PanelPro Web: title Project – module; tablet strip lined up",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.139.rbz",
+  "title": "PanelPro Web: the app's name under the logo (tablet)",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.140.rbz",
   "notes": [
-    "Module editor title bar: \"APTO MARLENE – TORRE LAVADERO\" on one line, the client small and light under the project's name. Tablet strip: the logo is as tall…"
+    "Tablet strip: \"PanelPro\" under the logo, both within the title bar's height."
   ],
-  "title_es": "PanelPro Web: título Obra – módulo; franja de la tableta alineada",
+  "title_es": "PanelPro Web: el nombre de la aplicación bajo el logo (tableta)",
   "notes_es": [
-    "Barra de título del editor de módulos: \"APTO MARLENE – TORRE LAVADERO\" en una línea, el cliente pequeño y claro debajo del nombre de la obra. Franja de la…"
+    "Franja de la tableta: \"PanelPro\" debajo del logo, ambos dentro de la altura de la barra de título."
   ]
 }
