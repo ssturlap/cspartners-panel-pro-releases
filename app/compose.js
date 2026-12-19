@@ -1036,9 +1036,18 @@
   }
 
   // ------------------------------------------------------------------ screen
+  // computer and tablet: the right column shows only when there is something to do in it (a module
+  // picked, choosing pieces, a room's walls); otherwise it folds away and the view takes its room (0.3.129)
+  function panelIdle(v) {
+    var box = document.getElementById('cpanel');
+    if (!box || box.classList.contains('idle') === v) { return; }
+    box.classList.toggle('idle', v);
+    requestAnimationFrame(function () { if (C.mode === '3d') { P3D.resize(); } else { fitBox(); draw2d(); } });
+  }
   function panel() {
     var box = document.getElementById('cpanel');
     if (!box) { return; }
+    panelIdle(false);
     var t = A.t, esc = A.esc;
     if (C.pick) {
       box.innerHTML = '<p class="meta-line">' + esc(t(C.pickFor === 'comp' ? (C.room ? 'Tap the modules the panels go over (on every wall they cover), then Next.' : 'Tap the modules the panels go over, then Next.') : 'Tap the modules of the run, then Next.')) + '</p>' +
@@ -1059,6 +1068,7 @@
       return;
     }
     if (C.mode === '3d') {
+      panelIdle(true);
       box.innerHTML = '<p class="meta-line">' + esc(t('3D is for viewing: tap a door or drawer to open it. Switch to 2D to add, move or edit modules.')) + '</p>' +
         '<div class="crow"><button type="button" class="btn small primary" id="cTo2d" style="flex:1">' + esc(t('Switch to 2D')) + '</button></div>';
       document.getElementById('cTo2d').onclick = function () { setMode('2d'); };
@@ -1071,6 +1081,7 @@
         (C.site.modules.length ? '<div class="crow cpick-btn"><button type="button" class="btn small primary" id="cAddM" style="flex:1">+ ' + esc(t('Add module')) + '</button></div>' : '');
       var ab = document.getElementById('cAddM');
       if (ab) { ab.onclick = addMenu; }
+      panelIdle(true);
       return;
     }
     var w = wbox(it), gap = Math.round((C.D - w.y1) * 10) / 10;
@@ -1275,10 +1286,13 @@
     var mods = C.site.modules.filter(function (m) { return !m.comp; }).sort(A.codeSort(mc));
     return '<div class="cpick-h">' + esc(t('Project modules')) + '</div>' + (mods.length ? mods.map(function (m) {
       return '<button type="button" class="cpick-row" data-addm="' + esc(m.id) + '"><span class="code">' + esc(mc[m.id] || '?') + '</span>' +
-        '<span class="grow"><b>' + esc(m.params.name || t('Module')) + '</b><small>' + esc(A.dimsOf(m.params)) + '</small></span>' +
-        (n[m.id] ? '<span class="cpick-n">' + n[m.id] + ' ' + esc(t('placed')) + '</span>' : '') + '<span class="cpick-plus">+</span></button>';
+        '<span class="grow"><b>' + esc(m.params.name || t('Module')) + '</b><small>' + esc(A.dimsOf(m.params)) + '</small>' +
+        (n[m.id] ? '<span class="cpick-n">' + n[m.id] + ' ' + esc(t('placed')) + '</span>' : '') +
+        '</span>' + '<span class="cpick-plus">+</span></button>';
     }).join('') : '<p class="meta-line">' + esc(t('Add modules to the site first.')) + '</p>') +
-      '<p class="meta-line">' + esc(t('Tap a module to place a copy here. The same module can go in many times; the cut list counts every copy.')) + '</p>';
+      '<p class="meta-line">' + esc(t('Tap a module to place a copy here. The same module can go in many times; the cut list counts every copy.')) + '</p>' +
+      (window.PPDesk && window.PPDesk.on() ? '<p class="meta-line cpick-tips">' + esc(t('Drag modules to arrange them: they snap to the floor, the wall, side by side and on top of each other. Switch the view (front, sides, back, top) to line them up. Tap one to type its position or turn it.')) + ' ' +
+        esc(t('Right-click a module for Edit, Duplicate, Mirror, Make independent. Ctrl+Z undoes.')) + '</p>' : '');
   }
   function wirePick() {
     var box = document.getElementById('cpick');

@@ -1,13 +1,13 @@
 {
-  "version": "0.3.128",
+  "version": "0.3.129",
   "date": "2026-12-18",
-  "title": "PanelPro Web: \"Suggest changes to the app\" in the account menu",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.128.rbz",
+  "title": "PanelPro Web: roomier composition screen",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.129.rbz",
   "notes": [
-    "The floating pin button is gone. Marking things on the screen and noting what should change now starts from the account menu: tap your picture (computer and…"
+    "Computer and tablet, composition: the right column only opens when a module is picked (its position, turn, mirror, remove); otherwise the drawing takes the…"
   ],
-  "title_es": "PanelPro Web: \"Sugerir cambios a la app\" en el menú de la cuenta",
+  "title_es": "PanelPro Web: pantalla de composición más amplia",
   "notes_es": [
-    "Se quitó el botón flotante del pin. Marcar cosas en la pantalla y anotar qué cambiar ahora empieza desde el menú de la cuenta: toque su foto (computadora y…"
+    "Computadora y tableta, composición: la columna derecha solo se abre al elegir un módulo (posición, girar, espejo, quitar); si no, el dibujo ocupa todo el…"
   ]
 }

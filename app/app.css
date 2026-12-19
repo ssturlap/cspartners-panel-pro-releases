@@ -1592,13 +1592,6 @@ body.desk.tab .ws-mod { padding: 8px 6px; }
 body.desk.tab .ws-mod img { display: none; }
 body.desk.tab .ws-mod .t1 { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; font-size: 14px; }
 body.desk.tab .ws-mod .t2 { font-size: 12.5px; }
-body.desk.tab .cpick { width: 210px; }
-body.desk.tab .cpick-row { flex-wrap: wrap; padding: 10px 8px; }
-body.desk.tab .cpick-row .grow { flex: 1 1 0; }
-body.desk.tab .cpick-row b { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
-body.desk.tab .cpick-row small { white-space: normal; line-height: 1.25; }
-body.desk.tab .cpick-row .cpick-n { order: 5; margin-left: 36px; }
-body.desk.tab .cpanel { width: 320px; }
 /* ---- project tabs (0.3.126): the project's sections under its title, on phone, tablet and computer */
 .top.has-ptabs { flex-wrap: wrap; padding-bottom: 0; row-gap: 0; }
 .ptabs { flex: 0 0 calc(100% + 16px); margin: 2px -8px 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: #fff; border-bottom: 1px solid var(--line); }
@@ -1616,3 +1609,18 @@ body.desk .ptab { flex-direction: row; gap: 7px; min-height: 42px; padding: 6px 
 body.desk .ptab .mi { width: 18px; height: 18px; }
 body.desk .ptab:hover { color: var(--ink); background: #f6f8f8; }
 body.desk.tab .ptab { min-height: 48px; padding: 6px 16px 5px; font-size: 14px; }
+/* ---- composition, computer and tablet (0.3.129): the right column only when a module is picked;
+   the module list roomier and tidier; the units note above the view buttons, not behind them */
+body.desk .cpanel.idle { display: none; }
+body.desk .cpick { width: 290px; padding: 14px 12px; gap: 6px; }
+body.desk.tab .cpick { width: 270px; }
+body.desk .cpick-row { padding: 9px 10px; gap: 10px; align-items: center; flex-wrap: nowrap; }
+body.desk .cpick-row .code { min-width: 30px; height: 26px; font-size: 13px; border-radius: 6px; padding: 0 6px; flex: none; }
+body.desk .cpick-row .grow { flex: 1 1 auto; min-width: 0; gap: 1px; }
+body.desk .cpick-row b { font-size: 14px; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
+body.desk .cpick-row small { white-space: nowrap; font-size: 12px; }
+body.desk .cpick-row .cpick-n { align-self: flex-start; margin: 3px 0 0; order: 0; font-size: 11px; padding: 1px 6px; }
+body.desk .cpick-row .cpick-plus { flex: none; }
+body.desk .cpick-tips { font-size: 12px; }
+.cview.is2d .dim-note { bottom: 62px; }
+body.desk.tab .cpanel:not(.idle) { width: 340px; }
