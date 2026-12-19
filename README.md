@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.149** — PanelPro Web: Spaces — corners that meet, close the room  
-Download [cspartners_panel_pro_0.3.149.rbz](releases/cspartners_panel_pro_0.3.149.rbz) and install it in SketchUp:
+**Latest: 0.3.150** — PanelPro Web: Spaces — hatched walls  
+Download [cspartners_panel_pro_0.3.150.rbz](releases/cspartners_panel_pro_0.3.150.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.150 | [cspartners_panel_pro_0.3.150.rbz](releases/cspartners_panel_pro_0.3.150.rbz) |
 | 0.3.149 | [cspartners_panel_pro_0.3.149.rbz](releases/cspartners_panel_pro_0.3.149.rbz) |
 | 0.3.148 | [cspartners_panel_pro_0.3.148.rbz](releases/cspartners_panel_pro_0.3.148.rbz) |
 | 0.3.147 | [cspartners_panel_pro_0.3.147.rbz](releases/cspartners_panel_pro_0.3.147.rbz) |

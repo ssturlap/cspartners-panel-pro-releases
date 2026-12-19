@@ -1801,8 +1801,8 @@ body.desk .top .avatar-btn { display: none; }
 .spc .csvg { touch-action: none; }
 .spc .sp-note { display: block; }
 .sp-grid { stroke: #eef1f2; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.sp-wall { fill: #1d2a30; stroke: #1d2a30; stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; }
-.sp-wall.on { fill: var(--tape-deep); stroke: var(--tape-deep); }
+.sp-wall { fill: url(#spHatch); stroke: #1d2a30; stroke-width: 2; stroke-linejoin: miter; vector-effect: non-scaling-stroke; cursor: pointer; }
+.sp-wall.on { fill: url(#spHatchOn); stroke: var(--tape-deep); stroke-width: 2.5; }
 .sp-lbl, .sp-code, .sp-dtx { fill: var(--ink); font-weight: 700; text-anchor: middle; font-family: inherit; }
 .sp-foot { fill: #e2d4b4; stroke: #1d2a30; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .sp-corner { fill: #fff; stroke: #1d2a30; stroke-width: 2; vector-effect: non-scaling-stroke; }

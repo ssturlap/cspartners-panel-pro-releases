@@ -1,17 +1,13 @@
 {
-  "version": "0.3.149",
+  "version": "0.3.150",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Spaces — corners that meet, close the room",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.149.rbz",
+  "title": "PanelPro Web: Spaces — hatched walls",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.150.rbz",
   "notes": [
-    "Plan: walls join at the corners (their outer faces meet) instead of leaving a notch.",
-    "A sketch closes when it ends roughly where it began, even if your finger stops short.",
-    "An open room shows a \"Close the room\" button: the new wall comes out straight, and the walls not measured yet adjust."
+    "Plan: walls are drawn hatched with an outline, like cut walls on an architectural drawing, instead of solid dark. The selected wall is hatched in gold."
   ],
-  "title_es": "PanelPro Web: Espacios — esquinas que se unen, cerrar el cuarto",
+  "title_es": "PanelPro Web: Espacios — paredes achuradas",
   "notes_es": [
-    "Plano: las paredes se unen en las esquinas (sus caras exteriores se encuentran) en vez de dejar una muesca.",
-    "Un bosquejo se cierra cuando termina más o menos donde empezó, aunque el dedo se detenga antes.",
-    "Un cuarto abierto muestra el botón \"Cerrar el cuarto\": la pared nueva queda recta y las paredes aún sin medir se ajustan."
+    "Plano: las paredes se dibujan achuradas con contorno, como paredes cortadas en un plano de arquitectura, en vez de sólido oscuro. La pared elegida se achura…"
   ]
 }

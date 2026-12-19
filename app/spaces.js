@@ -223,7 +223,12 @@
     var g0x = Math.floor(VB[0] / 500) * 500, g0y = Math.floor(VB[1] / 500) * 500;
     for (var gx = g0x; gx < VB[0] + VB[2]; gx += 500) { h += '<line x1="' + gx + '" y1="' + VB[1] + '" x2="' + gx + '" y2="' + (VB[1] + VB[3]) + '" class="sp-grid"/>'; }
     for (var gy = g0y; gy < VB[1] + VB[3]; gy += 500) { h += '<line x1="' + VB[0] + '" y1="' + gy + '" x2="' + (VB[0] + VB[2]) + '" y2="' + gy + '" class="sp-grid"/>'; }
-    // the walls: their thickness outward, joined at the corners
+    // the walls: their thickness outward, joined at the corners, hatched like a drawing's cut walls
+    var hs = r1(k * 1.4);
+    h += '<defs><pattern id="spHatch" patternUnits="userSpaceOnUse" width="' + hs + '" height="' + hs + '" patternTransform="rotate(45)">' +
+      '<rect width="' + hs + '" height="' + hs + '" fill="#fff"/><line x1="0" y1="0" x2="0" y2="' + hs + '" stroke="#1d2a30" stroke-width="' + r1(k * 0.28) + '"/></pattern>' +
+      '<pattern id="spHatchOn" patternUnits="userSpaceOnUse" width="' + hs + '" height="' + hs + '" patternTransform="rotate(45)">' +
+      '<rect width="' + hs + '" height="' + hs + '" fill="#fdf3cf"/><line x1="0" y1="0" x2="0" y2="' + hs + '" stroke="#d9a900" stroke-width="' + r1(k * 0.36) + '"/></pattern></defs>';
     var OC = outerCorners(sp);
     for (var i = 0; i < nWalls(sp); i++) {
       var wv = wallView(sp, i), wl = sp.walls[i], tt = wl.t || 150, s0 = wv.p0, s1 = [s0[0] + wv.u[0] * wv.len, s0[1] + wv.u[1] * wv.len];
