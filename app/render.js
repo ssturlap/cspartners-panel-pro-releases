@@ -68,6 +68,7 @@
     '.rd-side{padding-top:30px}',
     '.rd.placing{display:block;height:auto}.rd.placing>.rd-main,.rd.placing>.rd-side{display:none}',
     '.rd.placing .rd-place-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}',
+    '.rd .rd-place-bar{display:none}.rd.placing .rd-live~.rd-place-bar{display:none}.rd-live b{flex:1 1 100%;font-size:14px}.rd-live select,.rd-live input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #d6d3cc;border-radius:10px;background:#fff;min-width:0}.rd-live input{flex:1 1 180px}',
     '@media (max-width:760px){.rd{grid-template-columns:1fr;height:auto}.rd-view{min-height:220px;max-height:52vh}.rd-side{overflow:visible}}'
   ].join('\n');
 
@@ -83,7 +84,7 @@
     if (!document.getElementById('rd-css')) { var st = document.createElement('style'); st.id = 'rd-css'; st.textContent = CSS; document.head.appendChild(st); }
     var S = {
       status: null, renders: [], cur: null, v: 0, busy: '', err: '', imgs: {},
-      scene: ctx.scene || (ctx.scenes || ['studio'])[0], notes: '', size: '2K', tweak: '', photo: null, placing: false
+      scene: ctx.scene || (ctx.scenes || ['studio'])[0], notes: '', size: '2K', tweak: '', photo: null, placing: false, live: false
     };
 
     function key(rid, v) { return rid + ':' + v; }
@@ -171,7 +172,7 @@
         S.imgs[key(r.rid, r.v)] = 'data:' + (r.mime || 'image/jpeg') + ';base64,' + r.image;
         S.renders.unshift(r.render); S.cur = r.render; S.v = r.v;
         if (S.status) { S.status.remaining = r.remaining; }
-        S.placing = false; if (ctx.place) { ctx.place(false); }
+        S.placing = false; S.live = false; if (ctx.place) { ctx.place(false); }
         draw();
       }, fail);
     }
@@ -207,6 +208,14 @@
       var y = host.scrollTop, cur = S.cur, u = cur && S.v ? img(cur.id, S.v) : null;
       var remaining = S.status ? S.status.remaining : null, allow4k = S.status && S.status.allow4k;
       var h = '<div class="rd' + (S.placing ? ' placing' : '') + '">' +
+        (S.live ? '<div class="rd-place-bar rd-live"><b>' + esc(t('Turn, move and zoom the 3D view to the angle you want, then press Render: that exact view becomes the picture.')) + '</b>' +
+          '<select id="rdLiveScene" aria-label="' + esc(t('Setting')) + '">' + (ctx.scenes || []).filter(function (k) { return k !== 'photo'; }).map(function (k) {
+            return '<option value="' + k + '"' + (S.scene === k ? ' selected' : '') + '>' + esc(t(SCENE_LABEL[k] || k)) + '</option>';
+          }).join('') + '</select>' +
+          '<input id="rdLiveNotes" type="text" placeholder="' + esc(t('Anything else: wood floor, white walls, evening light, plants…')) + '" value="' + esc(S.notes) + '">' +
+          '<button type="button" class="rd-btn go" data-act="render"' + (S.busy ? ' disabled' : '') + '>' + esc(t('Render')) + '</button>' +
+          '<button type="button" class="rd-btn" data-act="unlive">' + esc(t('Earlier renders')) + (S.renders.length ? ' (' + S.renders.length + ')' : '') + '</button>' +
+          (S.err ? '<div class="rd-err">' + esc(S.err) + '</div>' : '') + '</div>' : '') +
         '<div class="rd-place-bar"><b>' + esc(t('Move, turn and zoom the 3D view until the furniture sits where it goes in the photo.')) + '</b>' +
           '<button type="button" class="rd-btn go" data-act="render"' + (S.busy ? ' disabled' : '') + '>' + esc(t('Render')) + '</button>' +
           '<button type="button" class="rd-btn" data-act="unplace">' + esc(t('Back')) + '</button>' +
@@ -241,9 +250,10 @@
             '<div class="rd-row"><span class="rd-sub">' + esc(t('Size')) + '</span><div class="rd-chips">' + ['2K'].concat(allow4k ? ['4K'] : []).map(function (k) {
               return '<button type="button" data-size="' + k + '" class="' + (S.size === k ? 'on' : '') + '">' + k + '</button>';
             }).join('') + '</div></div>' +
+            (ctx.live ? '<div class="rd-row"><button type="button" class="rd-btn small" data-act="live">' + esc(t('Set the 3D view first…')) + '</button></div>' : '') +
             '<div class="rd-row"><button type="button" class="rd-btn go" data-act="render"' + (S.busy || remaining === 0 ? ' disabled' : '') + '>' + esc(t('Render')) + '</button>' +
             '<span class="rd-sub">' + (remaining == null ? '' : remaining > 50000 ? esc(t('Unlimited renders (developer account) — each one is paid from your Google AI credit')) : esc(t('Renders left this month')) + ': ' + remaining) + '</span></div></div>' +
-          (cur ? '<div class="rd-card"><h4>' + esc(t('Renders of this project')) + ': ' + S.renders.length + '</h4>' +
+          (cur ? '<div class="rd-card"><h4>' + esc(t(ctx.target && !ctx.start ? 'Renders of this item' : 'Renders of this project')) + ': ' + S.renders.length + '</h4>' +
             '<div class="rd-sub">' + esc(t('All of them are in the strip under the picture (newest first). This one') + ': ' + new Date(cur.created).toLocaleString(ctx.lang) + ' · ' + t(SCENE_LABEL[cur.scene] || cur.scene) + ' · ' + cur.versions.length + ' ' + t('versions')) + '</div>' +
             '<button type="button" class="rd-btn small" data-act="delete">' + esc(t('Delete this render and its versions')) + '</button></div>' : '') +
         '</div>' +
@@ -263,6 +273,9 @@
           draw();
         };
       });
+      var ls = q('#rdLiveScene'), ln = q('#rdLiveNotes');
+      if (ls) { ls.onchange = function () { S.scene = ls.value; }; }
+      if (ln) { ln.oninput = function () { S.notes = ln.value; }; }
       host.querySelectorAll('[data-size]').forEach(function (b) { b.onclick = function () { S.size = b.getAttribute('data-size'); draw(); }; });
       host.querySelectorAll('[data-ver]').forEach(function (b) {
         b.onclick = function () {
@@ -292,6 +305,8 @@
           else if (a === 'save') { saveCur(); }
           else if (a === 'place') { S.placing = true; if (ctx.place) { ctx.place(true); } draw(); }
           else if (a === 'unplace') { S.placing = false; if (ctx.place) { ctx.place(false); } draw(); }
+          else if (a === 'live') { S.live = true; S.placing = true; if (ctx.place) { ctx.place(true); } draw(); }
+          else if (a === 'unlive') { S.live = false; S.placing = false; if (ctx.place) { ctx.place(false); } draw(); }
           else if (a === 'close') { if (ctx.setPhoto) { ctx.setPhoto(null); } ctx.close(); }
           else if (a === 'delete' && S.cur) {
             var id = S.cur.id, sure = ctx.ask ? ctx.ask(t('Delete this render and all its versions?')) : Promise.resolve(window.confirm(t('Delete this render and all its versions?')));
@@ -307,10 +322,17 @@
       });
     }
 
+    // opened from a module, composition or space (web): start on the live 3D view, to set the angle first
+    if (ctx.live) { S.live = true; S.placing = true; if (ctx.place) { ctx.place(true); } }
     draw();
     refreshStatus();
     ctx.call('list', { site: ctx.site }).then(function (r) {
       S.renders = r.renders || [];
+      // opened from a module, composition or space: only its own renders in the strip (by where they were
+      // made; renders from before the server sent that are matched by their title)
+      if (ctx.target && !ctx.start) {
+        S.renders = S.renders.filter(function (x) { return x.target ? x.target === ctx.target : x.title === ctx.title; });
+      }
       var st = ctx.start && S.renders.find(function (x) { return x.id === ctx.start.rid; });
       if (st) { pick(st, ctx.start.v); } else if (S.renders.length) { pick(S.renders[0]); } else { draw(); }
     }, function (e) { S.err = (e && e.message) || ''; draw(); });

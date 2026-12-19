@@ -93,6 +93,9 @@
     return out;
   };
 
+  // where the camera stands (model coordinates, z up): Spaces leave out the walls between it and the room in renders
+  P3D.viewPos = function () { var c = cam(); return c ? [c.position.x, c.position.y, c.position.z] : null; };
+
   P3D.resize = function () {
     if (!renderer || !host) { return; }
     var w = host.clientWidth || 300, h = host.clientHeight || 200;

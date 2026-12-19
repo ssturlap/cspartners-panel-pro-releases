@@ -1,13 +1,19 @@
 {
-  "version": "0.3.161",
+  "version": "0.3.162",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Spaces — the app's own number pad",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.161.rbz",
+  "title": "Renders: start from the live 3D view, only this item's renders, spaces render right",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.162.rbz",
   "notes": [
-    "Phones and tablets: the wall window and the Position window use PanelPro's own number pad instead of the system keyboard. Tap a box (length, height,…"
+    "PanelPro Web: the render window opens on the live 3D view of the module, composition or space it came from (a bar at the bottom: setting, notes, Render,…",
+    "The film strip shows only the renders of that module, composition or space. All of the project's renders stay in the project's Renders section.",
+    "Spaces: the picture sent to the AI has solid walls, without the walls that stand between the camera and the room. Before, see-through walls in front made…",
+    "Server (needs the cloud update, ruby tools/cloud_deploy.rb): the render list says where each render was made; until then, renders are matched by their title."
   ],
-  "title_es": "PanelPro Web: Espacios — el teclado numérico propio de la app",
+  "title_es": "Renders: desde la vista 3D en vivo, solo los renders de ese elemento, espacios bien renderizados",
   "notes_es": [
-    "Teléfonos y tabletas: la ventana de la pared y la de Posición usan el teclado numérico propio de PanelPro en vez del teclado del sistema. Toque una casilla…"
+    "PanelPro Web: la ventana de render abre sobre la vista 3D en vivo del módulo, composición o espacio desde donde se abrió (una barra abajo: ambiente, notas,…",
+    "La tira de imágenes muestra solo los renders de ese módulo, composición o espacio. Todos los renders del proyecto siguen en la sección Renders del proyecto.",
+    "Espacios: la imagen que se envía a la IA tiene paredes sólidas, sin las paredes que quedan entre la cámara y el cuarto. Antes, las paredes transparentes al…",
+    "Servidor (necesita la actualización de la nube, ruby tools/cloud_deploy.rb): la lista de renders dice dónde se hizo cada uno; mientras tanto, los renders se…"
   ]
 }

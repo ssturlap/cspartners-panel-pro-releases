@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.161';
-  var BUILD = '866727c894';
+  var VERSION = '0.3.162';
+  var BUILD = 'b79f3bf9dd';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -985,7 +985,8 @@
 
   // dims: the real size { w, h, d } in mm (or a function giving it) — the AI needs it for the scale
   // start: { rid, v } — the picture to show first
-  function openRender(s, title, paramsList, dims, start) {
+  function openRender(s, title, paramsList, dims, start, hooks) {
+    hooks = hooks || {};
     var C = window.PPCloud;
     if (!C || !C.on || !C.user()) { toast(t('Renders need a signed-in PanelPro account.')); return; }
     var sheet = document.createElement('div');
@@ -999,7 +1000,7 @@
     // a click outside the panel closes it (not while placing the furniture on a photo)
     sheet.addEventListener('mousedown', function (e) { if (e.target === sheet && !sheet.classList.contains('placing')) { close(); } });
     window.PPRender.open(sheet.firstChild, {
-      t: t, lang: lang, app: 'web', site: s.id, title: title, start: start || null, target: (start && start.target) || openRender.target || '',
+      t: t, lang: lang, app: 'web', site: s.id, title: title, start: start || null, live: !start && has3d && paramsList.length > 0, target: (start && start.target) || openRender.target || '',
       scenes: ['studio', 'studio_grey', 'kitchen', 'bedroom', 'living', 'bathroom', 'office', 'music', 'closet'].concat(has3d ? ['photo'] : []), scene: 'studio',
       call: function (action, data) {
         return C.call('renderCall', Object.assign({ action: action }, data), 300000).catch(function (e) {
@@ -1015,7 +1016,9 @@
         if (!has3d) { return Promise.reject(new Error(t('The 3D view is not available on this device.'))); }
         if (!paramsList.length) { return Promise.reject(new Error(t('To make a new render, open the module or the composition and press the camera button there.'))); }
         var names = renderMaterials(paramsList);
+        if (hooks.before) { hooks.before(); }   // e.g. a space: solid walls, none between the camera and the room
         var view = P3D.capture({ w: 1600, transparent: o.scene === 'photo' });
+        if (hooks.after) { hooks.after(); }
         if (!view) { return Promise.reject(new Error(t('Could not capture the 3D view.'))); }
         var base = o.scene === 'photo' && photo ? loadImg(photo).then(function (im) {
           // the photo as it showed behind the view (cover, centred), then the furniture on it

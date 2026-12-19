@@ -262,6 +262,7 @@
     'Render (AI)': 'Render (IA)', 'Render': 'Renderizar', 'New render': 'Nuevo render', 'Setting': 'Ambiente', 'Studio': 'Estudio fotográfico', 'Product shot — white': 'Foto de producto — blanco', 'Product shot — light grey': 'Foto de producto — gris claro',
     'As in my SketchUp model': 'Como en mi modelo de SketchUp', 'Bedroom': 'Dormitorio', 'Living room': 'Sala', 'Bathroom': 'Baño',
     'Home office': 'Oficina en casa', 'Music studio': 'Estudio de música', 'Walk-in closet': 'Vestidor', 'My photo of the room': 'Mi foto del espacio',
+    'Turn, move and zoom the 3D view to the angle you want, then press Render: that exact view becomes the picture.': 'Gire, mueva y acerque la vista 3D hasta el ángulo que quiere y presione Renderizar: esa misma vista se vuelve la imagen.', 'Earlier renders': 'Renders anteriores', 'Renders of this item': 'Renders de este elemento', 'Set the 3D view first…': 'Ajustar primero la vista 3D…',
     'Choose photo': 'Elegir foto', 'Change photo': 'Cambiar foto', 'Place on the photo': 'Ubicar en la foto', 'Choose a photo of the room first.': 'Primero elija una foto del espacio.',
     'Move, turn and zoom the 3D view until the furniture sits where it goes in the photo.': 'Mueva, gire y acerque la vista 3D hasta que el mueble quede donde va en la foto.',
     'Capturing the view…': 'Capturando la vista…', 'Rendering… this takes 20–60 seconds': 'Renderizando… tarda de 20 a 60 segundos',

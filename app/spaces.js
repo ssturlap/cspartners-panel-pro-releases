@@ -235,7 +235,9 @@
           A.openRender.target = shareTarget();
           var ps = [];
           SP.sp.items.forEach(function (it) { var g = geo(it); if (g) { g.mods.forEach(function (pc) { var m = modOf(pc.mid); if (m) { ps.push(m.params); } }); } });
-          A.openRender(SP.site, shareTitle(), ps, roomDims);
+          // the picture: solid walls, and none of those standing between the camera and the room
+          // (see-through walls in front made the AI put modules against the wrong wall)
+          A.openRender(SP.site, shareTitle(), ps, roomDims, null, { before: renderWalls, after: function () { var m = roomModel(true); P3D.update(m.parts, wallMats, m.movers, m.places); } });
         };
         if (SP.tab !== '3d') { SP.tab = '3d'; SP.sel = null; SP.psel = null; draw(); setTimeout(go, 400); } else { go(); }   // renders start from the 3D view
       };
@@ -998,10 +1000,24 @@
   function shareTitle() { return SP.sp.name + ' · ' + SP.site.name; }
   function shareData() { var m = roomModel(true); m.dims = roomDims(); return m; }   // the client's link: the room, its walls see-through, and the furniture
   function shareKick() { if (A.shareRefresh && SP.site.shares && SP.site.shares[shareTarget()]) { A.shareRefresh(SP.site, shareTarget(), shareTitle(), shareData); } }
+  function wallMats(n) { return n === '__wall' ? { color: '#d9d4ca', alpha: 0.28 } : n === '__wallR' ? { color: '#f1eee8', alpha: 1 } : A.matInfo(n); }
+  function renderWalls() {
+    var sp = SP.sp, m = roomModel(true), cp = P3D.viewPos ? P3D.viewPos() : null, sg = 1;
+    var a2 = 0; for (var z = 0; z < sp.pts.length; z++) { var q0 = sp.pts[z], q1 = sp.pts[(z + 1) % sp.pts.length]; a2 += q0[0] * q1[1] - q1[0] * q0[1]; } sg = a2 >= 0 ? 1 : -1;
+    m.parts = m.parts.filter(function (p) {
+      if (p.role !== 'wall') { return true; }
+      var i = Number(String(p.grp).replace('wall', '')), g = seg(sp, i), dx = g[1][0] - g[0][0], dy = g[1][1] - g[0][1], l = Math.hypot(dx, dy) || 1;
+      var out = [dy / l * sg, -dx / l * sg];   // the wall's outer side
+      if (cp && (cp[0] - g[0][0]) * out[0] + (cp[1] - g[0][1]) * out[1] > 0) { return false; }   // the camera is outside it: it would hide the room
+      p.mat = '__wallR';
+      return true;
+    });
+    P3D.update(m.parts, wallMats, m.movers, m.places);
+  }
   function draw3d() {
     if (!A.has3d()) { return; }
     var m = roomModel(true), parts = m.parts, movers = m.movers, places = m.places;
-    var mats = function (n) { return n === '__wall' ? { color: '#d9d4ca', alpha: 0.28 } : A.matInfo(n); };
+    var mats = wallMats;
     P3D.setGroupDrag(null); P3D.setGroupMenu(null);
     P3D.update(parts, mats, movers, places);
     requestAnimationFrame(function () { P3D.resize(); P3D.reset('iso'); });
