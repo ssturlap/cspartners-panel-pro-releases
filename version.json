@@ -1,13 +1,15 @@
 {
-  "version": "0.3.141",
+  "version": "0.3.142",
   "date": "2026-12-19",
-  "title": "PanelPro Web: composition pictures, tidier cut list and plan",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.141.rbz",
+  "title": "PanelPro Web: the manual in the window; delete one render picture",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.142.rbz",
   "notes": [
-    "Compositions: each one is a card with a 3D picture of it (doors closed), instead of a plain list. Computer and tablet: the cut list's right column…"
+    "The Manual tab shows the project manual's pages in the window, under the project's tabs (no pop-up), with Print / save PDF on top.",
+    "Renders: each picture has a delete button; the render's other versions stay (its last picture removes the render). Needs the server update (cloud deploy)."
   ],
-  "title_es": "PanelPro Web: imágenes de las composiciones, lista y plan de corte más ordenados",
+  "title_es": "PanelPro Web: el manual en la ventana; eliminar una imagen de render",
   "notes_es": [
-    "Composiciones: cada una es una tarjeta con una imagen 3D (puertas cerradas), en lugar de una lista simple. Computadora y tableta: la columna derecha de la…"
+    "La pestaña Manual muestra las páginas del manual del proyecto en la ventana, bajo las pestañas del proyecto (sin ventana emergente), con Imprimir / guardar…",
+    "Renders: cada imagen tiene un botón para eliminarla; las otras versiones del render se quedan (su última imagen elimina el render). Requiere la…"
   ]
 }

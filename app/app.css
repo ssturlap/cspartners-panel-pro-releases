@@ -1762,3 +1762,14 @@ body.desk .stats { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); 
 body.desk .stats .stat-act { display: flex; align-items: center; justify-content: flex-end; }
 body.desk .stats .stat-act .btn { min-height: 52px; padding: 0 22px; }
 body.desk .stats .stat-act .btn { width: auto; flex: none; }
+/* the project manual as a screen (0.3.142): its pages fill the window under the tabs */
+.manpage { height: calc(100dvh - 48px - 55px - 70px - var(--safe-t)); background: #ebe8e1; }
+.manpage iframe { width: 100%; height: 100%; border: 0; display: block; }
+body.desk .manpage { height: 100%; }
+body.desk .dk-body:has(> .manpage) { overflow: hidden; display: flex; flex-direction: column; }
+body.desk .dk-body > .manpage { flex: 1 1 auto; min-height: 0; height: auto; }
+/* renders: delete one picture (0.3.142) */
+.gal-del { position: absolute; top: 8px; right: 54px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #b3261e;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.gal-del .mi { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.gal-pic.busy { opacity: .45; pointer-events: none; }
