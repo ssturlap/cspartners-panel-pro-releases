@@ -1,13 +1,13 @@
 {
-  "version": "0.3.143",
+  "version": "0.3.144",
   "date": "2026-12-19",
-  "title": "PanelPro Web: room around the logo (tablet)",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.143.rbz",
+  "title": "PanelPro Web: one profile picture",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.144.rbz",
   "notes": [
-    "Tablet strip: the logo and \"PanelPro\" have space above and below, inside the title bar's height, instead of touching its edges."
+    "Computer and tablet: your picture is only in the left strip (its menu: My account, Suggest changes); the copy at the top right of Home is gone. The phone…"
   ],
-  "title_es": "PanelPro Web: espacio alrededor del logo (tableta)",
+  "title_es": "PanelPro Web: una sola foto de perfil",
   "notes_es": [
-    "Franja de la tableta: el logo y \"PanelPro\" tienen espacio arriba y abajo, dentro de la altura de la barra de título, en lugar de tocar sus bordes."
+    "Computadora y tableta: su foto está solo en la franja izquierda (su menú: Mi cuenta, Sugerir cambios); se quitó la copia arriba a la derecha de Inicio. El…"
   ]
 }
