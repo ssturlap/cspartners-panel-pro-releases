@@ -1877,3 +1877,17 @@ body.desk .spc .sp-acts .sp-addb { display: none; }
 .spc .sp-acts { top: 52px; bottom: auto; }
 .spc .sp-acts .sp-aname { flex: 0 0 auto; align-self: center; background: none; }
 @media (max-width: 700px) { .spc .sp-acts .sp-aname { flex: 0 0 100%; } }
+.sp-flab { fill: #231d00; font-weight: 800; text-anchor: middle; font-family: inherit; pointer-events: none; }
+.sp-foot.on { fill: #f3c623; stroke: #d9a900; stroke-width: 2.5; }
+.spc .sp-peek { position: absolute; right: 10px; bottom: 40px; z-index: 3; width: 220px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.14); overflow: hidden; pointer-events: none; }
+.spc .sp-peek img { display: block; width: 100%; height: auto; }
+.sp-peek-t { font-size: 12px; font-weight: 800; color: var(--ink); padding: 6px 10px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-peek-wait { display: block; height: 120px; text-align: center; line-height: 120px; color: #8a979c; }
+body:not(.desk) .spc .sp-peek { width: 150px; bottom: 56px; }
+@media (max-width: 700px) {
+  .spc .sp-acts { left: 8px; right: 8px; transform: none; max-width: none; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 2px; }
+  .spc .sp-acts::-webkit-scrollbar { display: none; }
+  .spc .sp-acts > * { flex: 0 0 auto; }
+  .spc .sp-acts .sp-aname { flex: 0 0 auto; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .spc .sp-acts .sp-warn { flex: 0 0 90%; white-space: normal; }
+}

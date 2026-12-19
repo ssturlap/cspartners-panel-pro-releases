@@ -188,7 +188,7 @@
       '<div class="compose spc"><aside class="cpick" id="spPick"></aside><div class="cview view3d" id="spView"><div id="spTabs" class="ctabs sp-tabs"></div>' +
       '<svg id="spSvg" class="csvg" preserveAspectRatio="xMidYMid meet"></svg><div class="sp-start" id="spStart"></div>' +
       '<div class="dim-note sp-note" id="spNote"></div>' +
-      '<div class="view-tools" id="spTools"></div><div class="sp-acts" id="spActs"></div></div>' +
+      '<div class="view-tools" id="spTools"></div><div class="sp-acts" id="spActs"></div><div class="sp-peek" id="spPeek"></div></div>' +
       '<div class="cpanel" id="spPanel"></div></div>'
     );
     document.getElementById('back').onclick = function () { A.go(hashOf(s)); };
@@ -206,7 +206,7 @@
     var box = document.getElementById('spTabs');
     box.innerHTML = h;
     box.querySelectorAll('[data-tab]').forEach(function (b) {
-      b.onclick = function () { var v = b.getAttribute('data-tab'); SP.tab = v === 'plan' || v === '3d' ? v : Number(v); SP.sel = null; SP.selC = null; SP.draw = false; SP.sketch = false; draw(); };
+      b.onclick = function () { var v = b.getAttribute('data-tab'); SP.tab = v === 'plan' || v === '3d' ? v : Number(v); SP.sel = null; SP.selC = null; SP.psel = null; SP.draw = false; SP.sketch = false; draw(); };
     });
   }
   function draw() {
@@ -237,12 +237,14 @@
   // the plan's buttons, on the drawing itself (no side panel on the plan)
   function acts() {
     var box = document.getElementById('spActs'), sp = SP.sp, h = '';
-    var cur = curWall() >= 0 && SP.sel ? sp.items.find(function (x) { return x.id === SP.sel; }) : null;
+    var cid = curWall() >= 0 ? SP.sel : SP.tab === 'plan' ? SP.psel : null, onPlan = SP.tab === 'plan';
+    var cur = cid ? sp.items.find(function (x) { return x.id === cid; }) : null;
     if (cur) {
       h = '<span class="sp-aname">' + (cur.lid ? '⧉ ' : '') + esc(itemName(cur)) + '</span>' +
         '<button type="button" data-pa="pos">' + esc(t('Position')) + '…</button>' +
         (cur.lid ? '' : '<button type="button" data-pa="mx" aria-pressed="' + !!cur.mx + '">⇆ ' + esc(t('Mirror')) + '</button>') +
         '<button type="button" data-pa="edit">' + esc(t(cur.lid ? 'Edit composition' : 'Edit module')) + '</button>' +
+        (onPlan ? '<button type="button" data-pa="openw">' + esc(t('Open wall')) + '</button>' : '') +
         '<button type="button" class="dang" data-pa="rm">' + esc(t('Remove')) + '</button>' +
         '<button type="button" data-pa="unsel" aria-label="' + esc(t('Close')) + '">✕</button>';
     } else if (curWall() >= 0) {
@@ -261,15 +263,17 @@
     }
     box.innerHTML = h;
     box.style.display = h ? '' : 'none';
+    peek(onPlan ? cur : null);
     box.querySelectorAll('[data-pa]').forEach(function (b) {
       b.onclick = function () {
         var a = b.getAttribute('data-pa');
         if (a === 'walldone') { SP.tab = 'plan'; SP.sel = null; draw(); }
-        else if (a === 'unsel') { SP.sel = null; drawWall(); acts(); }
+        else if (a === 'unsel') { if (onPlan) { SP.psel = null; drawPlan(); } else { SP.sel = null; drawWall(); } acts(); }
+        else if (a === 'openw' && cur) { SP.tab = wallIx(sp, cur.wall); SP.sel = cur.id; SP.psel = null; draw(); }
         else if (a === 'pos' && cur) { posModal(cur); }
         else if (a === 'mx' && cur) { cur.mx = !cur.mx; done(); }
         else if (a === 'edit' && cur) { A.go('#/site/' + encodeURIComponent(SP.site.id) + (cur.lid ? '/compose/' + encodeURIComponent(cur.lid) : '/m/' + encodeURIComponent(cur.mid))); }
-        else if (a === 'rm' && cur) { sp.items = sp.items.filter(function (x) { return x !== cur; }); SP.sel = null; done(); }
+        else if (a === 'rm' && cur) { sp.items = sp.items.filter(function (x) { return x !== cur; }); SP.sel = null; SP.psel = null; done(); }
         else if (a === 'addm') { addMenu(); }
         else if (a === 'cancel' || a === 'stop') { SP.draw = false; SP.sketch = false; draw(); }
         else if (a === 'close') { closeRoom(); }
@@ -277,6 +281,45 @@
         else if (a === 'dellast') { removeLastWall(); }
       };
     });
+  }
+  // a small 3D picture of the module chosen on the plan (bottom right), to tell modules apart at a glance
+  var PEEK = {};
+  function peekShot(it) {
+    var g = geo(it);
+    if (!g || !P3D || !P3D.snapshot) { return null; }
+    var parts = [], movers = [], places = {};
+    g.mods.forEach(function (pc, k) {
+      var grp = 'p' + k, pre = grp + ':';
+      places[grp] = pc.place;
+      pc.res.parts.forEach(function (q) { var c = Object.assign({}, q, { grp: grp }); if (q.mover) { c.mover = pre + q.mover; } parts.push(c); });
+      (pc.res.movers || []).forEach(function (m) { movers.push(Object.assign({}, m, { id: pre + m.id, grp: grp })); });
+    });
+    try { return { url: P3D.snapshot(parts, A.matInfo, movers, { places: places, w: 440, h: 340 }), parts: parts }; } catch (e) { return null; }
+  }
+  function peek(it) {
+    var box = document.getElementById('spPeek');
+    if (!box) { return; }
+    if (!it || !A.has3d()) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    var key = (it.lid || it.mid) + '|' + (it.mx ? 1 : 0), m = it.mid ? modOf(it.mid) : null;
+    key += '|' + (m ? m.updated : JSON.stringify((layOf(it.lid) || {}).items));
+    var show = function (url) {
+      box.style.display = '';
+      box.innerHTML = '<div class="sp-peek-t">' + (it.lid ? '⧉ ' : '') + esc(itemName(it)) + '</div>' + (url ? '<img alt="" src="' + url + '">' : '<span class="sp-peek-wait">…</span>');
+    };
+    if (PEEK[key]) { show(PEEK[key]); return; }
+    show(null);
+    setTimeout(function () {
+      var r = peekShot(it);
+      if (!r || !r.url) { box.style.display = 'none'; return; }
+      PEEK[key] = r.url;
+      if (SP.psel === it.id) { show(r.url); }
+      // the materials: once their textures are in, the picture again with them
+      var urls = [];
+      r.parts.forEach(function (p) { var i = A.matInfo(p.mat); if (i && i.thumb && urls.indexOf(i.thumb) < 0 && P3D.texReady && !P3D.texReady(i.thumb)) { urls.push(i.thumb); } });
+      if (urls.length && P3D.loadTex) {
+        P3D.loadTex(urls, function () { var r2 = peekShot(it); if (r2 && r2.url) { PEEK[key] = r2.url; if (SP.psel === it.id) { show(r2.url); } } });
+      }
+    }, 20);
   }
   function addMenu() {
     var codes = A.codesOf(SP.site);
@@ -404,7 +447,10 @@
     // what stands against them
     (sp.items || []).forEach(function (it) {
       var f = footPoly(sp, it);
-      if (f) { h += '<polygon class="sp-foot" data-fitem="' + esc(it.id) + '" points="' + f.map(function (q) { return r1(q[0]) + ',' + r1(-q[1]); }).join(' ') + '"/>'; }
+      if (!f) { return; }
+      h += '<polygon class="sp-foot' + (SP.psel === it.id ? ' on' : '') + '" data-fitem="' + esc(it.id) + '" points="' + f.map(function (q) { return r1(q[0]) + ',' + r1(-q[1]); }).join(' ') + '"/>';
+      var lb = footLabel(sp, it, k);
+      if (lb) { h += '<text class="sp-flab" data-flab="' + esc(it.id) + '" x="' + lb.x + '" y="' + lb.y + '" font-size="' + lb.fs + '" dominant-baseline="middle" transform="' + lb.tr + '">' + esc(lb.txt) + '</text>'; }
     });
     p.forEach(function (q, j) {
       h += '<g data-corner="' + j + '"><circle class="sp-chit" cx="' + r1(q[0]) + '" cy="' + r1(-q[1]) + '" r="' + r1(k * 3.2) + '"/>' +
@@ -452,7 +498,7 @@
       if (SP.fdrag) {
         var fd = SP.fdrag; SP.fdrag = null; SP.justSketched = Date.now();
         if (fd.moved) { save(SP.site); drawPlan(); return; }
-        SP.tab = wallIx(sp, fd.it.wall); SP.sel = fd.it.id; draw(); return;   // a tap: its wall opens, the module chosen
+        SP.psel = SP.psel === fd.it.id ? null : fd.it.id; drawPlan(); acts(); return;   // a tap chooses it here, on the plan
       }
       if (!SP.sketch || !stroke) { return; }
       var st = stroke; stroke = null;
@@ -465,6 +511,7 @@
       if (SP.sketch || (SP.justSketched && Date.now() - SP.justSketched < 400)) { return; }
       if (SP.draw && !sp.closed) { addCorner(svgPt(e)); return; }
       var c = e.target.closest('[data-corner]'), w = e.target.closest('[data-wall]');
+      if (SP.psel) { SP.psel = null; acts(); }
       SP.selC = c && cornerOk(sp, Number(c.getAttribute('data-corner'))) ? Number(c.getAttribute('data-corner')) : null;
       SP.sel = SP.selC == null && w ? Number(w.getAttribute('data-wall')) : null;
       drawPlan(); panel();
@@ -631,7 +678,25 @@
     it.x = r1(Math.max(0, Math.min(W - w, x)));
     fd.moved = true;
     var el = document.querySelector('#spSvg [data-fitem="' + it.id + '"]'), f = footPoly(sp, it);   // only its outline moves
-    if (el && f) { el.setAttribute('points', f.map(function (z) { return r1(z[0]) + ',' + r1(-z[1]); }).join(' ')); } else { drawPlan(); }
+    if (el && f) {
+      el.setAttribute('points', f.map(function (z) { return r1(z[0]) + ',' + r1(-z[1]); }).join(' '));
+      var tx = document.querySelector('#spSvg [data-flab="' + it.id + '"]'), lb = footLabel(sp, it, Math.min(Math.max(VB[2], VB[3]) / 100, perPx(VB) * 5.5));
+      if (tx && lb) { tx.setAttribute('x', lb.x); tx.setAttribute('y', lb.y); tx.setAttribute('font-size', lb.fs); tx.setAttribute('transform', lb.tr); tx.textContent = lb.txt; }
+    } else { drawPlan(); }
+  }
+  // the name (or code) inside a module's outline on the plan, along its wall, never upside down
+  function footLabel(sp, it, k) {
+    var o = placeOf(sp, it);
+    if (!o) { return null; }
+    var b = o.b, wv = wallView(sp, wallIx(sp, it.wall)), w = b.x1 - b.x0, d = b.y1 - b.y0;
+    var c = [o.place.x + 0, o.place.y + 0], mid = rotXY(o.place.rz, (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2);
+    c = [c[0] + mid[0], c[1] + mid[1]];
+    var codes = SP.codes || (SP.codes = A.codesOf(SP.site)), code = it.lid ? '⧉' : (codes[it.mid] || ''), name = itemName(it);
+    var fs = Math.min(k * 2.1, d * 0.42), full = (it.lid ? '⧉ ' : (code ? code + ' · ' : '')) + name, txt = full;
+    if (full.length * fs * 0.62 > w * 0.92) { txt = it.lid ? '⧉ ' + name : (code || name); }
+    if (txt.length * fs * 0.62 > w * 0.92) { fs = Math.max(k * 0.9, w * 0.92 / (txt.length * 0.62)); }
+    var ang = -wv.rz; if (ang > 90) { ang -= 180; } else if (ang < -90) { ang += 180; }
+    return { x: r1(c[0]), y: r1(-c[1]), fs: r1(fs), txt: txt, tr: 'rotate(' + r1(ang) + ' ' + r1(c[0]) + ' ' + r1(-c[1]) + ')' };
   }
   function closeRoom() {
     var sp = SP.sp;

@@ -1,15 +1,17 @@
 {
-  "version": "0.3.155",
+  "version": "0.3.156",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Spaces — modules follow your finger",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.155.rbz",
+  "title": "PanelPro Web: Spaces — names on the plan, tap for a 3D peek",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.156.rbz",
   "notes": [
-    "Wall view: dragging a module now follows the finger (or mouse) the whole way. Before, the drawing redrew after every small step and forgot the drag, so a…",
-    "Plan: dragging a module only moves its outline while the finger is down, so it stays smooth on phones and tablets."
+    "Plan: each module shows its code and name inside its outline (just the code when it is narrow; ⧉ and the name for compositions).",
+    "Plan: tapping a module chooses it there; it no longer opens its wall. It turns gold, a small 3D picture of it shows in the bottom-right corner (with its…",
+    "Phone: those buttons are on one row you can swipe sideways."
   ],
-  "title_es": "PanelPro Web: Espacios — los módulos siguen su dedo",
+  "title_es": "PanelPro Web: Espacios — nombres en el plano, toque para ver en 3D",
   "notes_es": [
-    "Vista de pared: al arrastrar un módulo, ahora sigue al dedo (o al ratón) todo el recorrido. Antes, el dibujo se redibujaba en cada pasito y olvidaba el…",
-    "Plano: al arrastrar un módulo solo se mueve su contorno mientras el dedo está abajo, así va fluido en teléfonos y tabletas."
+    "Plano: cada módulo muestra su código y nombre dentro de su contorno (solo el código si es angosto; ⧉ y el nombre para composiciones).",
+    "Plano: tocar un módulo lo elige ahí; ya no abre su pared. Se pone dorado, una pequeña imagen 3D aparece en la esquina inferior derecha (con sus materiales),…",
+    "Teléfono: esos botones están en una sola fila que se desliza de lado."
   ]
 }
