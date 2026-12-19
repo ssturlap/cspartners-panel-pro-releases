@@ -1,13 +1,13 @@
 {
-  "version": "0.3.133",
+  "version": "0.3.134",
   "date": "2026-12-19",
-  "title": "PanelPro Web: module settings, clearly in two levels",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.133.rbz",
+  "title": "PanelPro Web: module settings stay inside their column",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.134.rbz",
   "notes": [
-    "Computer and tablet, module editor: the main sections (Module, Box, Layout, Fronts, Materials) are tabs with an icon and a gold underline; the parts of a…"
+    "Computer and tablet: a long choice list (Base type) or a row of quick sizes (toe kick height, setback) pushed the settings column wider than the screen.…"
   ],
-  "title_es": "PanelPro Web: ajustes del módulo en dos niveles claros",
+  "title_es": "PanelPro Web: los ajustes del módulo no se salen de su columna",
   "notes_es": [
-    "Computadora y tableta, editor de módulos: las secciones principales (Módulo, Caja, Distribución, Frentes, Materiales) son pestañas con icono y subrayado…"
+    "Computadora y tableta: una lista de opciones larga (Tipo de base) o una fila de medidas rápidas (altura y retiro del zócalo) ensanchaba la columna de…"
   ]
 }

@@ -1670,3 +1670,10 @@ body.desk .ed2 #edChecks .ed-fold summary { padding: 6px 0; font-size: 11px; }
 body.desk .ed2 .ed-stabs { padding: 0 2px; }
 body.desk .ed2 .ed-stabs button { font-size: 10.5px; letter-spacing: -0.01em; padding-left: 0; padding-right: 0; }
 body.desk .ed2 #edChecks .ed-fold[open] { max-height: 24vh; }
+/* the folding parts keep to the column's width: a long choice list or a row of quick sizes wraps (0.3.134) */
+body.desk .ed2 .ed-acc { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+body.desk .ed2 .ed-acc > *, body.desk .ed2 .tabbody, body.desk .ed2 .tabbody .box.fields { min-width: 0; max-width: 100%; }
+body.desk .ed2 .tabbody .box.fields .frow-f > .sel { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+body.desk .ed2 .tabbody .box.fields .frow-f.stack > .sel { flex: 1 1 100%; width: 100%; }
+body.desk .ed2 .tabbody .box.fields .vrow { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; max-width: 100%; }
+body.desk .ed2 .edit-side { overflow-x: hidden; }
