@@ -1,19 +1,19 @@
 {
-  "version": "0.3.152",
+  "version": "0.3.153",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Spaces — compositions on the walls",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.152.rbz",
+  "title": "PanelPro Web: Spaces — wall window, stay on the wall, move modules on the plan",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.153.rbz",
   "notes": [
-    "Open a wall: under the project modules there is now a list of the project's compositions (on the phone: + Add module lists them too). Tap one to put the…",
-    "It stays linked: change the composition in Composition and the space changes with it. Drag it along the wall like a module. It shows with a dashed outline,…",
-    "The 3D room and the plan show it, and \"Edit composition\" opens it.",
-    "Counting: a composition in a space counts through the space, and not a second time on its own."
+    "Plan: no side panel. Its buttons (Close the room, Draw again, Delete the last wall) sit on the drawing.",
+    "Tap a wall: one window with its length (big, ready to type), height, thickness and name, plus \"Open wall to add modules\".",
+    "A wall stays open while you add modules and compositions; \"Done with this wall\" takes you back to the plan. (Before, a save could send you back to the plan.)",
+    "Plan: drag a module or composition along its wall, or onto another wall; it slides with its back against the wall and snaps to the ends and its neighbours.…"
   ],
-  "title_es": "PanelPro Web: Espacios — composiciones en las paredes",
+  "title_es": "PanelPro Web: Espacios — ventana de pared, quedarse en la pared, mover módulos en el plano",
   "notes_es": [
-    "Abra una pared: debajo de los módulos del proyecto ahora está la lista de composiciones del proyecto (en el teléfono, + Agregar módulo también las muestra).…",
-    "Queda enlazada: cambie la composición en Composición y el espacio cambia con ella. Arrástrela por la pared como un módulo. Se ve con contorno punteado, su…",
-    "El 3D del cuarto y el plano la muestran, y \"Editar composición\" la abre.",
-    "Conteo: una composición en un espacio cuenta por el espacio, y no otra vez por separado."
+    "Plano: sin panel lateral. Sus botones (Cerrar el cuarto, Dibujar de nuevo, Eliminar la última pared) están sobre el dibujo.",
+    "Toque una pared: una ventana con su largo (grande, listo para escribir), alto, espesor y nombre, y \"Ver pared para agregar módulos\".",
+    "Una pared queda abierta mientras agrega módulos y composiciones; \"Listo con esta pared\" lo regresa al plano. (Antes, un guardado podía regresarlo al plano.)",
+    "Plano: arrastre un módulo o composición a lo largo de su pared, o a otra pared; se desliza con la espalda contra la pared y se ajusta a los extremos y a sus…"
   ]
 }

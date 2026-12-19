@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.152** — PanelPro Web: Spaces — compositions on the walls  
-Download [cspartners_panel_pro_0.3.152.rbz](releases/cspartners_panel_pro_0.3.152.rbz) and install it in SketchUp:
+**Latest: 0.3.153** — PanelPro Web: Spaces — wall window, stay on the wall, move modules on the plan  
+Download [cspartners_panel_pro_0.3.153.rbz](releases/cspartners_panel_pro_0.3.153.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.153 | [cspartners_panel_pro_0.3.153.rbz](releases/cspartners_panel_pro_0.3.153.rbz) |
 | 0.3.152 | [cspartners_panel_pro_0.3.152.rbz](releases/cspartners_panel_pro_0.3.152.rbz) |
 | 0.3.151 | [cspartners_panel_pro_0.3.151.rbz](releases/cspartners_panel_pro_0.3.151.rbz) |
 | 0.3.150 | [cspartners_panel_pro_0.3.150.rbz](releases/cspartners_panel_pro_0.3.150.rbz) |

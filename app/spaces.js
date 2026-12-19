@@ -177,9 +177,9 @@
     s.spaces = s.spaces || [];
     var sp = s.spaces.find(function (x) { return x.id === sid; });
     if (!sp) { list(s); return; }
-    var keep = SP && SP.sp === sp ? SP : null;
+    var keep = SP && SP.sp && SP.sp.id === sp.id && SP.site.id === s.id ? SP : null;   // by id: a sync redraws with fresh objects
     VB = null;
-    SP = { site: s, sp: sp, tab: keep ? keep.tab : (nWalls(sp) ? 'plan' : 'plan'), sel: null, selC: null, draw: keep ? keep.draw : false, sketch: false, hover: null };
+    SP = { site: s, sp: sp, tab: keep && (keep.tab === 'plan' || keep.tab === '3d' || keep.tab < nWalls(sp)) ? keep.tab : 'plan', sel: keep && typeof keep.tab === 'number' ? keep.sel : null, selC: null, draw: keep ? keep.draw : false, sketch: false, hover: null };
     A.show(
       '<header class="top"><button type="button" class="icon-btn" id="back" aria-label="' + esc(t('Back')) + '">‹</button>' +
       '<h1>' + esc(sp.name) + '<span class="sub">' + esc(s.name) + '</span></h1>' +
@@ -188,7 +188,7 @@
       '<div class="compose spc"><aside class="cpick" id="spPick"></aside><div class="cview view3d" id="spView"><div id="spTabs" class="ctabs sp-tabs"></div>' +
       '<svg id="spSvg" class="csvg" preserveAspectRatio="xMidYMid meet"></svg><div class="sp-start" id="spStart"></div>' +
       '<div class="dim-note sp-note" id="spNote"></div>' +
-      '<div class="view-tools" id="spTools"></div></div>' +
+      '<div class="view-tools" id="spTools"></div><div class="sp-acts" id="spActs"></div></div>' +
       '<div class="cpanel" id="spPanel"></div></div>'
     );
     document.getElementById('back').onclick = function () { A.go(hashOf(s)); };
@@ -225,12 +225,86 @@
     box.innerHTML = h;
     var d = document.getElementById('spDraw');
     if (d) { d.onclick = function () { SP.draw = !SP.draw; SP.sel = null; draw(); }; }
+    acts();
     var note = document.getElementById('spNote');
     note.textContent = SP.tab === 'plan' ? (SP.sketch ? t('Drag your finger around the room in one stroke. End where you started to close it.') :
       SP.draw ? t('Tap the corners of the room: the walls snap straight. Tap the first corner to close it.') :
       nWalls(SP.sp) ? t('Tap a wall to type its length, or a corner for its angle. Open a wall (tabs above) to place modules. Dimensions in ' + U()) : '')
       : SP.tab === '3d' ? t('The whole room. Open a wall to place or move its modules.') : t('Drag the modules along the wall. Dimensions in ' + U());
     note.style.display = note.textContent ? 'block' : 'none';
+  }
+
+  // the plan's buttons, on the drawing itself (no side panel on the plan)
+  function acts() {
+    var box = document.getElementById('spActs'), sp = SP.sp, h = '';
+    if (curWall() >= 0) { h = '<button type="button" class="pri" data-pa="walldone">✓ ' + esc(t('Done with this wall')) + '</button>'; }
+    else if (SP.tab === 'plan') {
+      if (SP.sketch || (SP.draw && !nWalls(sp))) { h = '<button type="button" data-pa="cancel">' + esc(t('Cancel')) + '</button>'; }
+      else if (nWalls(sp)) {
+        h = misfitNote(sp) +
+          (!sp.closed && sp.pts.length > 2 && !SP.draw ? '<button type="button" class="pri" data-pa="close">' + esc(t('Close the room')) + '</button>' : '') +
+          (SP.draw ? '<button type="button" class="pri" data-pa="stop">✓ ' + esc(t('Done')) + '</button>' : '') +
+          '<button type="button" data-pa="again">' + esc(t('Draw again')) + '</button>' +
+          '<button type="button" data-pa="dellast">' + esc(t('Delete the last wall')) + '</button>';
+      }
+    }
+    box.innerHTML = h;
+    box.style.display = h ? '' : 'none';
+    box.querySelectorAll('[data-pa]').forEach(function (b) {
+      b.onclick = function () {
+        var a = b.getAttribute('data-pa');
+        if (a === 'walldone') { SP.tab = 'plan'; SP.sel = null; draw(); }
+        else if (a === 'cancel' || a === 'stop') { SP.draw = false; SP.sketch = false; draw(); }
+        else if (a === 'close') { closeRoom(); }
+        else if (a === 'again') { startOver(); }
+        else if (a === 'dellast') { removeLastWall(); }
+      };
+    });
+  }
+  // a wall's settings in one window: its sizes and the way in to place modules
+  function wallModal(i) {
+    var sp = SP.sp, w = sp.walls[i];
+    if (!w) { return; }
+    var old = document.querySelector('.sp-mwrap'); if (old) { old.remove(); }
+    var last = i === nWalls(sp) - 1, uk = A.uk(), v = function (x) { return String(Math.round(x / uk * 10) / 10); };
+    var wrap = document.createElement('div');
+    wrap.className = 'sp-mwrap';
+    wrap.innerHTML = '<div class="sp-modal" role="dialog" aria-label="' + esc(w.name) + '"><h3>' + esc(w.name) + (w.fixed ? ' <small>✓ ' + esc(t('measured')) + '</small>' : '') + '</h3>' +
+      '<label class="sp-mbig"><span>' + esc(t('Length')) + '</span><input data-mf="len" inputmode="decimal" autocomplete="off" value="' + v(lenOf(sp, i)) + '"><em>' + esc(U()) + '</em></label>' +
+      '<div class="sp-mrow"><label><span>' + esc(t('Height')) + '</span><input data-mf="h" inputmode="decimal" autocomplete="off" value="' + v(w.h || 2600) + '"></label>' +
+      '<label><span>' + esc(t('Thickness')) + '</span><input data-mf="t" inputmode="decimal" autocomplete="off" value="' + v(w.t || 150) + '"></label></div>' +
+      '<label class="sp-mname"><span>' + esc(t('Name')) + '</span><input data-mf="name" autocomplete="off" value="' + esc(w.name) + '"></label>' +
+      '<p class="meta-line">' + esc(t('The walls not measured yet adjust to keep the room closed.')) + '</p>' +
+      '<button type="button" class="btn primary sp-mopen" data-m="open">' + esc(t('Open wall to add modules')) + ' →</button>' +
+      '<div class="sp-mfoot">' + (last ? '<button type="button" class="btn small danger" data-m="del">' + esc(t('Delete this wall')) + '</button>' : '') +
+      '<span class="grow"></span><button type="button" class="btn small" data-m="cancel">' + esc(t('Cancel')) + '</button>' +
+      '<button type="button" class="btn small primary" data-m="ok">' + esc(t('Set')) + '</button></div></div>';
+    document.body.appendChild(wrap);
+    var get = function (k) { return wrap.querySelector('[data-mf="' + k + '"]'); };
+    var close = function () { wrap.remove(); SP.sel = null; drawPlan(); };
+    var apply = function () {
+      var L1 = num(get('len').value), H1 = num(get('h').value), T1 = num(get('t').value), nm = get('name').value.trim();
+      if (nm) { w.name = nm; }
+      if (H1 != null && H1 > 0) { w.h = Math.max(300, H1); }
+      if (T1 != null && T1 >= 0) { w.t = T1; }
+      if (L1 != null && L1 > 0 && Math.abs(L1 - lenOf(sp, i)) > 0.5) { setLen(i, L1); }
+      else if (L1 != null && L1 > 0 && !w.fixed && get('len').getAttribute('data-touched')) { w.fixed = true; w.len = lenOf(sp, i); }
+    };
+    get('len').addEventListener('input', function () { get('len').setAttribute('data-touched', '1'); });
+    wrap.addEventListener('click', function (e) {
+      if (e.target === wrap) { close(); return; }
+      var b = e.target.closest('[data-m]'); if (!b) { return; }
+      var a = b.getAttribute('data-m');
+      if (a === 'cancel') { close(); }
+      else if (a === 'ok') { apply(); wrap.remove(); SP.sel = null; done(); }
+      else if (a === 'open') { apply(); wrap.remove(); SP.tab = i; SP.sel = null; save(SP.site); draw(); }
+      else if (a === 'del') { wrap.remove(); removeLastWall(); }
+    });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); apply(); wrap.remove(); SP.sel = null; done(); }
+      else if (e.key === 'Escape') { close(); }
+    });
+    setTimeout(function () { try { get('len').focus(); get('len').select(); } catch (x) { /* ignore */ } }, 50);
   }
 
   // ---- the plan: draw the walls
@@ -279,7 +353,7 @@
     // what stands against them
     (sp.items || []).forEach(function (it) {
       var f = footPoly(sp, it);
-      if (f) { h += '<polygon class="sp-foot" points="' + f.map(function (q) { return r1(q[0]) + ',' + r1(-q[1]); }).join(' ') + '"/>'; }
+      if (f) { h += '<polygon class="sp-foot" data-fitem="' + esc(it.id) + '" points="' + f.map(function (q) { return r1(q[0]) + ',' + r1(-q[1]); }).join(' ') + '"/>'; }
     });
     p.forEach(function (q, j) {
       h += '<g data-corner="' + j + '"><circle class="sp-chit" cx="' + r1(q[0]) + '" cy="' + r1(-q[1]) + '" r="' + r1(k * 3.2) + '"/>' +
@@ -294,6 +368,16 @@
     svg.innerHTML = h;
     var stroke = null, line = null;
     svg.onpointerdown = function (e) {
+      var fi = !SP.sketch && !SP.draw && e.target.closest('[data-fitem]');
+      if (fi) {
+        var it0 = sp.items.find(function (x) { return x.id === fi.getAttribute('data-fitem'); }), wi0 = it0 ? wallIx(sp, it0.wall) : -1;
+        if (!it0 || wi0 < 0) { return; }
+        var q0 = svgPt(e), wv0 = wallView(sp, wi0);
+        SP.fdrag = { it: it0, off: (q0[0] - wv0.p0[0]) * wv0.u[0] + (q0[1] - wv0.p0[1]) * wv0.u[1] - it0.x, moved: false, x0: q0 };
+        try { svg.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
+        e.preventDefault();
+        return;
+      }
       if (!SP.sketch) { return; }
       e.preventDefault();
       try { svg.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
@@ -303,6 +387,7 @@
       svg.appendChild(line);
     };
     svg.onpointermove = function (e) {
+      if (SP.fdrag) { planDrag(svgPt(e)); return; }
       if (SP.sketch) {
         if (!stroke) { return; }
         var q = svgPt(e), l = stroke[stroke.length - 1];
@@ -313,6 +398,11 @@
       SP.hover = snap(svgPt(e)); drawPlan();
     };
     svg.onpointerup = svg.onpointercancel = function () {
+      if (SP.fdrag) {
+        var fd = SP.fdrag; SP.fdrag = null; SP.justSketched = Date.now();
+        if (fd.moved) { save(SP.site); drawPlan(); return; }
+        SP.tab = wallIx(sp, fd.it.wall); SP.sel = fd.it.id; draw(); return;   // a tap: its wall opens, the module chosen
+      }
       if (!SP.sketch || !stroke) { return; }
       var st = stroke; stroke = null;
       SP.justSketched = Date.now();
@@ -329,8 +419,7 @@
       drawPlan(); panel();
       // the number pad straight away: type the real size and the room adjusts
       if (SP.sel != null) {
-        var wi = SP.sel;
-        A.openPad({ label: sp.walls[wi].name + ' · ' + t('Length'), value: Math.round(lenOf(sp, wi)), done: function (v) { if (v > 0) { setLen(wi, v); done(); } } });
+        wallModal(SP.sel);
       } else if (SP.selC != null) {
         var ci = SP.selC;
         A.openPad({ label: t('Corner') + ' ' + (ci + 1) + ' · ' + t('Inside angle'), value: Math.round(angleAt(sp, ci) * 10) / 10, unit: '°', done: function (v) { if (v > 0) { setAngle(sp, ci, v); done(); } } });
@@ -469,6 +558,28 @@
       out[j][ai] = X; out[j][bi] = X;
     }
     return out;
+  }
+  // a module dragged on the plan: it slides along the nearest wall (its back against it)
+  function planDrag(q) {
+    var sp = SP.sp, fd = SP.fdrag, it = fd.it;
+    if (!fd.moved && Math.hypot(q[0] - fd.x0[0], q[1] - fd.x0[1]) < perPx(VB) * 8) { return; }
+    var best = -1, bd = 1e18;
+    for (var i = 0; i < nWalls(sp); i++) {
+      var g = seg(sp, i), dx = g[1][0] - g[0][0], dy = g[1][1] - g[0][1], l2 = dx * dx + dy * dy || 1;
+      var tt = Math.max(0, Math.min(1, ((q[0] - g[0][0]) * dx + (q[1] - g[0][1]) * dy) / l2));
+      var d = Math.hypot(q[0] - g[0][0] - dx * tt, q[1] - g[0][1] - dy * tt);
+      if (d < bd) { bd = d; best = i; }
+    }
+    if (best < 0) { return; }
+    if (sp.walls[best].id !== it.wall) { var b0 = boxOf(it); fd.off = (b0.x1 - b0.x0) / 2; it.wall = sp.walls[best].id; }
+    var wv = wallView(sp, best), b = boxOf(it), w = b.x1 - b.x0, W = wv.len, tol = Math.max(VB[2], VB[3]) / 80;
+    var x = (q[0] - wv.p0[0]) * wv.u[0] + (q[1] - wv.p0[1]) * wv.u[1] - fd.off;
+    var xs = [0, W - w];
+    sp.items.forEach(function (o) { if (o !== it && o.wall === it.wall && Math.abs((o.z || 0) - (it.z || 0)) < 1) { var ob = boxOf(o); xs.push(o.x + ob.x1 - ob.x0, o.x - w); } });
+    xs.forEach(function (v) { if (Math.abs(x - v) < tol) { x = v; } });
+    it.x = r1(Math.max(0, Math.min(W - w, x)));
+    fd.moved = true;
+    drawPlan();
   }
   function closeRoom() {
     var sp = SP.sp;
@@ -736,7 +847,7 @@
   }
   function panel() {
     var box = document.getElementById('spPanel'), sp = SP.sp, i = curWall(), h = '', idle = false;
-    if (SP.tab === 'plan' && SP.sel != null && sp.walls[SP.sel]) {
+    if (SP.tab === 'plan' && false) {
       var w = sp.walls[SP.sel], last = SP.sel === nWalls(sp) - 1, closing = false;
       h = '<h3 class="sp-ph">' + esc(w.name) + '</h3>' +
         row(t('Name'), '<input class="text-in" data-wf="name" value="' + esc(w.name) + '">') +
@@ -746,7 +857,7 @@
         '<div class="crow"><button type="button" class="btn small primary" data-act="open" style="flex:1">' + esc(t('Open wall')) + '</button></div>' +
         (last ? '<div class="crow"><button type="button" class="btn small danger" data-act="dellast" style="flex:1">' + esc(t('Delete this wall')) + '</button></div>' : '') +
         (w.fixed ? '<p class="meta-line">✓ ' + esc(t('Measured. The walls not measured yet adjust to keep the room closed.')) + '</p>' : '') + misfitNote(sp);
-    } else if (SP.tab === 'plan' && SP.selC != null && sp.pts[SP.selC]) {
+    } else if (SP.tab === 'plan' && false) {
       h = '<h3 class="sp-ph">' + esc(t('Corner')) + ' ' + (SP.selC + 1) + '</h3>' +
         row(t('Inside angle'), '<input class="text-in num" data-cf="ang" inputmode="decimal" value="' + esc(String(Math.round(angleAt(sp, SP.selC) * 10) / 10)) + '"><span class="sp-unit">°</span>') +
         '<p class="meta-line">' + esc(t('The walls after this corner turn; the ones not measured yet adjust.')) + '</p>' + misfitNote(sp);
@@ -764,20 +875,11 @@
       idle = true;
       h = '<div class="crow"><button type="button" class="btn small primary" data-act="addm" style="flex:1">+ ' + esc(t('Add module')) + '</button></div>';
     } else if (SP.tab === 'plan') {
-      idle = true;
-      if (SP.sketch || (SP.draw && !nWalls(sp))) {
-        idle = false;   // shown from the first tap, so the drawing does not shift while you draw
-        h = '<div class="crow"><button type="button" class="btn small" data-act="cancel" style="flex:1">' + esc(t('Cancel')) + '</button></div>';
-      } else if (nWalls(sp)) {
-        idle = !misfits(sp).length && sp.closed;
-        h = misfitNote(sp) + (SP.draw ? '<div class="crow"><button type="button" class="btn small primary" data-act="draw" style="flex:1">' + esc(t('Drawing: tap the corners')) + '</button></div>' : '') +
-          (!sp.closed && sp.pts.length > 2 ? '<div class="crow"><button type="button" class="btn small primary" data-act="close" style="flex:1">' + esc(t('Close the room')) + '</button></div>' : '') +
-          '<div class="crow"><button type="button" class="btn small" data-act="again" style="flex:1">' + esc(t('Draw again')) + '</button>' +
-          '<button type="button" class="btn small" data-act="dellast" style="flex:1">' + esc(t('Delete the last wall')) + '</button></div>';
-      } else { h = ''; }
+      idle = true; h = '';   // the plan's buttons are on the drawing (acts)
     } else { idle = true; }
     box.innerHTML = h;
     box.classList.toggle('idle', idle);
+    box.classList.toggle('sp-none', !h);
     box.querySelectorAll('[data-wf]').forEach(function (inp) {
       inp.onchange = function () {
         var k = inp.getAttribute('data-wf'), w = sp.walls[SP.sel];

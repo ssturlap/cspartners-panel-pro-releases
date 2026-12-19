@@ -1843,3 +1843,30 @@ body.desk .spc .sp-addm { display: none; }
 .sp-subcode { opacity: .75; }
 .sp-cname { fill: #1d2a30; }
 .sp-lcode { background: #fdf3cf !important; color: #231d00 !important; }
+/* spaces: no side panel on the plan; its buttons on the drawing; the wall window */
+.spc .cpanel.sp-none { display: none; }
+.spc .sp-acts { position: absolute; left: 50%; transform: translateX(-50%); bottom: 44px; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: calc(100% - 24px); }
+.spc .sp-acts button { height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.95); font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.spc .sp-acts button.pri { background: var(--tape); border-color: var(--tape-deep); color: #231d00; }
+.spc .sp-acts .sp-warn { flex: 0 0 100%; margin: 0; text-align: center; }
+.spc .view-tools { top: 8px; bottom: auto; }
+.spc .view-tools .sp-done { background: var(--tape); border-color: var(--tape-deep); color: #231d00; font-weight: 700; }
+.sp-mwrap { position: fixed; inset: 0; z-index: 60; background: rgba(13,20,24,.42); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.sp-modal { width: 100%; max-width: 420px; background: #fff; border-radius: 16px; padding: 18px 18px 14px; box-shadow: 0 18px 50px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 10px; }
+.sp-modal h3 { margin: 0; font-size: 18px; color: var(--ink); }
+.sp-modal h3 small { font-size: 12px; color: #6b7a80; font-weight: 600; }
+.sp-modal label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #6b7a80; }
+.sp-modal input { font: inherit; font-size: 17px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; text-align: right; color: var(--ink); background: #fff; }
+.sp-modal .sp-mname input { text-align: left; }
+.sp-mbig { position: relative; }
+.sp-mbig input { font-size: 30px; font-weight: 800; padding: 10px 52px 10px 14px; background: #fffdf3; border: 2px solid #1d2a30; }
+.sp-mbig em { position: absolute; right: 14px; bottom: 16px; font-style: normal; font-size: 15px; color: #6b7a80; }
+.sp-mrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sp-mopen { width: 100%; min-height: 46px; }
+.sp-mfoot { display: flex; align-items: center; gap: 8px; }
+.sp-mfoot .grow { flex: 1; }
+@media (max-width: 700px) { .sp-mwrap { align-items: flex-end; padding: 0; } .sp-modal { max-width: none; border-radius: 18px 18px 0 0; padding-bottom: calc(14px + var(--safe-b)); } }
+.sp-modal input { min-width: 0; width: 100%; box-sizing: border-box; }
+.spc .sp-acts { bottom: 40px; }
+body:not(.desk) .spc .sp-acts { top: 50px; bottom: auto; gap: 6px; }
+body:not(.desk) .spc .sp-acts button { height: 34px; padding: 0 12px; font-size: 13px; }
