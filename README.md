@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.159** — PanelPro Web: Spaces — shared links show the walls  
-Download [cspartners_panel_pro_0.3.159.rbz](releases/cspartners_panel_pro_0.3.159.rbz) and install it in SketchUp:
+**Latest: 0.3.160** — PanelPro Web: Spaces — 3D walls joined at the corners  
+Download [cspartners_panel_pro_0.3.160.rbz](releases/cspartners_panel_pro_0.3.160.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.160 | [cspartners_panel_pro_0.3.160.rbz](releases/cspartners_panel_pro_0.3.160.rbz) |
 | 0.3.159 | [cspartners_panel_pro_0.3.159.rbz](releases/cspartners_panel_pro_0.3.159.rbz) |
 | 0.3.158 | [cspartners_panel_pro_0.3.158.rbz](releases/cspartners_panel_pro_0.3.158.rbz) |
 | 0.3.157 | [cspartners_panel_pro_0.3.157.rbz](releases/cspartners_panel_pro_0.3.157.rbz) |

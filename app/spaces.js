@@ -933,10 +933,18 @@
   // the room for 3D, a share link or a render: every module where it stands (walls optional)
   function roomModel(withWalls) {
     var sp = SP.sp, parts = [], movers = [], places = {};
+    // the walls: their plan outline (joined at the corners like the plan) raised to each wall's height
+    var OC = withWalls ? outerCorners(sp) : null;
     for (var i = 0; withWalls && i < nWalls(sp); i++) {
-      var wv = wallView(sp, i), wl = sp.walls[i], g = 'wall' + i;
-      places[g] = { x: wv.p0[0], y: wv.p0[1], z: 0, rz: wv.rz };
-      parts.push({ name: wl.name, role: 'wall', mat: '__wall', axis: 'y', pts: [[0, 0], [wv.len, 0], [wv.len, wl.h || 2600], [0, wl.h || 2600]], pos: 0, thk: wl.t || 150, grp: g, cut: false });
+      var wl = sp.walls[i], g0 = seg(sp, i), ia = i, ib = (i + 1) % sp.pts.length, g = 'wall' + i;
+      var oa = OC[ia][i], ob = OC[ib][i];
+      if (!oa || !ob) { continue; }
+      var quad = [g0[0], g0[1], ob, oa];
+      // a counter-clockwise outline for the 3D shape
+      var ar = 0; for (var q = 0; q < 4; q++) { var A0 = quad[q], B0 = quad[(q + 1) % 4]; ar += A0[0] * B0[1] - B0[0] * A0[1]; }
+      if (ar < 0) { quad.reverse(); }
+      places[g] = { x: 0, y: 0, z: 0, rz: 0 };
+      parts.push({ name: wl.name, role: 'wall', mat: '__wall', axis: 'z', pts: quad.map(function (z) { return [r1(z[0]), r1(z[1])]; }), pos: 0, thk: wl.h || 2600, grp: g, cut: false });
     }
     sp.items.forEach(function (it) {
       var o = placeOf(sp, it);
