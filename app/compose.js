@@ -917,14 +917,20 @@
   var PREV = {};
   function preview(s, l) {
     if (!l || !window.P3D || !P3D.snapshot) { return null; }
-    var key = l.id + '|' + JSON.stringify(l.items) + '|' + s.modules.map(function (m) { return m.id + ':' + m.updated; }).join(',');
+    var key = l.id + '|' + JSON.stringify(l.items) + '|' + s.modules.map(function (m) { return m.id + ':' + m.updated; }).join(',') +
+      '|' + (window.PPMaterials && PPMaterials.stamp ? PPMaterials.stamp() : 0);
     if (PREV[l.id] && PREV[l.id].key === key) { return PREV[l.id].url; }
     var keep = C, d = null;
     try { C = { site: s, lay: l, s: makeView(s, l), items: [], refreshing: true }; load0(); d = C.items.length ? shareData() : null; } catch (e) { d = null; }
     C = keep;
     var url = null;
     try { url = d && d.parts.length ? P3D.snapshot(d.parts, A.matInfo, d.movers, { places: d.places, w: 1120, h: 680 }) : null; } catch (e) { url = null; }
-    PREV[l.id] = { key: key, url: url };
+    // the board textures this picture needs that are not loaded yet (the list draws it again once they are)
+    var urls = [];
+    if (d && P3D.texReady) {
+      d.parts.forEach(function (p) { var i = A.matInfo(p.mat); if (i && i.thumb && urls.indexOf(i.thumb) < 0 && !P3D.texReady(i.thumb)) { urls.push(i.thumb); } });
+    }
+    PREV[l.id] = { key: key, url: url, wait: urls };
     return url;
   }
   // the picture without its white margins (a little air kept), so the composition fills its card
@@ -1307,9 +1313,15 @@
       if (!el) { return; }
       setTimeout(function () {
         if (!el.isConnected) { return; }
-        var url = preview(s, s.layouts[Number(el.getAttribute('data-cpic'))]);
+        var l = s.layouts[Number(el.getAttribute('data-cpic'))], url = preview(s, l);
         if (!url) { next(); return; }
+        var put = function (v) { trim(v, function (u) { if (el.isConnected) { el.innerHTML = '<img alt="" src="' + u + '">'; } }); };
         trim(url, function (u) { el.innerHTML = '<img alt="" src="' + u + '">'; next(); });
+        // the materials: once their textures are loaded, the picture again with them
+        var wait = PREV[l.id] && PREV[l.id].wait;
+        if (wait && wait.length && P3D.loadTex) {
+          P3D.loadTex(wait, function () { if (!el.isConnected) { return; } delete PREV[l.id]; var v = preview(s, l); if (v) { put(v); } });
+        }
       }, 30);
     })();
     document.getElementById('cNew').onclick = function () { A.go(compHash(s, newLay(s))); };
