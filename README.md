@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.129** — PanelPro Web: roomier composition screen  
-Download [cspartners_panel_pro_0.3.129.rbz](releases/cspartners_panel_pro_0.3.129.rbz) and install it in SketchUp:
+**Latest: 0.3.130** — PanelPro Web: the whole app fits the visible screen  
+Download [cspartners_panel_pro_0.3.130.rbz](releases/cspartners_panel_pro_0.3.130.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.130 | [cspartners_panel_pro_0.3.130.rbz](releases/cspartners_panel_pro_0.3.130.rbz) |
 | 0.3.129 | [cspartners_panel_pro_0.3.129.rbz](releases/cspartners_panel_pro_0.3.129.rbz) |
 | 0.3.128 | [cspartners_panel_pro_0.3.128.rbz](releases/cspartners_panel_pro_0.3.128.rbz) |
 | 0.3.127 | [cspartners_panel_pro_0.3.127.rbz](releases/cspartners_panel_pro_0.3.127.rbz) |

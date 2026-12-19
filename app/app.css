@@ -1624,3 +1624,24 @@ body.desk .cpick-row .cpick-plus { flex: none; }
 body.desk .cpick-tips { font-size: 12px; }
 .cview.is2d .dim-note { bottom: 62px; }
 body.desk.tab .cpanel:not(.idle) { width: 340px; }
+/* ---- the visible height (0.3.130): in a phone or tablet browser 100vh counts the browser's own bars,
+   so the bottom of the app (the avatar, Check for updates, the composition's bottom) sat off-screen */
+@supports (height: 100dvh) {
+  body.desk .dk { height: 100dvh; }
+  .dk-main { height: 100dvh; }
+  .compose { height: calc(100dvh - 48px - var(--safe-t)); }
+  body.desk .compose { height: 100%; }
+  body.ptabs-on:not(.desk) .compose { height: calc(100dvh - 48px - 55px - var(--safe-t)); }
+  .menu.pop .menu-sheet { max-height: calc(100dvh - 16px); }
+}
+/* tablet strip, a little tighter: the avatar and the update button stay in view */
+body.desk.tab .dk-side { gap: 1px; padding: 8px 5px 8px; }
+body.desk.tab .dk-brand { padding: 2px 0 8px; }
+body.desk.tab .dk-space { margin-bottom: 4px; padding: 4px; }
+body.desk.tab .dk-navs { gap: 1px; }
+body.desk.tab .dk-nav, body.desk.tab .dk-nav.sub { padding: 6px 2px 5px; gap: 2px; }
+body.desk.tab .dk-user { padding: 4px 0; }
+body.desk.tab .dk-user img, body.desk.tab .dk-user i { width: 30px; height: 30px; }
+body.desk.tab .dk-upd { padding: 2px 0 0; gap: 2px; }
+body.desk.tab .dk-updbtn { width: 36px; height: 28px; }
+body.desk.tab .dk-updbtn::before { font-size: 15px; }

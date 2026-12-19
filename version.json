@@ -1,13 +1,13 @@
 {
-  "version": "0.3.129",
+  "version": "0.3.130",
   "date": "2026-12-18",
-  "title": "PanelPro Web: roomier composition screen",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.129.rbz",
+  "title": "PanelPro Web: the whole app fits the visible screen",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.130.rbz",
   "notes": [
-    "Computer and tablet, composition: the right column only opens when a module is picked (its position, turn, mirror, remove); otherwise the drawing takes the…"
+    "In a phone or tablet browser the app was sized to the screen including the browser's own bars, so the bottom of the left strip (your picture, Check for…"
   ],
-  "title_es": "PanelPro Web: pantalla de composición más amplia",
+  "title_es": "PanelPro Web: toda la aplicación cabe en la pantalla visible",
   "notes_es": [
-    "Computadora y tableta, composición: la columna derecha solo se abre al elegir un módulo (posición, girar, espejo, quitar); si no, el dibujo ocupa todo el…"
+    "En el navegador del teléfono o la tableta la aplicación medía la pantalla contando las barras del navegador, así que la parte de abajo de la franja…"
   ]
 }
