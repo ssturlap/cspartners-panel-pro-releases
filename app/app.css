@@ -1837,3 +1837,4 @@ body.desk .spc .sp-addm { display: none; }
 .sp-corner.on { fill: var(--tape); }
 .sp-unit { margin-left: 4px; font-weight: 700; }
 .sp-warn { margin: 4px 0 8px; padding: 8px 10px; border-radius: 8px; background: #fdecea; color: #8a1c12; font-size: 13px; }
+.spc .cpick.sp-off { display: none; }

@@ -1,13 +1,15 @@
 {
-  "version": "0.3.150",
+  "version": "0.3.151",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Spaces — hatched walls",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.150.rbz",
+  "title": "PanelPro Web: Spaces — wider plan and 3D",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.151.rbz",
   "notes": [
-    "Plan: walls are drawn hatched with an outline, like cut walls on an architectural drawing, instead of solid dark. The selected wall is hatched in gold."
+    "Computer and tablet: the left column is gone from the plan and the 3D view, so the drawing uses the full width. Its hint is now in the note under the…",
+    "Tapping corners: the right panel shows from the first tap, so the drawing no longer shifts while you draw."
   ],
-  "title_es": "PanelPro Web: Espacios — paredes achuradas",
+  "title_es": "PanelPro Web: Espacios — plano y 3D más anchos",
   "notes_es": [
-    "Plano: las paredes se dibujan achuradas con contorno, como paredes cortadas en un plano de arquitectura, en vez de sólido oscuro. La pared elegida se achura…"
+    "Computadora y tableta: la columna izquierda ya no aparece en el plano ni en la vista 3D, así el dibujo usa todo el ancho. Su indicación está ahora en la…",
+    "Tocar esquinas: el panel derecho aparece desde el primer toque, así el dibujo ya no se mueve mientras dibuja."
   ]
 }

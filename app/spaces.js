@@ -192,8 +192,8 @@
     var note = document.getElementById('spNote');
     note.textContent = SP.tab === 'plan' ? (SP.sketch ? t('Drag your finger around the room in one stroke. End where you started to close it.') :
       SP.draw ? t('Tap the corners of the room: the walls snap straight. Tap the first corner to close it.') :
-      nWalls(SP.sp) ? t('Tap a wall to type its length, or a corner for its angle. Dimensions in ' + U()) : '')
-      : SP.tab === '3d' ? '' : t('Drag the modules along the wall. Dimensions in ' + U());
+      nWalls(SP.sp) ? t('Tap a wall to type its length, or a corner for its angle. Open a wall (tabs above) to place modules. Dimensions in ' + U()) : '')
+      : SP.tab === '3d' ? t('The whole room. Open a wall to place or move its modules.') : t('Drag the modules along the wall. Dimensions in ' + U());
     note.style.display = note.textContent ? 'block' : 'none';
   }
 
@@ -660,7 +660,8 @@
   // ---- the left list (modules to place) and the right panel
   function pick() {
     var box = document.getElementById('spPick'), i = curWall();
-    if (i < 0) { box.innerHTML = '<p class="meta-line sp-pickhint">' + esc(SP.tab === 'plan' ? t('Draw the walls on the plan, then open a wall (its tab above) to place modules on it.') : t('The whole room. Open a wall to place or move its modules.')) + '</p>'; return; }
+    box.classList.toggle('sp-off', i < 0);   // plan and 3D: no side list (its hint is in the note under the view)
+    if (i < 0) { box.innerHTML = ''; return; }
     var s = SP.site, codes = A.codesOf(s), on = {};
     SP.sp.items.forEach(function (it) { on[it.mid] = (on[it.mid] || 0) + 1; });
     var mods = s.modules.filter(function (m) { return !m.comp; }).sort(A.codeSort(codes));
@@ -703,6 +704,7 @@
     } else if (SP.tab === 'plan') {
       idle = true;
       if (SP.sketch || (SP.draw && !nWalls(sp))) {
+        idle = false;   // shown from the first tap, so the drawing does not shift while you draw
         h = '<div class="crow"><button type="button" class="btn small" data-act="cancel" style="flex:1">' + esc(t('Cancel')) + '</button></div>';
       } else if (nWalls(sp)) {
         idle = !misfits(sp).length && sp.closed;
