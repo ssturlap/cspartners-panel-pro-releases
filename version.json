@@ -1,15 +1,13 @@
 {
-  "version": "0.3.142",
+  "version": "0.3.143",
   "date": "2026-12-19",
-  "title": "PanelPro Web: the manual in the window; delete one render picture",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.142.rbz",
+  "title": "PanelPro Web: room around the logo (tablet)",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.143.rbz",
   "notes": [
-    "The Manual tab shows the project manual's pages in the window, under the project's tabs (no pop-up), with Print / save PDF on top.",
-    "Renders: each picture has a delete button; the render's other versions stay (its last picture removes the render). Needs the server update (cloud deploy)."
+    "Tablet strip: the logo and \"PanelPro\" have space above and below, inside the title bar's height, instead of touching its edges."
   ],
-  "title_es": "PanelPro Web: el manual en la ventana; eliminar una imagen de render",
+  "title_es": "PanelPro Web: espacio alrededor del logo (tableta)",
   "notes_es": [
-    "La pestaña Manual muestra las páginas del manual del proyecto en la ventana, bajo las pestañas del proyecto (sin ventana emergente), con Imprimir / guardar…",
-    "Renders: cada imagen tiene un botón para eliminarla; las otras versiones del render se quedan (su última imagen elimina el render). Requiere la…"
+    "Franja de la tableta: el logo y \"PanelPro\" tienen espacio arriba y abajo, dentro de la altura de la barra de título, en lugar de tocar sus bordes."
   ]
 }

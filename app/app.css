@@ -1773,3 +1773,9 @@ body.desk .dk-body > .manpage { flex: 1 1 auto; min-height: 0; height: auto; }
   display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
 .gal-del .mi { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .gal-pic.busy { opacity: .45; pointer-events: none; }
+/* tablet strip (0.3.143): air around the logo inside the title bar's height */
+body.desk.tab .dk-brand { padding: 10px 0 9px; gap: 5px; overflow: hidden; }
+body.desk.tab .dk-mark { height: 26px; gap: 4px; }
+body.desk.tab .dk-mark i { width: 8px; height: 26px; }
+body.desk.tab .dk-mark i:nth-child(2) { height: 15px; }
+body.desk.tab .dk-app { font-size: 10.5px; }
