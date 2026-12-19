@@ -346,6 +346,35 @@
       return { label: '⧉ ' + l.name + ' (' + t('composition') + ')', icon: 'layout', run: function () { addItem(null, l.id); } };
     })));
   }
+  // touch screens: the window's number boxes use the app's own keypad, not the system keyboard
+  function touchPad() { try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } }
+  function keypad(wrap, onOk) {
+    var nums = [].slice.call(wrap.querySelectorAll('input[inputmode="decimal"]'));
+    if (!touchPad() || !nums.length) { return false; }
+    var cur = nums[0], fresh = true;
+    var pick = function (inp) { nums.forEach(function (x) { x.classList.toggle('sp-kfocus', x === inp); }); cur = inp; fresh = true; };
+    nums.forEach(function (inp) {
+      inp.readOnly = true; inp.setAttribute('inputmode', 'none');
+      inp.addEventListener('click', function (e) { e.preventDefault(); pick(inp); });
+    });
+    var pad = document.createElement('div');
+    pad.className = 'sp-kpad';
+    pad.innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫'].map(function (k) {
+      return '<button type="button" data-kk="' + k + '"' + (k === '⌫' ? ' aria-label="' + esc(t('Delete')) + '"' : '') + '>' + k + '</button>';
+    }).join('');
+    var foot = wrap.querySelector('.sp-mfoot');
+    foot.parentNode.insertBefore(pad, foot);
+    pad.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-kk]'); if (!b || !cur) { return; }
+      var k = b.getAttribute('data-kk'), v = fresh ? '' : cur.value;
+      fresh = false;
+      if (k === '⌫') { v = v.slice(0, -1); } else if (k === '.') { if (v.indexOf('.') < 0) { v = (v || '0') + '.'; } } else { v = (v === '0' ? '' : v) + k; }
+      cur.value = v;
+      cur.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    pick(nums[0]);
+    return true;
+  }
   // a module's place on its wall, typed
   function posModal(it) {
     var old = document.querySelector('.sp-mwrap'); if (old) { old.remove(); }
@@ -358,6 +387,7 @@
       '<div class="sp-mfoot"><span class="grow"></span><button type="button" class="btn small" data-m="cancel">' + esc(t('Cancel')) + '</button>' +
       '<button type="button" class="btn small primary" data-m="ok">' + esc(t('Set')) + '</button></div></div>';
     document.body.appendChild(wrap);
+    var kp = keypad(wrap);
     var ok = function () {
       var x = num(wrap.querySelector('[data-mf="x"]').value), z = num(wrap.querySelector('[data-mf="z"]').value);
       if (x != null) { it.x = Math.max(0, x); }
@@ -370,7 +400,7 @@
       if (b.getAttribute('data-m') === 'ok') { ok(); } else { wrap.remove(); }
     });
     wrap.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ok(); } else if (e.key === 'Escape') { wrap.remove(); } });
-    setTimeout(function () { try { var f = wrap.querySelector('input'); f.focus(); f.select(); } catch (x) { /* ignore */ } }, 50);
+    if (!kp) { setTimeout(function () { try { var f = wrap.querySelector('input'); f.focus(); f.select(); } catch (x) { /* ignore */ } }, 50); }
   }
   // a wall's settings in one window: its sizes and the way in to place modules
   function wallModal(i) {
@@ -391,6 +421,7 @@
       '<span class="grow"></span><button type="button" class="btn small" data-m="cancel">' + esc(t('Cancel')) + '</button>' +
       '<button type="button" class="btn small primary" data-m="ok">' + esc(t('Set')) + '</button></div></div>';
     document.body.appendChild(wrap);
+    var kp = keypad(wrap);
     var get = function (k) { return wrap.querySelector('[data-mf="' + k + '"]'); };
     var close = function () { wrap.remove(); SP.sel = null; drawPlan(); };
     var apply = function () {
@@ -415,7 +446,7 @@
       if (e.key === 'Enter') { e.preventDefault(); apply(); wrap.remove(); SP.sel = null; done(); }
       else if (e.key === 'Escape') { close(); }
     });
-    setTimeout(function () { try { get('len').focus(); get('len').select(); } catch (x) { /* ignore */ } }, 50);
+    if (!kp) { setTimeout(function () { try { get('len').focus(); get('len').select(); } catch (x) { /* ignore */ } }, 50); }
   }
 
   // ---- the plan: draw the walls

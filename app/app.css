@@ -1904,3 +1904,10 @@ body:not(.desk) .spc .view-tools { top: 96px; }
   .spc .sp-acts .sp-short { display: inline; }
 }
 body:not(.desk) .spc .view-tools { top: auto; bottom: 64px; left: 8px; right: auto; }
+/* the app's own keypad in the Spaces windows (touch screens) */
+.sp-kpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.sp-kpad button { height: 46px; border: 1px solid var(--line); border-radius: 10px; background: #f4f6f7; font: inherit; font-size: 21px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.sp-kpad button:active { background: #fdf3cf; border-color: #d9a900; }
+.sp-modal input.sp-kfocus { border: 2px solid #1d2a30; background: #fffdf3; box-shadow: 0 0 0 3px rgba(243,198,35,.45); }
+.sp-modal input[readonly] { caret-color: transparent; cursor: pointer; }
+.sp-modal .meta-line { margin: 0; }

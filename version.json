@@ -1,13 +1,13 @@
 {
-  "version": "0.3.160",
+  "version": "0.3.161",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Spaces — 3D walls joined at the corners",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.160.rbz",
+  "title": "PanelPro Web: Spaces — the app's own number pad",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.161.rbz",
   "notes": [
-    "3D (in the app and in shared links): the walls meet at the corners like in the plan, instead of leaving the outside of each corner open."
+    "Phones and tablets: the wall window and the Position window use PanelPro's own number pad instead of the system keyboard. Tap a box (length, height,…"
   ],
-  "title_es": "PanelPro Web: Espacios — paredes 3D unidas en las esquinas",
+  "title_es": "PanelPro Web: Espacios — el teclado numérico propio de la app",
   "notes_es": [
-    "3D (en la app y en los enlaces compartidos): las paredes se unen en las esquinas como en el plano, en vez de dejar abierta la parte de afuera de cada esquina."
+    "Teléfonos y tabletas: la ventana de la pared y la de Posición usan el teclado numérico propio de PanelPro en vez del teclado del sistema. Toque una casilla…"
   ]
 }
