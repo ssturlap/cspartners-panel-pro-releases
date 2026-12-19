@@ -1,13 +1,13 @@
 {
-  "version": "0.3.135",
+  "version": "0.3.136",
   "date": "2026-12-19",
-  "title": "PanelPro Web: more room for the module settings",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.135.rbz",
+  "title": "PanelPro Web: name in the title bar, project tabs on a band, a bigger logo",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.136.rbz",
   "notes": [
-    "Computer and tablet, module editor: Checks and Pieces & hardware moved out of the settings column to the foot of the preview, as two small cards that open…"
+    "Computer and tablet, module editor: the module's name is typed in the title bar; the second name over the settings is gone. The project tabs (Modules,…"
   ],
-  "title_es": "PanelPro Web: más espacio para los ajustes del módulo",
+  "title_es": "PanelPro Web: nombre en la barra de título, pestañas del proyecto en una banda, logo más grande",
   "notes_es": [
-    "Computadora y tableta, editor de módulos: Comprobaciones y Piezas y herrajes salieron de la columna de ajustes y pasaron al pie de la vista previa, como dos…"
+    "Computadora y tableta, editor de módulos: el nombre del módulo se escribe en la barra de título; se quitó el segundo nombre encima de los ajustes. Las…"
   ]
 }

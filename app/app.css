@@ -1686,3 +1686,22 @@ body.desk .ed2 .view3d .vchk .ed-fold[open] { flex: none; max-height: 34vh; over
 body.desk .ed2 .view3d .vchk .ed-fold[open] summary { padding-left: 0; padding-right: 0; position: sticky; top: 0; background: rgba(255,255,255,.98); }
 body.desk .ed2 .ed-nav { padding-top: 4px; padding-bottom: 8px; gap: 4px; }
 body.desk .ed2 .ed-nav .ed-name { font-size: 14px; padding: 3px 8px; margin: 0; }
+/* 0.3.136: the module's name is typed in the white title bar (computer and tablet) */
+body.desk .top .top-name { color: var(--ink); font-size: 17px; max-width: 520px; margin: 0 4px; }
+body.desk .top .top-name:hover { border-color: var(--line); }
+body.desk .top .top-name:focus { border-color: var(--ink); background: #fff; }
+body.desk .ed2 .ed-nav { padding-top: 0; }
+/* tablet strip (0.3.136): the logo a little bigger, set apart from the menu by a gap and a thin line */
+body.desk.tab .dk-brand { padding: 8px 0 14px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.12); }
+body.desk.tab .dk-mark { height: 28px; gap: 4px; }
+body.desk.tab .dk-mark i { width: 9px; height: 28px; border-radius: 2px; }
+body.desk.tab .dk-mark i:nth-child(2) { height: 17px; }
+/* project tabs (0.3.136): a band of their own, so they read as a menu; the open one is a white tab */
+.ptabs { background: #e9eef0; border-top: 1px solid var(--line); }
+.ptab.on { background: #fff; }
+body.desk .ptabs { padding: 4px 12px 0; gap: 4px; }
+body.desk .ptab { border-radius: 10px 10px 0 0; }
+body.desk .ptab:hover { background: rgba(255,255,255,.6); }
+body.desk .ptab.on { background: #fff; }
+body.desk .ptabs { background: #e9eef0; }
+body.desk .top #moreBtn { margin-left: auto; }

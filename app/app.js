@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.135';
-  var BUILD = '14633a98f9';
+  var VERSION = '0.3.136';
+  var BUILD = '4e7ebe5d5d';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -2020,7 +2020,8 @@
     show(
       '<header class="top"><button type="button" class="icon-btn" id="back" aria-label="' + esc(t('Back')) + '">‹</button>' +
       // phone: the name is typed in the top bar, with the size chips beside it (no second title row)
-      (desk() ? '<h1>' + esc(title) + '</h1>'
+      // computer and tablet (0.3.136): the name is typed in the title bar too — no second title over the settings
+      (desk() ? '<input class="top-name" id="topName" value="' + esc(p.name || title) + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '" title="' + esc(t('Module name')) + '">'
               : '<input class="top-name" id="topName" value="' + esc(p.name || title) + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '">' +
                 '<div class="dimchips intop" data-dimhost="1"></div>') +
       '<button type="button" class="icon-btn" id="moreBtn" aria-label="' + esc(t('More')) + '">⋯</button></header>' +
@@ -2749,7 +2750,7 @@
     var pcName = function (x) { return x.title || t('General'); };
     if (desk()) {
       // computer, the phone's order laid out wide: who (desk / pedestal), the section, the part
-      html += '<div class="ed-nav"><input class="ed-name" data-text="name" value="' + esc(E.params.name || '') + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '">' + (E.params.desk ? '<div class="ed-units">' + unitBtns('ed-unit').join('') + '</div>' : '') +
+      html += '<div class="ed-nav">' + (E.params.desk ? '<div class="ed-units">' + unitBtns('ed-unit').join('') + '</div>' : '') +
         // the main sections: tabs with an icon, underlined (0.3.133); their parts fold open below, one at a time
         (tabs.length < 2 ? '' : '<div class="ed-secs ed-stabs">' + tabs.map(function (x) {
           return '<button type="button" data-tab="' + x[0] + '" aria-pressed="' + (x[0] === tab[0]) + '" title="' + esc(secSummary(x[0], p)) + '">' +
