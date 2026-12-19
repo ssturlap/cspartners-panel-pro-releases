@@ -12,7 +12,7 @@
     'Prepared for': 'Preparado para', 'Language': 'Idioma', 'Dimensions in mm': 'Medidas en mm', 'Dimensions in cm': 'Medidas en cm', 'Doors': 'Puertas', 'Drawers': 'Gavetas', 'Zoom in': 'Acercar', 'Zoom out': 'Alejar', 'Zoom +': 'Acercar', 'Zoom −': 'Alejar', 'Reset': 'Reiniciar', 'Details': 'Detalles',
     'Open the doors': 'Abrir las puertas', 'Close the doors': 'Cerrar las puertas', 'Open the drawers': 'Abrir las gavetas', 'Close the drawers': 'Cerrar las gavetas',
     'Show the sizes': 'Mostrar las medidas', 'Hide the sizes': 'Ocultar las medidas', 'Look from the front': 'Ver de frente', 'Back to the starting view': 'Volver a la vista inicial',
-    'Sizes, materials and pictures': 'Medidas, materiales e imágenes', 'Made with': 'Hecho con', 'Melamine': 'Melamina', 'Plywood': 'Contrachapado', '3D view': 'Vista 3D', 'Composition': 'Composición', 'Module': 'Módulo'
+    'Sizes, materials and pictures': 'Medidas, materiales e imágenes', 'Made with': 'Hecho con', 'Melamine': 'Melamina', 'Plywood': 'Contrachapado', '3D view': 'Vista 3D', 'Composition': 'Composición', 'Module': 'Módulo', '2D': '2D', '3D': '3D', 'Front drawing (2D)': 'Dibujo de frente (2D)', 'Back to the 3D view': 'Volver a la vista 3D'
   };
   function t(s) { return ES && TX[s] ? TX[s] : s; }
   window.I18N = { t: t };   // the 3D view's own labels ("Dimensions in mm")
@@ -27,6 +27,7 @@
     zin: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/>',
     zout: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/>',
     iso: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+    v2d: '<rect x="3.5" y="5" width="17" height="14" rx="1"/><path d="M3.5 12h17M12 5v14"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'
   };
   var q = new URLSearchParams(location.search), sid = q.get('s') || '', want = q.get('v');
@@ -35,7 +36,7 @@
   document.documentElement.lang = ES ? 'es' : 'en';
   function fail(msg) { $('vMsg').innerHTML = '<b>' + esc(t(msg)) + '</b>'; $('vMsg').hidden = false; }
 
-  var D = null, ready = false, units = { k: 1, name: 'mm' };
+  var D = null, ready = false, mode = '3d', dims2 = true, units = { k: 1, name: 'mm' };
   function fmt(v) { return String(Math.round(v / units.k * 10) / 10) + ' ' + units.name; }
   function load(v) {
     $('vMsg').hidden = false;
@@ -90,6 +91,7 @@
     langBtns();
     header(d);
     tools(m);
+    if (mode === '2d') { draw2d(m); }
     side(d, m);
     if (window.P3D && window.P3D.dimsOn && window.P3D.dimsOn()) { window.P3D.setDimUnits(units.k, units.name); }
   }
@@ -113,17 +115,105 @@
       P3D.setHeights(m.rows || []);
       P3D.update(m.parts || [], matFn(m), m.movers || [], m.places || null);
       $('vMsg').hidden = true;
+      if (mode === '2d') { draw2d(m); }
       tools(m);
       // frame it once the page has its final layout
       requestAnimationFrame(function () { P3D.resize(); P3D.reset('iso'); });
     });
   }
   // the view buttons: icon + one word; the full meaning on hover / for screen readers
+  // ---- the 2D view: the front drawing, every board as it is seen from the front (doors closed)
+  function n1(v) { return Math.round(v * 10) / 10; }
+  // a board's box in its module's own axes: [[x0, y0, z0], [x1, y1, z1]]
+  function partBox(p) {
+    if (p.shape === 'cyl') {
+      var c = p.center, r = p.r || 0, L = p.len || 0;
+      if (p.axis === 'z') { return [[c[0] - r, c[1] - r, c[2]], [c[0] + r, c[1] + r, c[2] + L]]; }
+      if (p.axis === 'x') { return [[c[0], c[1] - r, c[2] - r], [c[0] + L, c[1] + r, c[2] + r]]; }
+      return [[c[0] - r, c[1], c[2] - r], [c[0] + r, c[1] + L, c[2] + r]];
+    }
+    if (!p.pts) { return null; }
+    var us = p.pts.map(function (q) { return q[0]; }), vs = p.pts.map(function (q) { return q[1]; });
+    var u0 = Math.min.apply(0, us), u1 = Math.max.apply(0, us), v0 = Math.min.apply(0, vs), v1 = Math.max.apply(0, vs), a = p.pos, b = p.pos + p.thk;
+    if (p.axis === 'y') { return [[u0, a, v0], [u1, b, v1]]; }
+    if (p.axis === 'x') { return [[a, u0, v0], [b, u1, v1]]; }
+    return [[u0, v0, a], [u1, v1, b]];
+  }
+  // each board seen from the front, in the room: its outline (x, z) and how far back it starts
+  function frontOf(p, places) {
+    var R = window.PPReports, q = p.grp && places ? places[p.grp] : null;
+    var g = null;
+    try { g = R.frontPoly(p); } catch (e) { g = null; }
+    var bx = partBox(p);
+    if (!g || !bx) { return null; }
+    var px = q ? q.x || 0 : 0, py = q ? q.y || 0 : 0, pz = q ? q.z || 0 : 0, a = (q ? q.rz || 0 : 0) * Math.PI / 180;
+    var cs = Math.cos(a), sn = Math.sin(a);
+    var ys = [], xs = [];
+    [[bx[0][0], bx[0][1]], [bx[1][0], bx[0][1]], [bx[0][0], bx[1][1]], [bx[1][0], bx[1][1]]].forEach(function (c) {
+      xs.push(cs * c[0] - sn * c[1] + px); ys.push(sn * c[0] + cs * c[1] + py);
+    });
+    var near = Math.min.apply(0, ys);
+    if (Math.abs(sn) < 1e-6) {                        // facing front or back: the true outline
+      return { near: near, pts: g.map(function (k) { return [cs * k[0] + px, k[1] + pz]; }) };
+    }
+    var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), z0 = bx[0][2] + pz, z1 = bx[1][2] + pz;   // turned: its box
+    return { near: near, pts: [[x0, z0], [x1, z0], [x1, z1], [x0, z1]] };
+  }
+  function draw2d(m) {
+    var R = window.PPReports, box = $('v2d');
+    if (!R || !box) { return; }
+    var mats = m.mats || {}, RO = R.ORDER, polys = [], x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+    (m.parts || []).map(function (p) { return { p: p, f: frontOf(p, m.places) }; }).filter(function (o) { return o.f; }).sort(function (a, b) {
+      return (b.f.near - a.f.near) || (RO.indexOf(a.p.role) - RO.indexOf(b.p.role));
+    }).forEach(function (o) {
+      var p = o.p, g = o.f.pts;
+      g.forEach(function (q) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); z0 = Math.min(z0, q[1]); z1 = Math.max(z1, q[1]); });
+      var mi = mats[p.mat] || {}, fill = p.role === 'hardware' ? '#9aa4a8' : (mi.avg || mi.color || '#ece7db');
+      polys.push('<polygon points="' + g.map(function (q) { return n1(q[0]) + ',' + n1(-q[1]); }).join(' ') + '" fill="' + fill + '"' + (mi.alpha != null && mi.alpha < 1 ? ' fill-opacity="' + mi.alpha + '"' : '') + '/>');
+    });
+    if (x0 > x1) { box.innerHTML = ''; return; }
+    var W = x1 - x0, H = z1 - z0, fs = Math.max(W, H) / 38, out = '';
+    if (dims2) {
+      var dl = function (ax, ay, bx, by, txt, tx, ty, rot) {
+        return '<line x1="' + n1(ax) + '" y1="' + n1(ay) + '" x2="' + n1(bx) + '" y2="' + n1(by) + '"/>' +
+          '<line x1="' + n1(ax - (ay === by ? 0 : fs * .4)) + '" y1="' + n1(ay - (ay === by ? fs * .4 : 0)) + '" x2="' + n1(ax + (ay === by ? 0 : fs * .4)) + '" y2="' + n1(ay + (ay === by ? fs * .4 : 0)) + '"/>' +
+          '<line x1="' + n1(bx - (ay === by ? 0 : fs * .4)) + '" y1="' + n1(by - (ay === by ? fs * .4 : 0)) + '" x2="' + n1(bx + (ay === by ? 0 : fs * .4)) + '" y2="' + n1(by + (ay === by ? fs * .4 : 0)) + '"/>' +
+          '<text x="' + n1(tx) + '" y="' + n1(ty) + '" font-size="' + n1(fs) + '"' + (rot ? ' transform="rotate(-90 ' + n1(tx) + ' ' + n1(ty) + ')"' : '') + '>' + esc(fmt(txt)) + '</text>';
+      };
+      out = '<g class="d2dim">' + dl(x0, -z0 + fs * 1.6, x1, -z0 + fs * 1.6, W, (x0 + x1) / 2, -z0 + fs * 1.6 + fs * 1.25) +
+        dl(x0 - fs * 1.6, -z1, x0 - fs * 1.6, -z0, H, x0 - fs * 1.6 - fs * .5, (-z1 - z0) / 2, true) + '</g>';
+    }
+    var pad = fs * 4;
+    box.innerHTML = '<svg viewBox="' + [x0 - pad, -z1 - pad * .6, W + pad * 1.6, H + pad * 1.6].map(n1).join(' ') + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+      '<g class="d2pt">' + polys.join('') + '</g>' + out + '</svg>';
+  }
+  function setMode(m, md) {
+    mode = md;
+    $('v2d').hidden = md !== '2d';
+    if (md === '2d') { draw2d(m); } else if (window.P3D) { window.P3D.resize(); }
+    tools(m);
+  }
+
   function tools(m) {
     var P3D = window.P3D, n = { door: 0, drawer: 0 };
+    if (mode === '2d') {
+      var b2 = btn('to3d', 'iso', t('3D'), t('Back to the 3D view')) + btn('sizes', 'sizes', t('Sizes'), dims2 ? t('Hide the sizes') : t('Show the sizes'), dims2) +
+        btn('info', 'info', t('Details'), t('Sizes, materials and pictures'), null, 'info');
+      var bx = $('vTools');
+      bx.innerHTML = b2;
+      bx.querySelectorAll('.tool').forEach(function (b) {
+        b.onclick = function () {
+          var a = b.getAttribute('data-a');
+          if (a === 'to3d') { setMode(m, '3d'); }
+          else if (a === 'sizes') { dims2 = !dims2; draw2d(m); tools(m); }
+          else if (a === 'info') { fillSheet(); $('vSheet').hidden = false; }
+        };
+      });
+      return;
+    }
     (m.movers || []).forEach(function (x) { n[x.kind] = (n[x.kind] || 0) + 1; });
     var dOpen = P3D.isOpen('door'), wOpen = P3D.isOpen('drawer'), dims = P3D.dimsOn();
-    var h = '';
+    var h = btn('to2d', 'v2d', t('2D'), t('Front drawing (2D)'));
     if (n.door) { h += btn('door', 'door', t('Doors'), dOpen ? t('Close the doors') : t('Open the doors'), dOpen); }
     if (n.drawer) { h += btn('drawer', 'drawer', t('Drawers'), wOpen ? t('Close the drawers') : t('Open the drawers'), wOpen); }
     h += btn('sizes', 'sizes', t('Sizes'), dims ? t('Hide the sizes') : t('Show the sizes'), dims) +
@@ -135,7 +225,8 @@
     box.querySelectorAll('.tool').forEach(function (b) {
       b.onclick = function () {
         var a = b.getAttribute('data-a');
-        if (a === 'door' || a === 'drawer') { P3D.toggle(a); setTimeout(function () { tools(m); }, 30); }
+        if (a === 'to2d') { setMode(m, '2d'); }
+        else if (a === 'door' || a === 'drawer') { P3D.toggle(a); setTimeout(function () { tools(m); }, 30); }
         else if (a === 'sizes') { P3D.setDims(!P3D.dimsOn()); P3D.zoomExtents(); tools(m); }
         else if (a === 'zin') { P3D.zoomBy(0.8); }
         else if (a === 'zout') { P3D.zoomBy(1.25); }

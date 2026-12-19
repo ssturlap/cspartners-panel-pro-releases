@@ -1,15 +1,13 @@
 {
-  "version": "0.3.123",
+  "version": "0.3.124",
   "date": "2026-12-18",
-  "title": "PanelPro Web: compositions use the module's own count; 3D is view only",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.123.rbz",
+  "title": "Share link: 2D front drawing",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.124.rbz",
   "notes": [
-    "How many is now the total of the module: copies placed in compositions use those units first, and a composition only adds to the total when it holds more…",
-    "Composition, 3D view: for looking and opening doors and drawers only. Modules are added, moved and edited in 2D (the module list and the right-click menu…"
+    "The shared view page has a 2D button: the module or composition drawn from the front (doors closed, in its material colours) with its overall width and…"
   ],
-  "title_es": "PanelPro Web: las composiciones usan la cantidad del módulo; el 3D es solo para ver",
+  "title_es": "Enlace compartido: dibujo de frente en 2D",
   "notes_es": [
-    "Cantidad es ahora el total del módulo: las copias colocadas en composiciones usan primero esas unidades, y una composición solo suma al total cuando tiene…",
-    "Composición, vista 3D: solo para ver y abrir puertas y gavetas. Los módulos se agregan, mueven y editan en 2D (la lista de módulos y el menú de clic derecho…"
+    "La página de la vista compartida tiene un botón 2D: el módulo o la composición dibujado de frente (puertas cerradas, en los colores de su material) con su…"
   ]
 }
