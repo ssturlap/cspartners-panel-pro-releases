@@ -1,13 +1,13 @@
 {
-  "version": "0.3.130",
+  "version": "0.3.131",
   "date": "2026-12-18",
-  "title": "PanelPro Web: the whole app fits the visible screen",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.130.rbz",
+  "title": "Manual: loose panels on one simple page",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.131.rbz",
   "notes": [
-    "In a phone or tablet browser the app was sized to the screen including the browser's own bars, so the bottom of the left strip (your picture, Check for…"
+    "A loose panel's page in the manual (plugin and PanelPro Web) no longer shows six views and door / drawer / hinge counts: it shows its length, width,…"
   ],
-  "title_es": "PanelPro Web: toda la aplicación cabe en la pantalla visible",
+  "title_es": "Manual: paneles sueltos en una página simple",
   "notes_es": [
-    "En el navegador del teléfono o la tableta la aplicación medía la pantalla contando las barras del navegador, así que la parte de abajo de la franja…"
+    "La página de un panel suelto en el manual (plugin y PanelPro Web) ya no muestra seis vistas ni conteos de puertas, gavetas y bisagras: muestra su largo,…"
   ]
 }

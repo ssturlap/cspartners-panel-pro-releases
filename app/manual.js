@@ -460,6 +460,26 @@
           h += '</div><p class="warn">' + esc(m.error) + '</p>' + foot() + '</section>';
           return;
         }
+        // a loose panel (0.3.131): its face with its two sizes, and its thickness — nothing opens, no other views
+        if (m.panel) {
+          var pa = (m.parts || []).filter(function (p) { return !p.deco; }), bmn = [1e9, 1e9, 1e9], bmx = [-1e9, -1e9, -1e9];
+          pa.forEach(function (p) { var b = box(p); for (var k = 0; k < 3; k++) { bmn[k] = Math.min(bmn[k], b.mn[k]); bmx[k] = Math.max(bmx[k], b.mx[k]); } });
+          var sz = [0, 1, 2].map(function (k) { return Math.max(0, bmx[k] - bmn[k]); });
+          var srt = sz.slice().sort(function (a, b) { return b - a; });
+          // the view that looks at its face: the largest of front (x·z), top (x·y), left (y·z)
+          var face = [['front', sz[0] * sz[2]], ['top', sz[0] * sz[1]], ['left', sz[1] * sz[2]]].sort(function (a, b) { return b[1] - a[1]; })[0][0];
+          h += '<div class="facts">' +
+            '<span>' + t('Length') + '</span><b>' + ctx.show(srt[0]) + u + '</b>' +
+            '<span>' + t('Width') + '</span><b>' + ctx.show(srt[1]) + u + '</b>' +
+            '<span>' + t('Thickness') + '</span><b>' + ctx.show(srt[2]) + u + '</b>' +
+            '<span>' + t('Material') + '</span><b>' + esc(m.mat_carcass || '') + '</b></div></div>';
+          var pclosed = window.P3D && window.P3D.snapshot ? window.P3D.snapshot(pa, ctx.mats, [], { open: false, w: 900, h: 640 }) : null;
+          h += '<div class="three"><div class="v"><h3>' + t('Cut size') + ' · ' + ctx.show(srt[0]) + ' × ' + ctx.show(srt[1]) + ' × ' + ctx.show(srt[2]) + u + '</h3>' + viewSVG(pa, face, ctx, { height: m.height }) + '</div>' +
+            '<div class="v"><h3>' + t('3D') + '</h3>' + (pclosed ? '<img src="' + pclosed + '">' : '') + '</div></div>';
+          if ((m.warnings || []).length) { h += '<div class="warn">⚠ ' + m.warnings.map(esc).join(' · ') + '</div>'; }
+          h += foot() + '</section>';
+          return;
+        }
         var c = m.counts || {}, sl = Object.keys(c.slides || {}).map(function (nl) { return c.slides[nl] + ' × ' + ctx.show(+nl) + u; });
         h += '<div class="facts">' +
           '<span>' + t('Doors') + '</span><b>' + (c.doors || 0) + '</b>' +
