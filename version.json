@@ -1,13 +1,13 @@
 {
-  "version": "0.3.127",
+  "version": "0.3.128",
   "date": "2026-12-18",
-  "title": "Share link: back to the app",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.127.rbz",
+  "title": "PanelPro Web: \"Suggest changes to the app\" in the account menu",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.128.rbz",
   "notes": [
-    "A share link opened on a phone or tablet where PanelPro is installed opens inside the app; the page now has a \"‹ PanelPro\" button that goes back to where…"
+    "The floating pin button is gone. Marking things on the screen and noting what should change now starts from the account menu: tap your picture (computer and…"
   ],
-  "title_es": "Enlace compartido: volver a la aplicación",
+  "title_es": "PanelPro Web: \"Sugerir cambios a la app\" en el menú de la cuenta",
   "notes_es": [
-    "Un enlace compartido abierto en un teléfono o tableta con PanelPro instalado se abre dentro de la aplicación; ahora la página tiene un botón \"‹ PanelPro\"…"
+    "Se quitó el botón flotante del pin. Marcar cosas en la pantalla y anotar qué cambiar ahora empieza desde el menú de la cuenta: toque su foto (computadora y…"
   ]
 }

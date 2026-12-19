@@ -327,22 +327,16 @@
   function toastMsg(m) { if (window.PPApp && window.PPApp.toast) { window.PPApp.toast(m); } }
   function count() { if (btn) { btn.querySelector('b').textContent = load().length || ''; } }
 
-  // ------------------------------------------------------------------ the button
-  function ensure() {
-    var ok = allowed();
-    if (ok && !btn) {
-      btn = document.createElement('button'); btn.id = 'mkBtn'; btn.type = 'button'; btn.title = t('Mark & note');
-      btn.innerHTML = '📍<b></b>';
-      btn.onclick = function (e) {
-        e.stopPropagation();
-        if (on) { setOn(false); return; }
-        if (load().length) { listSheet(); } else { setOn(true); }
-      };
-      document.body.appendChild(btn); count(); pins();
-    } else if (!ok && btn) { btn.remove(); btn = null; setOn(false); pins(); }
+  // ------------------------------------------------------------------ the start (0.3.128)
+  // No floating button any more: it starts from the account menu (the avatar), "Suggest changes to
+  // the app". With notes waiting, it opens them (send / mark more); without, it starts marking.
+  function start() {
+    if (!allowed()) { return; }
+    if (on) { setOn(false); return; }
+    if (load().length) { listSheet(); } else { setOn(true); }
   }
-  // the account signs in a little after start: look again for a while
-  var tries = 0;
-  (function poll() { ensure(); if (tries++ < 60) { setTimeout(poll, 2000); } })();
-  window.PPMarks = { send: send, list: load, open: listSheet };
+  // the account signs in a little after start: look again for a while (the saved pins show then)
+  var tries = 0, shown = false;
+  (function poll() { if (!shown && allowed()) { shown = true; pins(); } if (!shown && tries++ < 60) { setTimeout(poll, 2000); } })();
+  window.PPMarks = { send: send, list: load, open: listSheet, allowed: allowed, start: start, count: function () { return load().length; } };
 })();

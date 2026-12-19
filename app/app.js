@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.127';
-  var BUILD = '9c4f9bdbd1';
+  var VERSION = '0.3.128';
+  var BUILD = '72d7cb8f7c';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -63,7 +63,7 @@
     'Sheets (estimate incl. 15% waste)': 'Tableros (estimado con 15% de desperdicio)', 'Toe kick bars (4 m)': 'Barras de zócalo (4 m)',
     'bars': 'barras', 'bar': 'barra', 'pieces': 'piezas', 'Saved': 'Guardado', 'Added to the site': 'Agregado a la obra',
     'Deleted': 'Eliminado', 'Delete this site and its modules?': '¿Eliminar esta obra y sus módulos?',
-    'In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.': 'En 3D: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo. Arrastre el espacio vacío para girar la vista.', 'in compositions': 'en composiciones', 'Compose|tab': 'Compos.', 'Cut|tab': 'Corte', 'Plan|tab': 'Plan', 'Manual|tab': 'Manual', '3D is for viewing: tap a door or drawer to open it. Switch to 2D to add, move or edit modules.': 'El 3D es solo para ver: toque una puerta o gaveta para abrirla. Cambie a 2D para agregar, mover o editar módulos.', 'Switch to 2D': 'Cambiar a 2D', 'Switch to 2D to add modules.': 'Cambie a 2D para agregar módulos.', 'Right-click a module for Edit, Duplicate, Mirror, Make independent. Ctrl+Z undoes.': 'Clic derecho en un módulo: Editar, Duplicar, Espejo, Independizar. Ctrl+Z deshace.', 'not in a composition': 'sueltos', 'not in a composition|one': 'suelto', 'Remove a copy from the composition first.': 'Primero quite una copia de la composición.', 'This module is used in several places': 'Este módulo se usa en varios lugares', 'stand-alone': 'independiente', 'Your changes can go to every copy, or only to this one.': 'Sus cambios pueden ir a todas las copias o solo a esta.', 'Change all copies': 'Cambiar todas las copias', 'Every composition updates': 'Se actualizan todas las composiciones', 'Only this copy': 'Solo esta copia', 'It becomes a new module': 'Pasa a ser un módulo nuevo', 'Save as a new module': 'Guardar como módulo nuevo', 'The copies keep the module as it was': 'Las copias conservan el módulo como estaba',
+    'In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.': 'En 3D: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo. Arrastre el espacio vacío para girar la vista.', 'in compositions': 'en composiciones', 'Suggest changes to the app': 'Sugerir cambios a la app', 'note': 'nota', 'notes': 'notas', 'My account': 'Mi cuenta', 'Compose|tab': 'Compos.', 'Cut|tab': 'Corte', 'Plan|tab': 'Plan', 'Manual|tab': 'Manual', '3D is for viewing: tap a door or drawer to open it. Switch to 2D to add, move or edit modules.': 'El 3D es solo para ver: toque una puerta o gaveta para abrirla. Cambie a 2D para agregar, mover o editar módulos.', 'Switch to 2D': 'Cambiar a 2D', 'Switch to 2D to add modules.': 'Cambie a 2D para agregar módulos.', 'Right-click a module for Edit, Duplicate, Mirror, Make independent. Ctrl+Z undoes.': 'Clic derecho en un módulo: Editar, Duplicar, Espejo, Independizar. Ctrl+Z deshace.', 'not in a composition': 'sueltos', 'not in a composition|one': 'suelto', 'Remove a copy from the composition first.': 'Primero quite una copia de la composición.', 'This module is used in several places': 'Este módulo se usa en varios lugares', 'stand-alone': 'independiente', 'Your changes can go to every copy, or only to this one.': 'Sus cambios pueden ir a todas las copias o solo a esta.', 'Change all copies': 'Cambiar todas las copias', 'Every composition updates': 'Se actualizan todas las composiciones', 'Only this copy': 'Solo esta copia', 'It becomes a new module': 'Pasa a ser un módulo nuevo', 'Save as a new module': 'Guardar como módulo nuevo', 'The copies keep the module as it was': 'Las copias conservan el módulo como estaba',
     'Compositions': 'Composiciones', 'New composition': 'Nueva composición', 'module placed': 'módulo colocado', 'modules placed': 'módulos colocados', 'Start your first composition': 'Empiece su primera composición', 'Place the modules that go together (a kitchen wall, a closet…). Modules you do not place stay stand-alone; the same module can be placed many times.': 'Coloque los módulos que van juntos (una pared de cocina, un clóset…). Los módulos que no coloque quedan independientes; el mismo módulo se puede colocar muchas veces.', 'Rename': 'Renombrar', 'Delete this composition?': '¿Eliminar esta composición?', 'Its modules stay in the project.': 'Sus módulos siguen en el proyecto.', 'Name of the composition': 'Nombre de la composición', 'Rename this composition': 'Renombrar esta composición', 'Project modules': 'Módulos del proyecto', 'placed': 'colocado(s)', 'Tap a module to place a copy here. The same module can go in many times; the cut list counts every copy.': 'Toque un módulo para colocar una copia aquí. El mismo módulo puede ir muchas veces; la lista de corte cuenta cada copia.', 'Remove from this composition': 'Quitar de esta composición', 'This composition is empty. Add the modules to place here; the same module can go in many times.': 'Esta composición está vacía. Agregue los módulos a colocar aquí; el mismo módulo puede ir muchas veces.', 'Panels over modules': 'Paneles sobre módulos', 'Panels over modules: top, back and sides…': 'Paneles sobre módulos: tope, panel trasero y laterales…', 'Tap the modules the panels go over (on every wall they cover), then Next.': 'Toque los módulos que cubren los paneles (en cada pared que cubren) y luego Siguiente.', 'Tap the modules the panels go over, then Next.': 'Toque los módulos que cubren los paneles y luego Siguiente.',
     'Mirror left ↔ right': 'Espejo izquierda ↔ derecha', 'Mirror top ↔ bottom': 'Espejo arriba ↔ abajo', 'Move': 'Mover', 'Duplicate (another copy)': 'Duplicar (otra copia)', 'Make independent': 'Hacer independiente', 'Made independent: it is a module of its own now.': 'Ahora es un módulo independiente.', 'Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.': 'Moviendo: haga clic para soltarlo, Esc para cancelar. Mantenga Alt para subirlo o bajarlo.', 'Right-click a module for Edit, Duplicate, Mirror, Make independent (3D: also Move; drag to turn the view). Ctrl+Z undoes.': 'Clic derecho en un módulo: Editar, Duplicar, Espejo, Hacer independiente (en 3D también Mover; arrastre para girar la vista). Ctrl+Z deshace.',
     'It does not build': 'No se puede construir', 'warning': 'aviso', 'warnings': 'avisos', 'and hardware': 'y herrajes', 'Saving…': 'Guardando…', 'Not connected to your account yet.': 'Todavía no hay conexión con su cuenta.', 'Could not save to your account: ': 'No se pudo guardar en su cuenta: ',
@@ -1171,6 +1171,14 @@
         '<div class="hero-acts"><button type="button" class="btn hero-go" id="heroNew">' + esc(t('Get started on a new project')) + ' <span aria-hidden="true">→</span></button>' +
         '<button type="button" class="btn hero-alt" id="heroOpen">' + esc(t('Open a project file')) + '</button></div></div></section>';
   }
+  // the account menu's "Suggest changes to the app": mark something on the screen and note what
+  // should change (marks.js; developer accounts only — 0.3.128, was a floating pin button)
+  function suggestItem() {
+    var M = window.PPMarks;
+    if (!M || !M.allowed || !M.allowed()) { return null; }
+    var n = M.count();
+    return { label: t('Suggest changes to the app') + (n ? ' · ' + n + ' ' + t(n === 1 ? 'note' : 'notes') : ''), icon: 'edit', run: function () { setTimeout(M.start, 50); } };
+  }
   function avatarHtml(cloud) {
     var u = cloud && cloud.user ? cloud.user() : null;
     if (u && u.photoURL) { return '<img alt="" src="' + esc(u.photoURL) + '" referrerpolicy="no-referrer">'; }
@@ -1212,7 +1220,8 @@
         { label: t('Open a project file'), icon: 'file', run: function () { pickFile(null); } },
         { label: window.PPMaterials ? window.PPMaterials.t('Materials') : 'Materials', icon: 'materials', run: function () { go('#/materials'); } },
         { label: t('Accessories'), icon: 'materials', run: function () { go('#/hardware'); } },
-        { label: t('Settings'), icon: 'settings', run: function () { go('#/settings'); } }
+        { label: t('Settings'), icon: 'settings', run: function () { go('#/settings'); } },
+        suggestItem()
       ].filter(Boolean));
     };
     // the numbers of every project (not only the 8 shown), then the cards again
@@ -4048,7 +4057,7 @@
   // Helpers for the composition view (web/compose.js).
   window.PPApp = {
     t: t, esc: esc, fmt: fmt, L: L, LU: LU, U: U, show: show, go: go, menu: menu, toast: toast, openPad: openPad,
-    persist: function () { persist(); }, saveNow: saveNow, codesOf: codesOf, normSite: normSite, editFrom: function (o) { editFrom = o; }, mirroredBuild: mirroredBuild, placedOf: placedOf, syncQty: syncQty, soloOf: soloOf, totalOf: totalOf, copyLeaves: copyLeaves, touch: function (x) { touch(x); }, codeSort: codeSort, dimsOf: dimsOf, matInfo: matInfo,
+    persist: function () { persist(); }, saveNow: saveNow, codesOf: codesOf, normSite: normSite, editFrom: function (o) { editFrom = o; }, mirroredBuild: mirroredBuild, placedOf: placedOf, suggestItem: suggestItem, syncQty: syncQty, soloOf: soloOf, totalOf: totalOf, copyLeaves: copyLeaves, touch: function (x) { touch(x); }, codeSort: codeSort, dimsOf: dimsOf, matInfo: matInfo,
     viewer: ensureViewer, vtTip: vtTip, sideLabel: sideLabel, has3d: function () { ensureViewer(); return has3d; }, dimsShown: dimsShown, openRender: openRender, openShare: openShare, shareRefresh: shareRefresh,
     loadPref: load, savePref: save, uid: uid, menuItemHtml: menuItemHtml, version: VERSION, build: BUILD, checkUpdate: checkUpdate, ask: ask, vtBtn: vtBtn, setOpenBtn: setOpenBtn, diagBtn: diagBtn, wireDiag: wireDiag, lang: function () { return lang; }, site: site, uk: uk,
     prefsOpt: function () { return prefs.opt; }, shareFile: shareFile, pickFile: pickFile,

@@ -107,6 +107,16 @@
     if (top) { dockInto(top, body); }
     var sp = screen.querySelector('#dkSpace');
     if (sp) { sp.onclick = function () { cloud().spaceMenu(); }; }
+    // the avatar: a small menu — My account, and Suggest changes to the app (when the account may)
+    var av = screen.querySelector('.dk-user');
+    if (av) {
+      av.onclick = function (e) {
+        var sug = A.suggestItem && A.suggestItem();
+        if (!sug) { return; }
+        e.preventDefault();
+        A.menu(null, [{ label: A.t('My account'), icon: 'user', run: function () { location.hash = '#/account'; } }, sug], { x: e.clientX, y: e.clientY });
+      };
+    }
     var up = screen.querySelector('#dkUpd');
     if (up) { up.onclick = function () { A.checkUpdate(up); }; }
   }
