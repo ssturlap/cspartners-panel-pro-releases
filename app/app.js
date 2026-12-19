@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.158';
-  var BUILD = '3e993b65e1';
+  var VERSION = '0.3.159';
+  var BUILD = '25fa563f04';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -817,7 +817,7 @@
     (m.parts || []).forEach(function (p) { if (p.mat) { names[p.mat] = 1; } });
     var list = Object.keys(names);
     return Promise.all(list.map(function (n) {
-      var inf = matInfo(n) || {}, mm = window.PPMaterials && window.PPMaterials.meta ? window.PPMaterials.meta(n) : null;
+      var wall = n === '__wall', inf = wall ? { color: '#d9d4ca', alpha: 0.28 } : (matInfo(n) || {}), mm = !wall && window.PPMaterials && window.PPMaterials.meta ? window.PPMaterials.meta(n) : null;   // a space's walls: light and see-through
       return shareTex(inf.thumb).then(function (tex) {
         var o = { color: inf.color || '#d8d2c4', alpha: inf.alpha == null ? 1 : inf.alpha, avg: inf.avg || '' };
         if (tex) { o.thumb = tex; o.tex_w = inf.tex_w; o.tex_h = inf.tex_h; }
@@ -4214,7 +4214,7 @@
 
   window.PanelProWeb = { calc: calc, version: VERSION };
   // Helpers for the composition view (web/compose.js).
-  window.PPApp = {
+  window.PPApp = { shareModel: shareModel,
     t: t, esc: esc, fmt: fmt, L: L, LU: LU, U: U, show: show, go: go, menu: menu, toast: toast, openPad: openPad,
     persist: function () { persist(); }, saveNow: saveNow, codesOf: codesOf, normSite: normSite, editFrom: function (o) { editFrom = o; }, mirroredBuild: mirroredBuild, placedOf: placedOf, suggestItem: suggestItem, countMap: countMap, countBox: countBox, syncQty: syncQty, soloOf: soloOf, totalOf: totalOf, copyLeaves: copyLeaves, touch: function (x) { touch(x); }, codeSort: codeSort, dimsOf: dimsOf, matInfo: matInfo,
     viewer: ensureViewer, vtTip: vtTip, sideLabel: sideLabel, has3d: function () { ensureViewer(); return has3d; }, dimsShown: dimsShown, openRender: openRender, openShare: openShare, shareRefresh: shareRefresh,

@@ -957,7 +957,7 @@
   }
   function shareTarget() { return 's:' + SP.sp.id; }
   function shareTitle() { return SP.sp.name + ' · ' + SP.site.name; }
-  function shareData() { var m = roomModel(false); m.dims = roomDims(); return m; }   // the client's link: the furniture, no see-through walls
+  function shareData() { var m = roomModel(true); m.dims = roomDims(); return m; }   // the client's link: the room, its walls see-through, and the furniture
   function shareKick() { if (A.shareRefresh && SP.site.shares && SP.site.shares[shareTarget()]) { A.shareRefresh(SP.site, shareTarget(), shareTitle(), shareData); } }
   function draw3d() {
     if (!A.has3d()) { return; }
@@ -1078,5 +1078,5 @@
   }
   function row(label, ctl) { return '<div class="frow-f sp-row"><span class="flbl">' + esc(label) + '</span>' + ctl + '</div>'; }
 
-  window.PPSpaces = { list: list, render: render, countLine: null };
+  window.PPSpaces = { list: list, render: render, countLine: null, shareData: function () { return SP && SP.sp ? shareData() : null; } };
 })();

@@ -186,7 +186,7 @@
     var R = window.PPReports, box = $('v2d');
     if (!R || !box) { return; }
     var mats = m.mats || {}, RO = R.ORDER, polys = [], x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
-    (m.parts || []).map(function (p) { return { p: p, f: viewOf(p, m.places, side2) }; }).filter(function (o) { return o.f; }).sort(function (a, b) {
+    (m.parts || []).filter(function (p) { return p.role !== 'wall'; }).map(function (p) { return { p: p, f: viewOf(p, m.places, side2) }; }).filter(function (o) { return o.f; }).sort(function (a, b) {   // a space's walls: 3D only (in 2D they would hide the furniture)
       return (b.f.near - a.f.near) || (RO.indexOf(a.p.role) - RO.indexOf(b.p.role));
     }).forEach(function (o) {
       var p = o.p, g = o.f.pts;

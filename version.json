@@ -1,15 +1,17 @@
 {
-  "version": "0.3.158",
+  "version": "0.3.159",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Spaces — phone buttons all in view",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.158.rbz",
+  "title": "PanelPro Web: Spaces — shared links show the walls",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.159.rbz",
   "notes": [
-    "Phone: the chosen module's buttons wrap onto a second line instead of scrolling sideways, smaller and with shorter labels (\"Edit\"), so all of them are in view.",
-    "Phone: the Render and Share buttons sit at the bottom left, clear of those buttons and of the 3D peek."
+    "A shared space now shows its walls in 3D, light and see-through like in the app, so the client sees the furniture inside the room.",
+    "The share page's 2D views (front, right, back, left) still show only the furniture, so the walls do not hide it.",
+    "Existing space links pick the walls up the next time you change something in that space (or open Share again)."
   ],
-  "title_es": "PanelPro Web: Espacios — botones del teléfono a la vista",
+  "title_es": "PanelPro Web: Espacios — los enlaces compartidos muestran las paredes",
   "notes_es": [
-    "Teléfono: los botones del módulo elegido pasan a una segunda línea en vez de deslizarse de lado, más pequeños y con nombres cortos (\"Editar\"), así se ven todos.",
-    "Teléfono: los botones Render y Compartir están abajo a la izquierda, sin tapar esos botones ni la vista 3D pequeña."
+    "Un espacio compartido ahora muestra sus paredes en 3D, claras y transparentes como en la app, así el cliente ve los muebles dentro del cuarto.",
+    "Las vistas 2D de la página compartida (frente, derecha, atrás, izquierda) siguen mostrando solo los muebles, así las paredes no los tapan.",
+    "Los enlaces de espacios ya creados toman las paredes la próxima vez que cambie algo en ese espacio (o abra Compartir de nuevo)."
   ]
 }
