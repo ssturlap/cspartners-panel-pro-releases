@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.138';
-  var BUILD = '8275e4ee7c';
+  var VERSION = '0.3.139';
+  var BUILD = 'f6a7e7a3f4';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -2022,9 +2022,11 @@
       // computer and tablet (0.3.136): the name is typed in the title bar too — no second title over the settings
       // …and the project and its client beside it (0.3.137): tap them for the project's menu
       // 0.3.138: "Project (client) – module", the module's name typed in place
-      (desk() ? '<button type="button" class="top-proj" id="projMore" title="' + esc(window.PPDesk.t('Project menu')) + '"><b>' + esc(s.name) + '</b>' + (s.client ? '<span>(' + esc(s.client) + ')</span>' : '') + '<i>▾</i></button>' +
+      // 0.3.139: "Project – module" on one line, the client small and light under the project
+      (desk() ? '<div class="top-ttl"><div class="r1"><button type="button" class="top-proj" id="projMore" title="' + esc(window.PPDesk.t('Project menu')) + '"><b>' + esc(s.name) + '</b><i>▾</i></button>' +
                 '<span class="top-dash">–</span>' +
-                '<input class="top-name" id="topName" size="' + Math.max(8, String(p.name || title).length + 2) + '" value="' + esc(p.name || title) + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '" title="' + esc(t('Module name')) + '">'
+                '<input class="top-name" id="topName" size="' + Math.max(8, String(p.name || title).length + 2) + '" value="' + esc(p.name || title) + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '" title="' + esc(t('Module name')) + '"></div>' +
+                (s.client ? '<small class="top-client">' + esc(s.client) + '</small>' : '') + '</div>'
               : '<input class="top-name" id="topName" value="' + esc(p.name || title) + '" placeholder="' + esc(t('Module name')) + '" autocomplete="off" aria-label="' + esc(t('Name')) + '">' +
                 '<div class="dimchips intop" data-dimhost="1"></div>') +
       '<button type="button" class="icon-btn" id="moreBtn" aria-label="' + esc(t('More')) + '">⋯</button></header>' +

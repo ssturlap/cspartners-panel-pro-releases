@@ -119,6 +119,24 @@
     }
     var up = screen.querySelector('#dkUpd');
     if (up) { up.onclick = function () { A.checkUpdate(up); }; }
+    if (tab()) { requestAnimationFrame(function () { lineUp(screen); }); }
+  }
+  // tablet strip (0.3.139): the logo as tall as the title bar, and the first item (Home) level with
+  // the first thing on the page (Add module, the list…), so the strip lines up with the screen
+  function lineUp(screen) {
+    var side = screen.querySelector('.dk-side'), top = screen.querySelector('.dk-main > header.top');
+    var brand = side && side.querySelector('.dk-brand'), navs = side && side.querySelector('.dk-navs');
+    if (!side || !top || !brand || !navs) { return; }
+    var tabs = top.querySelector('.ptabs'), tr = top.getBoundingClientRect(), sr = side.getBoundingClientRect();
+    var barH = tabs ? tabs.getBoundingClientRect().top - tr.top : tr.height;
+    brand.style.height = Math.round(barH) + 'px';
+    brand.style.marginTop = Math.round(tr.top - sr.top) + 'px';
+    navs.style.marginTop = '0px';
+    var first = navs.querySelector('.dk-nav'), body = screen.querySelector('.dk-main > .dk-body');
+    var target = screen.querySelector('.dk-body .ws-add, .dk-body .cpick-row, .dk-body .page > :first-child');
+    var want = target ? target.getBoundingClientRect().top : (body ? body.getBoundingClientRect().top + 14 : 0);
+    var gap = want - first.getBoundingClientRect().top;
+    if (gap > 0 && gap < 160) { navs.style.marginTop = Math.round(gap) + 'px'; }
   }
   // a .dock directly in the scrolling body → its buttons go to the right of the title bar
   function dockInto(top, body) {

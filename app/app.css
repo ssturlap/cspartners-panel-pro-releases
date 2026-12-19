@@ -1722,3 +1722,17 @@ body.desk .ws-mods .ws-add { margin-top: 12px; }
 .top-proj span::before { content: none; }
 .top-dash { flex: none; color: var(--muted); font-size: 17px; }
 body.desk .top .top-name { margin-left: 0; }
+/* tablet strip (0.3.139): the logo fills the title bar's height; Projects / company under the avatar */
+body.desk.tab .dk-side { padding-top: 0; }
+body.desk.tab .dk-brand { box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0; margin-bottom: 0; flex: none; }
+body.desk.tab .dk-mark { height: 40px; gap: 5px; }
+body.desk.tab .dk-mark i { width: 12px; height: 40px; border-radius: 2.5px; }
+body.desk.tab .dk-mark i:nth-child(2) { height: 24px; }
+body.desk.tab .dk-brand { order: 0; } body.desk.tab .dk-navs { order: 1; }
+body.desk.tab .dk-user { order: 2; } body.desk.tab .dk-space { order: 3; margin: 2px 0 4px; } body.desk.tab .dk-upd { order: 4; }
+/* 0.3.139: "Project – module", the client small and light under the project's name */
+.top-ttl { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.top-ttl .r1 { display: flex; align-items: center; min-width: 0; }
+.top-ttl .top-proj { padding: 2px 6px; }
+.top-ttl .top-name { max-width: 60% !important; }
+.top-client { padding: 0 7px; font-size: 12.5px; font-weight: 400; color: var(--muted); opacity: .85; letter-spacing: .02em; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
