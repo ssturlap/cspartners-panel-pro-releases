@@ -1,13 +1,13 @@
 {
-  "version": "0.3.126",
+  "version": "0.3.127",
   "date": "2026-12-18",
-  "title": "PanelPro Web: project tabs",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.126.rbz",
+  "title": "Share link: back to the app",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.127.rbz",
   "notes": [
-    "Every project screen has the project's sections as tabs under its title — Modules, Composition, Cut list, Plan, Manual and Renders — on the phone, the…"
+    "A share link opened on a phone or tablet where PanelPro is installed opens inside the app; the page now has a \"‹ PanelPro\" button that goes back to where…"
   ],
-  "title_es": "PanelPro Web: pestañas del proyecto",
+  "title_es": "Enlace compartido: volver a la aplicación",
   "notes_es": [
-    "Cada pantalla del proyecto tiene sus secciones como pestañas bajo el título — Módulos, Composición, Corte, Plan, Manual y Renders — en el teléfono, la…"
+    "Un enlace compartido abierto en un teléfono o tableta con PanelPro instalado se abre dentro de la aplicación; ahora la página tiene un botón \"‹ PanelPro\"…"
   ]
 }

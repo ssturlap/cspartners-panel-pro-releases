@@ -87,3 +87,8 @@ body { height: 100dvh; font: 15px/1.4 -apple-system, "Segoe UI", Inter, Roboto, 
 .v2d .d2pt polygon { stroke: #1d2a30; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .v2d .d2dim line { stroke: #1d2a30; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .v2d .d2dim text { fill: #1d2a30; font-weight: 700; text-anchor: middle; font-family: inherit; }
+/* inside the installed app: back to PanelPro (0.3.127) */
+.vh-back { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 12px 0 8px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink); font: 700 15px/1 inherit; font-family: inherit; cursor: pointer; }
+.vh-back span { font-size: 13.5px; }
+.vh-back[hidden] { display: none; }

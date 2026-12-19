@@ -33,6 +33,21 @@
   var q = new URLSearchParams(location.search), sid = q.get('s') || '', want = q.get('v');
   var fb = window.PP_FIREBASE || {}, API = 'https://us-central1-' + (fb.projectId || 'panelpro-bf92e') + '.cloudfunctions.net/shareView';
   $('vMsgT').textContent = t('Loading the 3D view…');
+  // Opened inside the installed PanelPro app (the link is in the app's scope, so the phone opens it
+  // there): a way back to the app — back to where you were, or to your projects (0.3.127). Clients,
+  // in their browser, never see it.
+  (function () {
+    var inApp = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    var b = $('vBack');
+    if (!inApp || !b) { return; }
+    b.hidden = false;
+    b.title = ES ? 'Volver a PanelPro' : 'Back to PanelPro';
+    b.onclick = function () {
+      var same = false;
+      try { same = !!document.referrer && new URL(document.referrer).origin === location.origin && !/view\.html/.test(document.referrer); } catch (e) { same = false; }
+      if (same && history.length > 1) { history.back(); } else { location.href = 'index.html#/projects'; }
+    };
+  })();
   document.documentElement.lang = ES ? 'es' : 'en';
   function fail(msg) { $('vMsg').innerHTML = '<b>' + esc(t(msg)) + '</b>'; $('vMsg').hidden = false; }
 
