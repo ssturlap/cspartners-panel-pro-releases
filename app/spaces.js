@@ -221,8 +221,25 @@
   }
   function tools() {
     var box = document.getElementById('spTools'), h = '';
+    if ((SP.tab === '3d' || SP.tab === 'plan') && SP.sp.items.length && !SP.draw && !SP.sketch) {
+      h += A.vtBtn('spRender', 'render', t('Render (AI)')) + A.vtBtn('spShare', 'share', t('Share 3D view'));
+    }
     if (SP.tab === 'plan' && nWalls(SP.sp) && !SP.sp.closed) { h += '<button type="button" class="vt vt-txt' + (SP.draw ? ' on' : '') + '" id="spDraw" aria-pressed="' + SP.draw + '"><b class="vt-t">✎</b>' + A.vtTip(t('Add walls')) + '</button>'; }
     box.innerHTML = h;
+    var rb = document.getElementById('spRender'), sb = document.getElementById('spShare');
+    if (sb) { sb.onclick = function () { A.openShare(SP.site, shareTarget(), 'comp', shareTitle(), shareData); }; }
+    if (rb) {
+      rb.onclick = function () {
+        if (!A.has3d()) { A.toast(t('The 3D view is not available on this device.')); return; }
+        var go = function () {
+          A.openRender.target = shareTarget();
+          var ps = [];
+          SP.sp.items.forEach(function (it) { var g = geo(it); if (g) { g.mods.forEach(function (pc) { var m = modOf(pc.mid); if (m) { ps.push(m.params); } }); } });
+          A.openRender(SP.site, shareTitle(), ps, roomDims);
+        };
+        if (SP.tab !== '3d') { SP.tab = '3d'; SP.sel = null; SP.psel = null; draw(); setTimeout(go, 400); } else { go(); }   // renders start from the 3D view
+      };
+    }
     var d = document.getElementById('spDraw');
     if (d) { d.onclick = function () { SP.draw = !SP.draw; SP.sel = null; draw(); }; }
     acts();
@@ -497,7 +514,7 @@
     svg.onpointerup = svg.onpointercancel = function () {
       if (SP.fdrag) {
         var fd = SP.fdrag; SP.fdrag = null; SP.justSketched = Date.now();
-        if (fd.moved) { save(SP.site); drawPlan(); return; }
+        if (fd.moved) { save(SP.site); drawPlan(); shareKick(); return; }
         SP.psel = SP.psel === fd.it.id ? null : fd.it.id; drawPlan(); acts(); return;   // a tap chooses it here, on the plan
       }
       if (!SP.sketch || !stroke) { return; }
@@ -733,7 +750,7 @@
     return out;
   }
   function newWall(sp) { return { id: A.uid(), name: t('Wall') + ' ' + (sp.walls.length + 1), h: 2600, t: 150 }; }
-  function done() { save(SP.site); draw(); }
+  function done() { save(SP.site); draw(); shareKick(); }
   // a wall's length typed: the corners after it move along with it
   function setLen(i, v) {
     var sp = SP.sp, s = seg(sp, i), L0 = lenOf(sp, i);
@@ -891,7 +908,7 @@
     svg.onpointerup = svg.onpointercancel = function () {
       if (!WD) { return; }
       var d = WD; WD = null;
-      if (d.moved) { save(SP.site); } else { SP.sel = d.it.id; }   // a tap chooses it
+      if (d.moved) { save(SP.site); shareKick(); } else { SP.sel = d.it.id; }   // a tap chooses it
       drawWall(); panel(); acts();
     };
   }
@@ -913,10 +930,10 @@
   }
 
   // ---- the 3D view: the whole room (its walls see-through)
-  function draw3d() {
-    if (!A.has3d()) { return; }
+  // the room for 3D, a share link or a render: every module where it stands (walls optional)
+  function roomModel(withWalls) {
     var sp = SP.sp, parts = [], movers = [], places = {};
-    for (var i = 0; i < nWalls(sp); i++) {
+    for (var i = 0; withWalls && i < nWalls(sp); i++) {
       var wv = wallView(sp, i), wl = sp.walls[i], g = 'wall' + i;
       places[g] = { x: wv.p0[0], y: wv.p0[1], z: 0, rz: wv.rz };
       parts.push({ name: wl.name, role: 'wall', mat: '__wall', axis: 'y', pts: [[0, 0], [wv.len, 0], [wv.len, wl.h || 2600], [0, wl.h || 2600]], pos: 0, thk: wl.t || 150, grp: g, cut: false });
@@ -931,6 +948,20 @@
         (pc.res.movers || []).forEach(function (m) { movers.push(Object.assign({}, m, { id: pre + m.id, grp: grp })); });
       });
     });
+    return { parts: parts, movers: movers, places: places };
+  }
+  function roomDims() {
+    var sp = SP.sp, xs = sp.pts.map(function (q) { return q[0]; }), ys = sp.pts.map(function (q) { return q[1]; });
+    var h = sp.walls.reduce(function (a, w) { return Math.max(a, w.h || 2600); }, 0);
+    return xs.length ? { w: Math.max.apply(0, xs) - Math.min.apply(0, xs), h: h, d: Math.max.apply(0, ys) - Math.min.apply(0, ys) } : null;
+  }
+  function shareTarget() { return 's:' + SP.sp.id; }
+  function shareTitle() { return SP.sp.name + ' · ' + SP.site.name; }
+  function shareData() { var m = roomModel(false); m.dims = roomDims(); return m; }   // the client's link: the furniture, no see-through walls
+  function shareKick() { if (A.shareRefresh && SP.site.shares && SP.site.shares[shareTarget()]) { A.shareRefresh(SP.site, shareTarget(), shareTitle(), shareData); } }
+  function draw3d() {
+    if (!A.has3d()) { return; }
+    var m = roomModel(true), parts = m.parts, movers = m.movers, places = m.places;
     var mats = function (n) { return n === '__wall' ? { color: '#d9d4ca', alpha: 0.28 } : A.matInfo(n); };
     P3D.setGroupDrag(null); P3D.setGroupMenu(null);
     P3D.update(parts, mats, movers, places);

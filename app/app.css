@@ -1891,3 +1891,6 @@ body:not(.desk) .spc .sp-peek { width: 150px; bottom: 56px; }
   .spc .sp-acts .sp-aname { flex: 0 0 auto; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .spc .sp-acts .sp-warn { flex: 0 0 90%; white-space: normal; }
 }
+.spc .view-tools { top: 52px; right: 8px; flex-direction: column; }
+body.desk .spc .sp-acts { max-width: calc(100% - 140px); }
+body:not(.desk) .spc .view-tools { top: 96px; }
