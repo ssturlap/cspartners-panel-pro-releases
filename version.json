@@ -1,19 +1,17 @@
 {
-  "version": "0.3.153",
+  "version": "0.3.154",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Spaces — wall window, stay on the wall, move modules on the plan",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.153.rbz",
+  "title": "PanelPro Web: Spaces — no side panel on the walls",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.154.rbz",
   "notes": [
-    "Plan: no side panel. Its buttons (Close the room, Draw again, Delete the last wall) sit on the drawing.",
-    "Tap a wall: one window with its length (big, ready to type), height, thickness and name, plus \"Open wall to add modules\".",
-    "A wall stays open while you add modules and compositions; \"Done with this wall\" takes you back to the plan. (Before, a save could send you back to the plan.)",
-    "Plan: drag a module or composition along its wall, or onto another wall; it slides with its back against the wall and snaps to the ends and its neighbours.…"
+    "Wall view: the right panel is gone, so the wall uses the full width. Tap a module and its buttons show on the drawing: Position… (a window for distance from…",
+    "With nothing chosen, the drawing shows \"Done with this wall\" (and + Add module on the phone). After you add a module nothing is chosen, so you can add the…",
+    "The buttons sit above the drawing on every screen, so they no longer cover the dimensions."
   ],
-  "title_es": "PanelPro Web: Espacios — ventana de pared, quedarse en la pared, mover módulos en el plano",
+  "title_es": "PanelPro Web: Espacios — sin panel lateral en las paredes",
   "notes_es": [
-    "Plano: sin panel lateral. Sus botones (Cerrar el cuarto, Dibujar de nuevo, Eliminar la última pared) están sobre el dibujo.",
-    "Toque una pared: una ventana con su largo (grande, listo para escribir), alto, espesor y nombre, y \"Ver pared para agregar módulos\".",
-    "Una pared queda abierta mientras agrega módulos y composiciones; \"Listo con esta pared\" lo regresa al plano. (Antes, un guardado podía regresarlo al plano.)",
-    "Plano: arrastre un módulo o composición a lo largo de su pared, o a otra pared; se desliza con la espalda contra la pared y se ajusta a los extremos y a sus…"
+    "Vista de pared: ya no hay panel derecho, así la pared usa todo el ancho. Toque un módulo y sus botones aparecen sobre el dibujo: Posición… (una ventana para…",
+    "Sin nada elegido, el dibujo muestra \"Listo con esta pared\" (y + Agregar módulo en el teléfono). Después de agregar un módulo no queda nada elegido, así…",
+    "Los botones están arriba del dibujo en todas las pantallas, así ya no tapan las medidas."
   ]
 }

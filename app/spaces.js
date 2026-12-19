@@ -237,7 +237,18 @@
   // the plan's buttons, on the drawing itself (no side panel on the plan)
   function acts() {
     var box = document.getElementById('spActs'), sp = SP.sp, h = '';
-    if (curWall() >= 0) { h = '<button type="button" class="pri" data-pa="walldone">✓ ' + esc(t('Done with this wall')) + '</button>'; }
+    var cur = curWall() >= 0 && SP.sel ? sp.items.find(function (x) { return x.id === SP.sel; }) : null;
+    if (cur) {
+      h = '<span class="sp-aname">' + (cur.lid ? '⧉ ' : '') + esc(itemName(cur)) + '</span>' +
+        '<button type="button" data-pa="pos">' + esc(t('Position')) + '…</button>' +
+        (cur.lid ? '' : '<button type="button" data-pa="mx" aria-pressed="' + !!cur.mx + '">⇆ ' + esc(t('Mirror')) + '</button>') +
+        '<button type="button" data-pa="edit">' + esc(t(cur.lid ? 'Edit composition' : 'Edit module')) + '</button>' +
+        '<button type="button" class="dang" data-pa="rm">' + esc(t('Remove')) + '</button>' +
+        '<button type="button" data-pa="unsel" aria-label="' + esc(t('Close')) + '">✕</button>';
+    } else if (curWall() >= 0) {
+      h = '<button type="button" class="sp-addb" data-pa="addm">+ ' + esc(t('Add module')) + '</button>' +
+        '<button type="button" class="pri" data-pa="walldone">✓ ' + esc(t('Done with this wall')) + '</button>';
+    }
     else if (SP.tab === 'plan') {
       if (SP.sketch || (SP.draw && !nWalls(sp))) { h = '<button type="button" data-pa="cancel">' + esc(t('Cancel')) + '</button>'; }
       else if (nWalls(sp)) {
@@ -254,12 +265,52 @@
       b.onclick = function () {
         var a = b.getAttribute('data-pa');
         if (a === 'walldone') { SP.tab = 'plan'; SP.sel = null; draw(); }
+        else if (a === 'unsel') { SP.sel = null; drawWall(); acts(); }
+        else if (a === 'pos' && cur) { posModal(cur); }
+        else if (a === 'mx' && cur) { cur.mx = !cur.mx; done(); }
+        else if (a === 'edit' && cur) { A.go('#/site/' + encodeURIComponent(SP.site.id) + (cur.lid ? '/compose/' + encodeURIComponent(cur.lid) : '/m/' + encodeURIComponent(cur.mid))); }
+        else if (a === 'rm' && cur) { sp.items = sp.items.filter(function (x) { return x !== cur; }); SP.sel = null; done(); }
+        else if (a === 'addm') { addMenu(); }
         else if (a === 'cancel' || a === 'stop') { SP.draw = false; SP.sketch = false; draw(); }
         else if (a === 'close') { closeRoom(); }
         else if (a === 'again') { startOver(); }
         else if (a === 'dellast') { removeLastWall(); }
       };
     });
+  }
+  function addMenu() {
+    var codes = A.codesOf(SP.site);
+    A.menu(t('Add module'), SP.site.modules.filter(function (m) { return !m.comp; }).map(function (m) {
+      return { label: (codes[m.id] ? codes[m.id] + ' · ' : '') + (m.params.name || t('Module')), icon: 'plus', run: function () { addItem(m.id); } };
+    }).concat((SP.site.layouts || []).filter(function (l) { return l.items.length; }).map(function (l) {
+      return { label: '⧉ ' + l.name + ' (' + t('composition') + ')', icon: 'layout', run: function () { addItem(null, l.id); } };
+    })));
+  }
+  // a module's place on its wall, typed
+  function posModal(it) {
+    var old = document.querySelector('.sp-mwrap'); if (old) { old.remove(); }
+    var uk = A.uk(), v = function (x) { return String(Math.round(x / uk * 10) / 10); };
+    var wrap = document.createElement('div');
+    wrap.className = 'sp-mwrap';
+    wrap.innerHTML = '<div class="sp-modal" role="dialog"><h3>' + (it.lid ? '⧉ ' : '') + esc(itemName(it)) + '</h3>' +
+      '<div class="sp-mrow"><label><span>' + esc(t('From the left')) + ' (' + esc(U()) + ')</span><input data-mf="x" inputmode="decimal" autocomplete="off" value="' + v(it.x) + '"></label>' +
+      '<label><span>' + esc(t('Off the floor')) + ' (' + esc(U()) + ')</span><input data-mf="z" inputmode="decimal" autocomplete="off" value="' + v(it.z || 0) + '"></label></div>' +
+      '<div class="sp-mfoot"><span class="grow"></span><button type="button" class="btn small" data-m="cancel">' + esc(t('Cancel')) + '</button>' +
+      '<button type="button" class="btn small primary" data-m="ok">' + esc(t('Set')) + '</button></div></div>';
+    document.body.appendChild(wrap);
+    var ok = function () {
+      var x = num(wrap.querySelector('[data-mf="x"]').value), z = num(wrap.querySelector('[data-mf="z"]').value);
+      if (x != null) { it.x = Math.max(0, x); }
+      if (z != null) { it.z = Math.max(0, z); }
+      wrap.remove(); clampItems(); done();
+    };
+    wrap.addEventListener('click', function (e) {
+      if (e.target === wrap) { wrap.remove(); return; }
+      var b = e.target.closest('[data-m]'); if (!b) { return; }
+      if (b.getAttribute('data-m') === 'ok') { ok(); } else { wrap.remove(); }
+    });
+    wrap.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ok(); } else if (e.key === 'Escape') { wrap.remove(); } });
+    setTimeout(function () { try { var f = wrap.querySelector('input'); f.focus(); f.select(); } catch (x) { /* ignore */ } }, 50);
   }
   // a wall's settings in one window: its sizes and the way in to place modules
   function wallModal(i) {
@@ -326,7 +377,7 @@
     if (!VB || !SP.draw) {   // while drawing, the view holds still under the finger
       var x0 = p.length ? Math.min.apply(0, xs) : 0, x1 = p.length ? Math.max.apply(0, xs) : 4000, y0 = p.length ? Math.min.apply(0, ys) : 0, y1 = p.length ? Math.max.apply(0, ys) : 3000;
       var w = Math.max(x1 - x0, 3000), hh = Math.max(y1 - y0, 2400), pad = Math.max(w, hh) * 0.18 + 400;
-      VB = [(x0 + x1) / 2 - w / 2 - pad, -(y0 + y1) / 2 - hh / 2 - pad, w + pad * 2, hh + pad * 2];
+      VB = [(x0 + x1) / 2 - w / 2 - pad, -(y0 + y1) / 2 - hh / 2 - pad * 1.6, w + pad * 2, hh + pad * 2.6];   // more room above: the buttons sit there
     }
     var k = Math.min(Math.max(VB[2], VB[3]) / 100, perPx(VB) * 5.5), h = '';
     // a 500 mm grid
@@ -681,7 +732,7 @@
     var sp = SP.sp, i = curWall(), svg = document.getElementById('spSvg');
     if (i < 0 || i >= nWalls(sp)) { SP.tab = 'plan'; draw(); return; }
     var W = lenOf(sp, i), H = sp.walls[i].h || 2600, k = Math.max(W, H) / 100, R = window.PPReports;
-    WV = [-k * 8, -H - k * 6, W + k * 16, H + k * 20];
+    WV = [-k * 8, -H - k * 16, W + k * 16, H + k * 38];   // room above for the buttons on the drawing
     var kf = Math.min(k, perPx(WV) * 5.5);   // text size
     var h = '<rect class="sp-wallbg" x="0" y="' + (-H) + '" width="' + r1(W) + '" height="' + r1(H) + '"/>' +
       '<line class="sp-floor" x1="' + r1(-k * 6) + '" y1="0" x2="' + r1(W + k * 6) + '" y2="0"/>';
@@ -743,7 +794,7 @@
     var drag = null;
     svg.onpointerdown = function (e) {
       var g = e.target.closest('[data-item]');
-      if (!g) { if (SP.sel) { SP.sel = null; drawWall(); panel(); } return; }
+      if (!g) { if (SP.sel) { SP.sel = null; drawWall(); panel(); acts(); } return; }
       var it = SP.sp.items.find(function (x) { return x.id === g.getAttribute('data-item'); });
       if (!it) { return; }
       var q = svgPt(e), b = boxOf(it);
@@ -777,7 +828,7 @@
       var moved = drag.moved;
       drag = null;
       if (moved) { save(SP.site); }
-      drawWall(); panel();
+      drawWall(); panel(); acts();
     };
   }
   // put a module on the open wall: on the floor, after the last one (or where it fits)
@@ -792,7 +843,7 @@
     if (end + w > W + 0.5) { A.toast(t('It does not fit on the floor of this wall: placed at its end; move it where it goes.')); end = Math.max(0, W - w); }
     it.x = r1(end);
     sp.items.push(it);
-    SP.sel = it.id;
+    SP.sel = null;   // added: ready for the next one (tap it to move or change it)
     save(SP.site);
     draw();
   }
@@ -861,6 +912,8 @@
       h = '<h3 class="sp-ph">' + esc(t('Corner')) + ' ' + (SP.selC + 1) + '</h3>' +
         row(t('Inside angle'), '<input class="text-in num" data-cf="ang" inputmode="decimal" value="' + esc(String(Math.round(angleAt(sp, SP.selC) * 10) / 10)) + '"><span class="sp-unit">°</span>') +
         '<p class="meta-line">' + esc(t('The walls after this corner turn; the ones not measured yet adjust.')) + '</p>' + misfitNote(sp);
+    } else if (i >= 0) {
+      idle = true; h = '';   // a wall: its buttons are on the drawing (acts)
     } else if (i >= 0 && SP.sel) {
       var it = sp.items.find(function (x) { return x.id === SP.sel; }), m = it && (it.lid ? layOf(it.lid) : modOf(it.mid));
       if (!it || !m) { SP.sel = null; return panel(); }
@@ -912,7 +965,8 @@
         else if (a === 'mx' && it) { it.mx = !it.mx; done(); }
         else if (a === 'edit' && it) { A.go('#/site/' + encodeURIComponent(SP.site.id) + (it.lid ? '/compose/' + encodeURIComponent(it.lid) : '/m/' + encodeURIComponent(it.mid))); }
         else if (a === 'rm' && it) { sp.items = sp.items.filter(function (x) { return x !== it; }); SP.sel = null; done(); }
-        else if (a === 'addm') {
+        else if (a === 'addm') { addMenu(); }
+        else if (false) {
           var codes = A.codesOf(SP.site);
           A.menu(t('Add module'), SP.site.modules.filter(function (m) { return !m.comp; }).map(function (m) {
             return { label: (codes[m.id] ? codes[m.id] + ' · ' : '') + (m.params.name || t('Module')), icon: 'plus', run: function () { addItem(m.id); } };

@@ -1870,3 +1870,10 @@ body.desk .spc .sp-addm { display: none; }
 .spc .sp-acts { bottom: 40px; }
 body:not(.desk) .spc .sp-acts { top: 50px; bottom: auto; gap: 6px; }
 body:not(.desk) .spc .sp-acts button { height: 34px; padding: 0 12px; font-size: 13px; }
+.spc .sp-acts .sp-aname { flex: 0 0 100%; text-align: center; font-weight: 800; font-size: 14px; color: var(--ink); background: rgba(255,255,255,.9); border-radius: 10px; padding: 2px 8px; }
+.spc .sp-acts button.dang { color: #b3261e; }
+.spc .sp-acts button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+body.desk .spc .sp-acts .sp-addb { display: none; }
+.spc .sp-acts { top: 52px; bottom: auto; }
+.spc .sp-acts .sp-aname { flex: 0 0 auto; align-self: center; background: none; }
+@media (max-width: 700px) { .spc .sp-acts .sp-aname { flex: 0 0 100%; } }
