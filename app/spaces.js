@@ -1,0 +1,522 @@
+/* CSPARTNERS PANEL PRO — PanelPro Web: Spaces (0.3.146).
+ * A space is a room drawn by its walls; modules are placed along the walls, their backs against them.
+ * Data (in the project): s.spaces = [{ id, name, pts: [[x, y]…] (mm, plan, y up), closed,
+ *   walls: [{ id, name, h, t }] (wall i runs from pts[i] to pts[i + 1], the last one back to pts[0] when closed),
+ *   items: [{ id, mid | lid (a composition, linked — part 2), wall (wall id), x (from the wall's left end, as seen
+ *   from inside), z (off the floor), mx (mirrored) }] }].
+ * The walls' inner faces are the drawn lines; their thickness goes outward. The cut list counts what the spaces
+ * hold (app.js countMap). Interface only: the modules are built by the shared core (A.buildModule). */
+(function () {
+  'use strict';
+  var A, P3D = null, SP = null;
+  function t(k) { return A.t(k); }
+  function esc(v) { return A.esc(v); }
+  function L(v) { return A.L(v); }
+  function U() { return A.U(); }
+  function num(v) {
+    var x = window.PP_CALC ? window.PP_CALC(v) : parseFloat(String(v).replace(',', '.'));
+    return x == null || !isFinite(x) ? null : x * A.uk();
+  }
+  function r1(v) { return Math.round(v * 10) / 10; }
+
+  // ------------------------------------------------------------------ geometry
+  function nWalls(sp) { var n = (sp.pts || []).length; return n < 2 ? 0 : (sp.closed ? n : n - 1); }
+  function seg(sp, i) { var p = sp.pts, a = p[i], b = p[(i + 1) % p.length]; return [a, b]; }
+  function lenOf(sp, i) { var s = seg(sp, i); return Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]); }
+  function area(sp) {
+    var p = sp.pts || [], a = 0;
+    for (var i = 0; i < p.length; i++) { var q = p[i], r = p[(i + 1) % p.length]; a += q[0] * r[1] - r[0] * q[1]; }
+    return a / 2;
+  }
+  // a wall as seen from inside the room: its left end, the direction to its right end, the way into the room
+  function wallView(sp, i) {
+    var s = seg(sp, i), L0 = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]) || 1;
+    var ccw = area(sp) > 0, a = ccw ? s[1] : s[0], b = ccw ? s[0] : s[1];
+    var u = [(b[0] - a[0]) / L0, (b[1] - a[1]) / L0];
+    return { p0: a, u: u, nin: [u[1], -u[0]], len: L0, rz: Math.atan2(u[1], u[0]) * 180 / Math.PI };
+  }
+  function wallIx(sp, id) { return sp.walls.findIndex(function (w) { return w.id === id; }); }
+  function modOf(id) { return SP.site.modules.find(function (m) { return m.id === id; }); }
+  function resOf(it) {
+    var m = modOf(it.mid);
+    if (!m) { return null; }
+    var r = A.buildModule(m);
+    if (r && it.mx) { r = A.mirroredBuild(r, true, false); }
+    return r;
+  }
+  function bbOf(r) {
+    var b = r && r.bbox;
+    return b && b[0] && b[1] ? { x0: b[0][0], y0: b[0][1], z0: b[0][2], x1: b[1][0], y1: b[1][1], z1: b[1][2] } : { x0: 0, y0: 0, z0: 0, x1: 600, y1: 600, z1: 720 };
+  }
+  // where an item's module sits in the room: its group's place for the 3D view
+  function placeOf(sp, it) {
+    var i = wallIx(sp, it.wall), r = resOf(it);
+    if (i < 0 || !r) { return null; }
+    var w = wallView(sp, i), b = bbOf(r), ax = it.x - b.x0;
+    return { r: r, b: b, place: { x: w.p0[0] + w.u[0] * ax + w.nin[0] * b.y1, y: w.p0[1] + w.u[1] * ax + w.nin[1] * b.y1, z: (it.z || 0) - b.z0, rz: w.rz } };
+  }
+
+  // ------------------------------------------------------------------ data
+  function newSpace(s) {
+    s.spaces = s.spaces || [];
+    var sp = { id: A.uid(), name: t('Space') + ' ' + (s.spaces.length + 1), pts: [], closed: false, walls: [], items: [] };
+    s.spaces.push(sp);
+    save(s);
+    return sp;
+  }
+  function save(s) { A.normSite(s); A.touch(s); A.persist(); }
+  function hashOf(s, sp) { return '#/site/' + encodeURIComponent(s.id) + '/spaces' + (sp ? '/' + encodeURIComponent(sp.id) : ''); }
+
+  // a small plan of a space (cards, the 3D tab's corner)
+  function planMini(s, sp) {
+    var p = sp.pts || [];
+    if (p.length < 2) { return '<span class="sp-empty">' + esc(t('No walls yet')) + '</span>'; }
+    var xs = p.map(function (q) { return q[0]; }), ys = p.map(function (q) { return q[1]; });
+    var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys), pad = Math.max(x1 - x0, y1 - y0) * 0.12 + 200;
+    var keep = SP; SP = { site: s, sp: sp };
+    var foot = (sp.items || []).map(function (it) { return footPoly(sp, it); }).filter(Boolean).map(function (pts) {
+      return '<polygon points="' + pts.map(function (q) { return r1(q[0]) + ',' + r1(-q[1]); }).join(' ') + '" fill="#e2d4b4" stroke="#1d2a30" stroke-width="12"/>';
+    }).join('');
+    SP = keep;
+    return '<svg viewBox="' + [x0 - pad, -y1 - pad, x1 - x0 + pad * 2, y1 - y0 + pad * 2].map(r1).join(' ') + '" preserveAspectRatio="xMidYMid meet">' + foot +
+      '<polyline points="' + p.concat(sp.closed ? [p[0]] : []).map(function (q) { return r1(q[0]) + ',' + r1(-q[1]); }).join(' ') + '" fill="none" stroke="#1d2a30" stroke-width="' + r1(Math.max(x1 - x0, y1 - y0) / 40) + '" stroke-linejoin="miter"/></svg>';
+  }
+  function footPoly(sp, it) {
+    var o = placeOf(sp, it);
+    if (!o) { return null; }
+    var a = o.place.rz * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a), b = o.b;
+    return [[b.x0, b.y0], [b.x1, b.y0], [b.x1, b.y1], [b.x0, b.y1]].map(function (q) { return [o.place.x + c * q[0] - sn * q[1], o.place.y + sn * q[0] + c * q[1]]; });
+  }
+
+  // ------------------------------------------------------------------ the list
+  function list(s) {
+    A = window.PPApp;
+    s.spaces = s.spaces || [];
+    A.show(
+      '<header class="top"><button type="button" class="icon-btn" id="back" aria-label="' + esc(t('Back')) + '">‹</button>' +
+      '<h1>' + esc(t('Spaces')) + '<span class="sub">' + esc(s.name) + '</span></h1></header>' +
+      '<div class="clist"><button type="button" class="btn primary" id="spNew">+ ' + esc(t('New space')) + '</button>' +
+      (s.spaces.length ? '<div class="clist-rows">' + s.spaces.map(function (sp, i) {
+        var nm = (sp.items || []).length;
+        return '<div class="clist-row ccard" data-open="' + i + '"><span class="ccard-pic sp-pic">' + planMini(s, sp) + '</span>' +
+          '<span class="ccard-foot"><span class="grow"><b>' + esc(sp.name) + '</b><small>' + nWalls(sp) + ' ' + esc(t(nWalls(sp) === 1 ? 'wall' : 'walls')) + ' · ' +
+          nm + ' ' + esc(t(nm === 1 ? 'module' : 'modules')) + '</small></span>' +
+          '<button type="button" class="icon-btn" data-more="' + i + '" aria-label="' + esc(t('More')) + '">⋯</button></span></div>';
+      }).join('') + '</div>' :
+        '<div class="empty"><h2>' + esc(t('Draw your first space')) + '</h2><p>' + esc(t('Draw the walls of a room, then place your modules along them. When a project has spaces, the cut list counts what they hold.')) + '</p></div>') +
+      '</div>'
+    );
+    document.getElementById('back').onclick = function () { A.go('#/site/' + encodeURIComponent(s.id)); };
+    document.getElementById('spNew').onclick = function () { A.go(hashOf(s, newSpace(s))); };
+    document.querySelectorAll('[data-open]').forEach(function (r) {
+      r.onclick = function (e) { if (e.target.closest('[data-more]')) { return; } A.go(hashOf(s, s.spaces[Number(r.getAttribute('data-open'))])); };
+    });
+    document.querySelectorAll('[data-more]').forEach(function (b) {
+      b.onclick = function () {
+        var sp = s.spaces[Number(b.getAttribute('data-more'))];
+        A.menu(sp.name, [
+          { label: t('Rename'), icon: 'edit', run: function () { rename(s, sp, function () { list(s); }); } },
+          { label: t('Delete'), icon: 'trash', danger: true, run: function () {
+            A.ask({ title: t('Delete this space?'), text: sp.name + '. ' + t('Its modules stay in the project.'), ok: t('Delete'), danger: true }).then(function (ok) {
+              if (!ok) { return; }
+              s.spaces = s.spaces.filter(function (x) { return x !== sp; }); save(s); list(s);
+            });
+          } }
+        ]);
+      };
+    });
+  }
+  function rename(s, sp, done) {
+    A.ask({ title: t('Name of the space'), input: sp.name, ok: t('Save') }).then(function (v) {
+      if (!v) { return; }
+      v = String(v).trim();
+      if (v) { sp.name = v; save(s); }
+      done();
+    });
+  }
+
+  // ------------------------------------------------------------------ the editor
+  function render(s, sid) {
+    A = window.PPApp; P3D = window.P3D;
+    s.spaces = s.spaces || [];
+    var sp = s.spaces.find(function (x) { return x.id === sid; });
+    if (!sp) { list(s); return; }
+    var keep = SP && SP.sp === sp ? SP : null;
+    VB = null;
+    SP = { site: s, sp: sp, tab: keep ? keep.tab : (nWalls(sp) ? 'plan' : 'plan'), sel: null, draw: keep ? keep.draw : !nWalls(sp), hover: null };
+    A.show(
+      '<header class="top"><button type="button" class="icon-btn" id="back" aria-label="' + esc(t('Back')) + '">‹</button>' +
+      '<h1>' + esc(sp.name) + '<span class="sub">' + esc(s.name) + '</span></h1>' +
+      '<button type="button" class="btn small primary csave" id="spSave">' + esc(t('Save')) + '</button>' +
+      '<button type="button" class="icon-btn" id="spMore" aria-label="' + esc(t('More')) + '">⋯</button></header>' +
+      '<div class="compose spc"><aside class="cpick" id="spPick"></aside><div class="cview view3d" id="spView"><div id="spTabs" class="ctabs sp-tabs"></div>' +
+      '<svg id="spSvg" class="csvg" preserveAspectRatio="xMidYMid meet"></svg>' +
+      '<div class="dim-note sp-note" id="spNote"></div>' +
+      '<div class="view-tools" id="spTools"></div></div>' +
+      '<div class="cpanel" id="spPanel"></div></div>'
+    );
+    document.getElementById('back').onclick = function () { A.go(hashOf(s)); };
+    document.getElementById('spSave').onclick = function () { save(s); A.saveNow(s); };
+    document.getElementById('spMore').onclick = function () {
+      A.menu(sp.name, [{ label: t('Rename'), icon: 'edit', run: function () { rename(s, sp, function () { render(s, sp.id); }); } }]);
+    };
+    draw();
+  }
+  function curWall() { return typeof SP.tab === 'number' ? SP.tab : -1; }
+  function tabs() {
+    var sp = SP.sp, h = '<button type="button" data-tab="plan" aria-pressed="' + (SP.tab === 'plan') + '">' + esc(t('Plan')) + '</button>';
+    for (var i = 0; i < nWalls(sp); i++) { h += '<button type="button" data-tab="' + i + '" aria-pressed="' + (SP.tab === i) + '">' + esc(sp.walls[i].name) + '</button>'; }
+    if (nWalls(sp) && A.has3d()) { h += '<button type="button" data-tab="3d" aria-pressed="' + (SP.tab === '3d') + '">3D</button>'; }
+    var box = document.getElementById('spTabs');
+    box.innerHTML = h;
+    box.querySelectorAll('[data-tab]').forEach(function (b) {
+      b.onclick = function () { var v = b.getAttribute('data-tab'); SP.tab = v === 'plan' || v === '3d' ? v : Number(v); SP.sel = null; SP.draw = false; draw(); };
+    });
+  }
+  function draw() {
+    tabs();
+    var view = document.getElementById('spView'), svg = document.getElementById('spSvg'), host = view.querySelector('.view3d-host');
+    var is3d = SP.tab === '3d';
+    svg.style.display = is3d ? 'none' : '';
+    if (is3d) { if (!host) { view.insertBefore(A.viewer(), view.firstChild); } draw3d(); }
+    else if (host) { host.remove(); }
+    if (SP.tab === 'plan') { drawPlan(); } else if (!is3d) { drawWall(); }
+    tools(); pick(); panel();
+  }
+  function tools() {
+    var box = document.getElementById('spTools'), h = '';
+    if (SP.tab === 'plan') { h += '<button type="button" class="vt vt-txt' + (SP.draw ? ' on' : '') + '" id="spDraw" aria-pressed="' + SP.draw + '"><b class="vt-t">✎</b>' + A.vtTip(t('Draw walls')) + '</button>'; }
+    box.innerHTML = h;
+    var d = document.getElementById('spDraw');
+    if (d) { d.onclick = function () { SP.draw = !SP.draw; SP.sel = null; draw(); }; }
+    var note = document.getElementById('spNote');
+    note.textContent = SP.tab === 'plan' ? (SP.draw ? t('Tap the corners of the room: the walls snap straight. Tap the first corner to close it.') : t('Dimensions in ' + U()))
+      : SP.tab === '3d' ? '' : t('Drag the modules along the wall. Dimensions in ' + U());
+    note.style.display = note.textContent ? 'block' : 'none';
+  }
+
+  // ---- the plan: draw the walls
+  var VB = null;
+  function svgPt(e) {
+    var svg = document.getElementById('spSvg'), pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    var q = pt.matrixTransform(svg.getScreenCTM().inverse());
+    return [q.x, -q.y];
+  }
+  // svg units per screen pixel, so text keeps a steady size on big and small screens
+  function perPx(vb) {
+    var svg = document.getElementById('spSvg'), w = svg.clientWidth || 600, h = svg.clientHeight || 400;
+    return Math.max(vb[2] / w, vb[3] / h);
+  }
+  function drawPlan() {
+    var sp = SP.sp, svg = document.getElementById('spSvg'), p = sp.pts;
+    var xs = p.map(function (q) { return q[0]; }), ys = p.map(function (q) { return q[1]; });
+    if (!VB || !SP.draw) {   // while drawing, the view holds still under the finger
+      var x0 = p.length ? Math.min.apply(0, xs) : 0, x1 = p.length ? Math.max.apply(0, xs) : 4000, y0 = p.length ? Math.min.apply(0, ys) : 0, y1 = p.length ? Math.max.apply(0, ys) : 3000;
+      var w = Math.max(x1 - x0, 3000), hh = Math.max(y1 - y0, 2400), pad = Math.max(w, hh) * 0.18 + 400;
+      VB = [(x0 + x1) / 2 - w / 2 - pad, -(y0 + y1) / 2 - hh / 2 - pad, w + pad * 2, hh + pad * 2];
+    }
+    var k = Math.min(Math.max(VB[2], VB[3]) / 100, perPx(VB) * 5.5), h = '';
+    // a 500 mm grid
+    var g0x = Math.floor(VB[0] / 500) * 500, g0y = Math.floor(VB[1] / 500) * 500;
+    for (var gx = g0x; gx < VB[0] + VB[2]; gx += 500) { h += '<line x1="' + gx + '" y1="' + VB[1] + '" x2="' + gx + '" y2="' + (VB[1] + VB[3]) + '" class="sp-grid"/>'; }
+    for (var gy = g0y; gy < VB[1] + VB[3]; gy += 500) { h += '<line x1="' + VB[0] + '" y1="' + gy + '" x2="' + (VB[0] + VB[2]) + '" y2="' + gy + '" class="sp-grid"/>'; }
+    // the walls: their thickness outward, a label inside
+    for (var i = 0; i < nWalls(sp); i++) {
+      var wv = wallView(sp, i), wl = sp.walls[i], tt = wl.t || 150, s0 = wv.p0, s1 = [s0[0] + wv.u[0] * wv.len, s0[1] + wv.u[1] * wv.len];
+      var o = function (q, d) { return [q[0] - wv.nin[0] * d, q[1] - wv.nin[1] * d]; };
+      var poly = [s0, s1, o(s1, tt), o(s0, tt)];
+      h += '<polygon class="sp-wall' + (SP.sel === i ? ' on' : '') + '" data-wall="' + i + '" points="' + poly.map(function (q) { return r1(q[0]) + ',' + r1(-q[1]); }).join(' ') + '"/>';
+      var off = -(tt + k * 3.2), mx = (s0[0] + s1[0]) / 2 + wv.nin[0] * off, my = (s0[1] + s1[1]) / 2 + wv.nin[1] * off;   // outside the wall, clear of the modules
+      var ang = -Math.atan2(wv.u[1], wv.u[0]) * 180 / Math.PI;   // along the wall, never upside down
+      if (ang > 90) { ang -= 180; } else if (ang < -90) { ang += 180; }
+      h += '<text class="sp-lbl" x="' + r1(mx) + '" y="' + r1(-my) + '" font-size="' + r1(k * 2.6) + '" dominant-baseline="middle" transform="rotate(' + r1(ang) + ' ' + r1(mx) + ' ' + r1(-my) + ')">' + esc(wl.name) + ' · ' + esc(L(wv.len)) + '</text>';
+    }
+    // what stands against them
+    (sp.items || []).forEach(function (it) {
+      var f = footPoly(sp, it);
+      if (f) { h += '<polygon class="sp-foot" points="' + f.map(function (q) { return r1(q[0]) + ',' + r1(-q[1]); }).join(' ') + '"/>'; }
+    });
+    p.forEach(function (q, j) { h += '<circle class="sp-corner' + (j === 0 && SP.draw && p.length > 2 && !sp.closed ? ' first' : '') + '" cx="' + r1(q[0]) + '" cy="' + r1(-q[1]) + '" r="' + r1(k * 1.3) + '"/>'; });
+    if (SP.draw && SP.hover && p.length) {
+      var l = p[p.length - 1];
+      h += '<line class="sp-rubber" x1="' + r1(l[0]) + '" y1="' + r1(-l[1]) + '" x2="' + r1(SP.hover[0]) + '" y2="' + r1(-SP.hover[1]) + '" stroke-width="' + r1(k * 0.8) + '"/>' +
+        '<text class="sp-lbl" x="' + r1(SP.hover[0]) + '" y="' + r1(-SP.hover[1] - k * 3) + '" font-size="' + r1(k * 2.6) + '">' + esc(L(Math.hypot(SP.hover[0] - l[0], SP.hover[1] - l[1]))) + '</text>';
+    }
+    svg.setAttribute('viewBox', VB.map(r1).join(' '));
+    svg.innerHTML = h;
+    svg.onpointermove = function (e) { if (!SP.draw || !sp.pts.length || sp.closed) { return; } SP.hover = snap(svgPt(e)); drawPlan(); };
+    svg.onpointerleave = function () { if (SP.hover) { SP.hover = null; drawPlan(); } };
+    svg.onclick = function (e) {
+      if (SP.draw && !sp.closed) { addCorner(svgPt(e)); return; }
+      var w = e.target.closest('[data-wall]');
+      SP.sel = w ? Number(w.getAttribute('data-wall')) : null;
+      drawPlan(); panel();
+    };
+  }
+  // straight walls: the next corner keeps the longer of the two directions, on a 10 mm step
+  function snap(q) {
+    var p = SP.sp.pts;
+    if (!p.length) { return [Math.round(q[0] / 50) * 50, Math.round(q[1] / 50) * 50]; }
+    var l = p[p.length - 1], dx = q[0] - l[0], dy = q[1] - l[1];
+    if (p.length > 2 && Math.hypot(q[0] - p[0][0], q[1] - p[0][1]) < Math.max(VB[2], VB[3]) / 30) { return p[0].slice(); }
+    var c = Math.abs(dx) >= Math.abs(dy) ? [l[0] + Math.round(dx / 10) * 10, l[1]] : [l[0], l[1] + Math.round(dy / 10) * 10];
+    // …and in line with an earlier corner when it is close to it (so the room closes square)
+    var free = Math.abs(dx) >= Math.abs(dy) ? 0 : 1, tol = Math.max(VB[2], VB[3]) / 40;
+    p.forEach(function (o) { if (Math.abs(c[free] - o[free]) < tol) { c[free] = o[free]; } });
+    return c;
+  }
+  function addCorner(q) {
+    var sp = SP.sp, p = sp.pts, c = snap(q);
+    if (p.length && Math.hypot(c[0] - p[p.length - 1][0], c[1] - p[p.length - 1][1]) < 50) { return; }
+    if (p.length > 2 && c[0] === p[0][0] && c[1] === p[0][1]) {
+      // square the last corner to the first one, so the closing wall is straight too
+      var l = p[p.length - 1], pv = p[p.length - 2];
+      if (l[0] !== p[0][0] && l[1] !== p[0][1]) { if (l[0] === pv[0]) { l[1] = p[0][1]; } else { l[0] = p[0][0]; } }
+      sp.closed = true; sp.walls.push(newWall(sp)); SP.draw = false; SP.hover = null; done(); return; }
+    p.push(c);
+    if (p.length > 1) { sp.walls.push(newWall(sp)); }
+    done();
+  }
+  function newWall(sp) { return { id: A.uid(), name: t('Wall') + ' ' + (sp.walls.length + 1), h: 2600, t: 150 }; }
+  function done() { save(SP.site); draw(); }
+  // a wall's length typed: the corners after it move along with it
+  function setLen(i, v) {
+    var sp = SP.sp, s = seg(sp, i), L0 = lenOf(sp, i);
+    if (!v || v < 50 || !L0) { return; }
+    var u = [(s[1][0] - s[0][0]) / L0, (s[1][1] - s[0][1]) / L0], d = v - L0;
+    for (var j = i + 1; j < sp.pts.length; j++) { sp.pts[j] = [r1(sp.pts[j][0] + u[0] * d), r1(sp.pts[j][1] + u[1] * d)]; }
+    clampItems();
+  }
+  function clampItems() {
+    var sp = SP.sp;
+    sp.items.forEach(function (it) {
+      var i = wallIx(sp, it.wall), r = resOf(it);
+      if (i < 0 || !r) { return; }
+      var b = bbOf(r), w = b.x1 - b.x0;
+      it.x = Math.max(0, Math.min(it.x, lenOf(sp, i) - w));
+    });
+  }
+  function removeLastWall() {
+    var sp = SP.sp, w = sp.walls.pop();
+    if (!w) { return; }
+    if (sp.closed) { sp.closed = false; } else { sp.pts.pop(); }
+    if (sp.pts.length === 1 && !sp.walls.length) { sp.pts = []; }
+    sp.items = sp.items.filter(function (it) { return it.wall !== w.id; });
+    SP.sel = null;
+    done();
+  }
+
+  // ---- a wall: the modules along it
+  var WV = null;
+  function wallItems(i) { var id = SP.sp.walls[i].id; return SP.sp.items.filter(function (it) { return it.wall === id; }); }
+  function drawWall() {
+    var sp = SP.sp, i = curWall(), svg = document.getElementById('spSvg');
+    if (i < 0 || i >= nWalls(sp)) { SP.tab = 'plan'; draw(); return; }
+    var W = lenOf(sp, i), H = sp.walls[i].h || 2600, k = Math.max(W, H) / 100, R = window.PPReports;
+    WV = [-k * 8, -H - k * 6, W + k * 16, H + k * 20];
+    var kf = Math.min(k, perPx(WV) * 5.5);   // text size
+    var h = '<rect class="sp-wallbg" x="0" y="' + (-H) + '" width="' + r1(W) + '" height="' + r1(H) + '"/>' +
+      '<line class="sp-floor" x1="' + r1(-k * 6) + '" y1="0" x2="' + r1(W + k * 6) + '" y2="0"/>';
+    wallItems(i).forEach(function (it) {
+      var r = resOf(it);
+      if (!r) { return; }
+      var b = bbOf(r), ox = it.x - b.x0, oz = (it.z || 0) - b.z0, polys = '';
+      r.parts.slice().sort(function (a, c) { return (box(c).y0 - box(a).y0); }).forEach(function (p) {
+        if (p.deco) { return; }
+        var g = null;
+        try { g = R.frontPoly(p); } catch (e) { g = null; }
+        if (!g) { return; }
+        var mi = A.matInfo(p.mat) || {};
+        polys += '<polygon points="' + g.map(function (q) { return r1(q[0] + ox) + ',' + r1(-(q[1] + oz)) + ''; }).join(' ') + '" fill="' + (p.role === 'hardware' ? '#9aa4a8' : (mi.avg || mi.color || '#ece7db')) + '"/>';
+      });
+      var m = modOf(it.mid), codes = SP.codes || (SP.codes = A.codesOf(SP.site));
+      h += '<g class="sp-item' + (SP.sel === it.id ? ' on' : '') + '" data-item="' + esc(it.id) + '">' + polys +
+        '<rect class="sp-hit" x="' + r1(it.x) + '" y="' + r1(-(it.z || 0) - (b.z1 - b.z0)) + '" width="' + r1(b.x1 - b.x0) + '" height="' + r1(b.z1 - b.z0) + '"/>' +
+        '<text class="sp-code" x="' + r1(it.x + (b.x1 - b.x0) / 2) + '" y="' + r1(-(it.z || 0) - (b.z1 - b.z0) / 2) + '" font-size="' + r1(kf * 2.4) + '">' + esc((m && codes[m.id]) || '') + '</text></g>';
+    });
+    // sizes under the floor: each module, then the wall
+    var row = wallItems(i).map(function (it) { var b = bbOf(resOf(it)); return [it.x, it.x + b.x1 - b.x0]; }).sort(function (a, c) { return a[0] - c[0]; });
+    var dim = function (a, c, y, txt) {
+      return '<line class="sp-dim" x1="' + r1(a) + '" y1="' + r1(y) + '" x2="' + r1(c) + '" y2="' + r1(y) + '"/>' +
+        '<line class="sp-dim" x1="' + r1(a) + '" y1="' + r1(y - k) + '" x2="' + r1(a) + '" y2="' + r1(y + k) + '"/><line class="sp-dim" x1="' + r1(c) + '" y1="' + r1(y - k) + '" x2="' + r1(c) + '" y2="' + r1(y + k) + '"/>' +
+        '<text class="sp-dtx" x="' + r1((a + c) / 2) + '" y="' + r1(y - k * 0.8) + '" font-size="' + r1(kf * 2.2) + '">' + esc(txt) + '</text>';
+    };
+    row.forEach(function (q) { h += dim(q[0], q[1], k * 5, L(q[1] - q[0])); });
+    h += dim(0, W, k * 11, L(W)) + '<text class="sp-dtx" x="' + r1(-k * 3) + '" y="' + r1(-H / 2) + '" font-size="' + r1(kf * 2.2) + '" transform="rotate(-90 ' + r1(-k * 3) + ' ' + r1(-H / 2) + ')">' + esc(L(H)) + '</text>';
+    svg.setAttribute('viewBox', WV.map(r1).join(' '));
+    svg.innerHTML = h;
+    svg.onpointermove = null; svg.onpointerleave = null; svg.onclick = null;
+    wireDrag(svg, i);
+  }
+  function box(p) {
+    if (p.shape === 'cyl') { return { y0: (p.center || [0, 0])[1] - (p.r || 0) }; }
+    if (!p.pts) { return { y0: 0 }; }
+    if (p.axis === 'y') { return { y0: p.pos }; }
+    var k = p.axis === 'x' ? 0 : 1;
+    return { y0: Math.min.apply(0, p.pts.map(function (q) { return q[k]; })) };
+  }
+  function wireDrag(svg, i) {
+    var drag = null;
+    svg.onpointerdown = function (e) {
+      var g = e.target.closest('[data-item]');
+      if (!g) { if (SP.sel) { SP.sel = null; drawWall(); panel(); } return; }
+      var it = SP.sp.items.find(function (x) { return x.id === g.getAttribute('data-item'); });
+      if (!it) { return; }
+      var q = svgPt(e), b = bbOf(resOf(it));
+      drag = { it: it, x0: it.x, z0: it.z || 0, px: q[0], pz: q[1], w: b.x1 - b.x0, h: b.z1 - b.z0, moved: false };
+      SP.sel = it.id;
+      svg.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    };
+    svg.onpointermove = function (e) {
+      if (!drag) { return; }
+      var q = svgPt(e), dx = q[0] - drag.px, dz = q[1] - drag.pz;
+      if (!drag.moved && Math.hypot(dx, dz) < 15) { return; }
+      drag.moved = true;
+      var W = lenOf(SP.sp, i), H = SP.sp.walls[i].h || 2600, tol = Math.max(W, H) / 60;
+      var x = drag.x0 + dx, z = Math.max(0, drag.z0 + dz);
+      // snaps: the wall's ends, the floor, the sides and tops of the others
+      var xs = [0, W - drag.w], zs = [0];
+      wallItems(i).forEach(function (o) {
+        if (o === drag.it) { return; }
+        var b = bbOf(resOf(o)), ow = b.x1 - b.x0, oh = b.z1 - b.z0;
+        xs.push(o.x + ow, o.x - drag.w, o.x); zs.push((o.z || 0) + oh, (o.z || 0) - drag.h);
+      });
+      xs.forEach(function (v) { if (Math.abs(x - v) < tol) { x = v; } });
+      zs.forEach(function (v) { if (v >= 0 && Math.abs(z - v) < tol) { z = v; } });
+      drag.it.x = r1(Math.max(0, Math.min(W - drag.w, x)));
+      drag.it.z = r1(Math.max(0, Math.min(H - drag.h, z)));
+      drawWall();
+    };
+    svg.onpointerup = function () {
+      if (!drag) { return; }
+      var moved = drag.moved;
+      drag = null;
+      if (moved) { save(SP.site); }
+      drawWall(); panel();
+    };
+  }
+  // put a module on the open wall: on the floor, after the last one (or where it fits)
+  function addItem(mid) {
+    var sp = SP.sp, i = curWall();
+    if (i < 0) { return; }
+    var it = { id: A.uid(), mid: mid, wall: sp.walls[i].id, x: 0, z: 0 };
+    var r = resOf(it);
+    if (!r) { A.toast(t('This module cannot be built.')); return; }
+    var b = bbOf(r), w = b.x1 - b.x0, W = lenOf(sp, i), end = 0;
+    wallItems(i).forEach(function (o) { if ((o.z || 0) < 1) { var ob = bbOf(resOf(o)); end = Math.max(end, o.x + ob.x1 - ob.x0); } });
+    if (end + w > W + 0.5) { A.toast(t('It does not fit on the floor of this wall: placed at its end; move it where it goes.')); end = Math.max(0, W - w); }
+    it.x = r1(end);
+    sp.items.push(it);
+    SP.sel = it.id;
+    save(SP.site);
+    draw();
+  }
+
+  // ---- the 3D view: the whole room (its walls see-through)
+  function draw3d() {
+    if (!A.has3d()) { return; }
+    var sp = SP.sp, parts = [], movers = [], places = {};
+    for (var i = 0; i < nWalls(sp); i++) {
+      var wv = wallView(sp, i), wl = sp.walls[i], g = 'wall' + i;
+      places[g] = { x: wv.p0[0], y: wv.p0[1], z: 0, rz: wv.rz };
+      parts.push({ name: wl.name, role: 'wall', mat: '__wall', axis: 'y', pts: [[0, 0], [wv.len, 0], [wv.len, wl.h || 2600], [0, wl.h || 2600]], pos: 0, thk: wl.t || 150, grp: g, cut: false });
+    }
+    sp.items.forEach(function (it) {
+      var o = placeOf(sp, it);
+      if (!o) { return; }
+      var pre = it.id + ':';
+      places[it.id] = o.place;
+      o.r.parts.forEach(function (q) { var c = Object.assign({}, q, { grp: it.id }); if (q.mover) { c.mover = pre + q.mover; } parts.push(c); });
+      (o.r.movers || []).forEach(function (m) { movers.push(Object.assign({}, m, { id: pre + m.id, grp: it.id })); });
+    });
+    var mats = function (n) { return n === '__wall' ? { color: '#d9d4ca', alpha: 0.28 } : A.matInfo(n); };
+    P3D.setGroupDrag(null); P3D.setGroupMenu(null);
+    P3D.update(parts, mats, movers, places);
+    requestAnimationFrame(function () { P3D.resize(); P3D.reset('iso'); });
+  }
+
+  // ---- the left list (modules to place) and the right panel
+  function pick() {
+    var box = document.getElementById('spPick'), i = curWall();
+    if (i < 0) { box.innerHTML = '<p class="meta-line sp-pickhint">' + esc(SP.tab === 'plan' ? t('Draw the walls on the plan, then open a wall (its tab above) to place modules on it.') : t('The whole room. Open a wall to place or move its modules.')) + '</p>'; return; }
+    var s = SP.site, codes = A.codesOf(s), on = {};
+    SP.sp.items.forEach(function (it) { on[it.mid] = (on[it.mid] || 0) + 1; });
+    var mods = s.modules.filter(function (m) { return !m.comp; }).sort(A.codeSort(codes));
+    box.innerHTML = '<h3 class="cpick-h">' + esc(t('Project modules')) + '</h3>' + mods.map(function (m) {
+      return '<button type="button" class="cpick-row" data-addm="' + esc(m.id) + '"><span class="code">' + esc(codes[m.id] || '?') + '</span>' +
+        '<span class="grow"><b>' + esc(m.params.name || t('Module')) + '</b><small>' + esc(A.dimsOf(m.params)) + '</small>' +
+        (on[m.id] ? '<span class="cpick-n">' + on[m.id] + ' ' + esc(t('in this space')) + '</span>' : '') + '</span><span class="cpick-plus">+</span></button>';
+    }).join('') + '<p class="meta-line">' + esc(t('Tap a module to put it on this wall, on the floor after the others. Drag it where it goes; it snaps to the wall\u2019s ends, the floor and the other modules.')) + '</p>';
+    box.querySelectorAll('[data-addm]').forEach(function (b) { b.onclick = function () { addItem(b.getAttribute('data-addm')); }; });
+  }
+  function panel() {
+    var box = document.getElementById('spPanel'), sp = SP.sp, i = curWall(), h = '', idle = false;
+    if (SP.tab === 'plan' && SP.sel != null && sp.walls[SP.sel]) {
+      var w = sp.walls[SP.sel], last = SP.sel === nWalls(sp) - 1, closing = sp.closed && last;
+      h = '<h3 class="sp-ph">' + esc(w.name) + '</h3>' +
+        row(t('Name'), '<input class="text-in" data-wf="name" value="' + esc(w.name) + '">') +
+        row(t('Length'), closing ? '<b>' + esc(L(lenOf(sp, SP.sel))) + '</b>' : '<input class="text-in num" data-wf="len" inputmode="decimal" value="' + esc(String(r1(lenOf(sp, SP.sel) / A.uk()))) + '">') +
+        row(t('Height'), '<input class="text-in num" data-wf="h" inputmode="decimal" value="' + esc(String(r1((w.h || 2600) / A.uk()))) + '">') +
+        row(t('Thickness'), '<input class="text-in num" data-wf="t" inputmode="decimal" value="' + esc(String(r1((w.t || 150) / A.uk()))) + '">') +
+        '<div class="crow"><button type="button" class="btn small primary" data-act="open" style="flex:1">' + esc(t('Open wall')) + '</button></div>' +
+        (last ? '<div class="crow"><button type="button" class="btn small danger" data-act="dellast" style="flex:1">' + esc(t('Delete this wall')) + '</button></div>' : '') +
+        (closing ? '<p class="meta-line">' + esc(t('This wall closes the room: its length follows the others.')) + '</p>' : '');
+    } else if (i >= 0 && SP.sel) {
+      var it = sp.items.find(function (x) { return x.id === SP.sel; }), m = it && modOf(it.mid);
+      if (!it || !m) { SP.sel = null; return panel(); }
+      h = '<h3 class="sp-ph">' + esc(m.params.name || t('Module')) + '</h3>' +
+        row(t('From the left'), '<input class="text-in num" data-if="x" inputmode="decimal" value="' + esc(String(r1(it.x / A.uk()))) + '">') +
+        row(t('Off the floor'), '<input class="text-in num" data-if="z" inputmode="decimal" value="' + esc(String(r1((it.z || 0) / A.uk()))) + '">') +
+        '<div class="crow"><button type="button" class="btn small" data-act="mx" aria-pressed="' + !!it.mx + '" style="flex:1">' + esc(t('Mirror left ↔ right')) + '</button></div>' +
+        '<div class="crow"><button type="button" class="btn small" data-act="edit" style="flex:1">' + esc(t('Edit module')) + '</button>' +
+        '<button type="button" class="btn small danger" data-act="rm" style="flex:1">' + esc(t('Remove from the wall')) + '</button></div>' +
+        '<div class="crow sp-addm"><button type="button" class="btn small primary" data-act="addm" style="flex:1">+ ' + esc(t('Add module')) + '</button></div>';
+    } else if (i >= 0) {
+      idle = true;
+      h = '<div class="crow"><button type="button" class="btn small primary" data-act="addm" style="flex:1">+ ' + esc(t('Add module')) + '</button></div>';
+    } else if (SP.tab === 'plan') {
+      idle = true;
+      h = '<div class="crow"><button type="button" class="btn small' + (SP.draw ? ' primary' : '') + '" data-act="draw" style="flex:1">' + esc(SP.draw ? t('Drawing: tap the corners') : t('Draw walls')) + '</button></div>' +
+        (nWalls(sp) ? '<div class="crow"><button type="button" class="btn small" data-act="dellast" style="flex:1">' + esc(t('Delete the last wall')) + '</button></div>' : '');
+    } else { idle = true; }
+    box.innerHTML = h;
+    box.classList.toggle('idle', idle);
+    box.querySelectorAll('[data-wf]').forEach(function (inp) {
+      inp.onchange = function () {
+        var k = inp.getAttribute('data-wf'), w = sp.walls[SP.sel];
+        if (k === 'name') { w.name = inp.value.trim() || w.name; }
+        else { var v = num(inp.value); if (v == null) { return; } if (k === 'len') { setLen(SP.sel, v); } else if (k === 'h') { w.h = Math.max(300, v); } else { w.t = Math.max(0, v); } }
+        done();
+      };
+    });
+    box.querySelectorAll('[data-if]').forEach(function (inp) {
+      inp.onchange = function () {
+        var it = sp.items.find(function (x) { return x.id === SP.sel; }), v = num(inp.value);
+        if (!it || v == null) { return; }
+        it[inp.getAttribute('data-if')] = Math.max(0, v); clampItems(); done();
+      };
+    });
+    box.querySelectorAll('[data-act]').forEach(function (b) {
+      b.onclick = function () {
+        var a = b.getAttribute('data-act'), it = sp.items.find(function (x) { return x.id === SP.sel; });
+        if (a === 'open') { SP.tab = SP.sel; SP.sel = null; draw(); }
+        else if (a === 'dellast') { removeLastWall(); }
+        else if (a === 'draw') { SP.draw = !SP.draw; draw(); }
+        else if (a === 'mx' && it) { it.mx = !it.mx; done(); }
+        else if (a === 'edit' && it) { A.go('#/site/' + encodeURIComponent(SP.site.id) + '/m/' + encodeURIComponent(it.mid)); }
+        else if (a === 'rm' && it) { sp.items = sp.items.filter(function (x) { return x !== it; }); SP.sel = null; done(); }
+        else if (a === 'addm') {
+          var codes = A.codesOf(SP.site);
+          A.menu(t('Add module'), SP.site.modules.filter(function (m) { return !m.comp; }).map(function (m) {
+            return { label: (codes[m.id] ? codes[m.id] + ' · ' : '') + (m.params.name || t('Module')), icon: 'plus', run: function () { addItem(m.id); } };
+          }));
+        }
+      };
+    });
+  }
+  function row(label, ctl) { return '<div class="frow-f sp-row"><span class="flbl">' + esc(label) + '</span>' + ctl + '</div>'; }
+
+  window.PPSpaces = { list: list, render: render, countLine: null };
+})();

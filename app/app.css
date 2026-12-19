@@ -1594,7 +1594,7 @@ body.desk.tab .ws-mod .t1 { white-space: normal; overflow-wrap: anywhere; line-h
 body.desk.tab .ws-mod .t2 { font-size: 12.5px; }
 /* ---- project tabs (0.3.126): the project's sections under its title, on phone, tablet and computer */
 .top.has-ptabs { flex-wrap: wrap; padding-bottom: 0; row-gap: 0; }
-.ptabs { flex: 0 0 calc(100% + 16px); margin: 2px -8px 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: #fff; border-bottom: 1px solid var(--line); }
+.ptabs { flex: 0 0 calc(100% + 16px); margin: 2px -8px 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: #fff; border-bottom: 1px solid var(--line); }
 .ptab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; padding: 6px 2px 5px; color: var(--muted); text-decoration: none;
   font-size: 11px; font-weight: 600; border-bottom: 3px solid transparent; white-space: nowrap; min-width: 0; }
 .ptab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
@@ -1782,3 +1782,43 @@ body.desk.tab .dk-app { font-size: 10.5px; }
 /* computer and tablet (0.3.144): your picture lives in the left strip only; the home bar's copy is the phone's */
 body.desk .top .avatar-btn { display: none; }
 .dash-recent + .dash-cards, .dash .empty + .dash-cards { margin-top: 22px; }
+/* how the cut list is counted (0.3.146): a box over the cut list, the cutting plan and the manual */
+.countbox { background: #fdf3cf; border: 1px solid #ecd48a; border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font-size: 13.5px; color: #3b3000; }
+.countbox .cb-h { display: block; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 4px; }
+.countbox ul { margin: 0; padding-left: 18px; }
+.countbox li { margin: 2px 0; }
+.countbox .cb-note { color: #6b5a1a; list-style: none; margin-left: -18px; font-size: 12.5px; }
+.countbox.cb-man { margin: 10px 14px; }
+.srctag { margin-left: 10px; font-size: 12px; font-weight: 700; color: #6b5a1a; background: #fdf3cf; border-radius: 8px; padding: 2px 8px; white-space: nowrap; }
+/* ---- Spaces (0.3.146) */
+.sp-pic svg { width: 100%; height: 100%; }
+.sp-pic .sp-empty { color: var(--muted); font-size: 13px; }
+.spc .sp-tabs { position: absolute; top: 0; left: 0; right: 64px; z-index: 3; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.spc .sp-tabs::-webkit-scrollbar { display: none; }
+.spc .sp-tabs button { flex: 0 0 auto; }
+.spc .sp-tabs button { border: 1px solid var(--line); background: #fff; border-radius: 18px; padding: 7px 13px; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+.spc .sp-tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.spc .csvg { touch-action: none; }
+.spc .sp-note { display: block; }
+.sp-grid { stroke: #eef1f2; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sp-wall { fill: #1d2a30; stroke: #1d2a30; stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; }
+.sp-wall.on { fill: var(--tape-deep); stroke: var(--tape-deep); }
+.sp-lbl, .sp-code, .sp-dtx { fill: var(--ink); font-weight: 700; text-anchor: middle; font-family: inherit; }
+.sp-foot { fill: #e2d4b4; stroke: #1d2a30; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sp-corner { fill: #fff; stroke: #1d2a30; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sp-corner.first { fill: var(--tape); }
+.sp-rubber { stroke: var(--tape-deep); stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.sp-wallbg { fill: #f6f7f8; stroke: #c9cfd2; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sp-floor { stroke: #1d2a30; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sp-item polygon { stroke: #1d2a30; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.sp-item .sp-hit { fill: transparent; stroke: none; cursor: grab; }
+.sp-item.on .sp-hit { stroke: var(--tape-deep); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.sp-code { paint-order: stroke; stroke: #fff; stroke-width: 3px; pointer-events: none; }
+.sp-dim { stroke: #1d2a30; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sp-ph { margin: 0 0 10px; font-size: 16px; }
+.sp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.sp-row .text-in { max-width: 150px; text-align: right; }
+.sp-pickhint { padding: 4px 2px; }
+.spc .cview .vt.on { background: var(--ink); color: #fff; }
+.spc .csvg { display: block; }
+body.desk .spc .sp-addm { display: none; }

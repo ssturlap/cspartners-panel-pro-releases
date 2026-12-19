@@ -1,13 +1,23 @@
 {
-  "version": "0.3.145",
+  "version": "0.3.146",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Home — recent projects first",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.145.rbz",
+  "title": "PanelPro Web: Spaces (part 1)",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.146.rbz",
   "notes": [
-    "Home: Recent projects come right under the welcome banner; the most-used materials and modules follow."
+    "New Spaces tab (between Composition and Cut): draw a room by tapping its corners. Walls stay straight, and tapping the first corner closes the room. Change…",
+    "Open a wall to place modules along it: they stand on the floor next to the last one, and you drag them along the wall (they snap to the wall ends, the floor…",
+    "A 3D view of the whole room, with see-through walls.",
+    "New counting: modules placed in spaces count by how many are in the spaces. Compositions that are in no space count as they are. Other modules use their own…",
+    "The cut list, cutting plan and manual show a \"How this list is counted\" box, and each module in the cut list says where its number comes from (for example…",
+    "Coming next: compositions in spaces, 3D per wall, plan and wall pages in the manual, and later doors and windows."
   ],
-  "title_es": "PanelPro Web: Inicio — primero los proyectos recientes",
+  "title_es": "PanelPro Web: Espacios (parte 1)",
   "notes_es": [
-    "Inicio: Proyectos recientes van justo debajo del saludo; después siguen los materiales y módulos más usados."
+    "Nueva pestaña Espacios (entre Composición y Corte): dibuje un cuarto tocando sus esquinas. Las paredes quedan rectas, y al tocar la primera esquina el…",
+    "Abra una pared para colocar módulos en ella: quedan en el piso junto al último, y se arrastran a lo largo de la pared (se ajustan a los extremos, al piso y…",
+    "Vista 3D del cuarto completo, con paredes transparentes.",
+    "Nuevo conteo: los módulos colocados en espacios cuentan según cuántos hay en los espacios. Las composiciones que no están en ningún espacio cuentan tal…",
+    "La lista de corte, el plan de corte y el manual muestran un cuadro \"Cómo se cuenta esta lista\", y cada módulo en la lista de corte dice de dónde sale su…",
+    "Próximamente: composiciones en espacios, 3D por pared, páginas de plano y paredes en el manual, y después puertas y ventanas."
   ]
 }

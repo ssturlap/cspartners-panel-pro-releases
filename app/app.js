@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.145';
-  var BUILD = 'a29ff643b5';
+  var VERSION = '0.3.146';
+  var BUILD = '21cd6bc093';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -63,7 +63,7 @@
     'Sheets (estimate incl. 15% waste)': 'Tableros (estimado con 15% de desperdicio)', 'Toe kick bars (4 m)': 'Barras de zócalo (4 m)',
     'bars': 'barras', 'bar': 'barra', 'pieces': 'piezas', 'Saved': 'Guardado', 'Added to the site': 'Agregado a la obra',
     'Deleted': 'Eliminado', 'Delete this site and its modules?': '¿Eliminar esta obra y sus módulos?',
-    'In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.': 'En 3D: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo. Arrastre el espacio vacío para girar la vista.', 'in compositions': 'en composiciones', 'Delete this picture': 'Eliminar esta imagen', 'Delete this picture?': '¿Eliminar esta imagen?', 'It cannot be undone.': 'No se puede deshacer.', 'Deleting single pictures needs the server update (cloud deploy).': 'Para eliminar imágenes sueltas hace falta actualizar el servidor (cloud deploy).', 'Suggest changes to the app': 'Sugerir cambios a la app', 'note': 'nota', 'notes': 'notas', 'My account': 'Mi cuenta', 'Compose|tab': 'Compos.', 'Cut|tab': 'Corte', 'Plan|tab': 'Plan', 'Manual|tab': 'Manual', '3D is for viewing: tap a door or drawer to open it. Switch to 2D to add, move or edit modules.': 'El 3D es solo para ver: toque una puerta o gaveta para abrirla. Cambie a 2D para agregar, mover o editar módulos.', 'Switch to 2D': 'Cambiar a 2D', 'Switch to 2D to add modules.': 'Cambie a 2D para agregar módulos.', 'Right-click a module for Edit, Duplicate, Mirror, Make independent. Ctrl+Z undoes.': 'Clic derecho en un módulo: Editar, Duplicar, Espejo, Independizar. Ctrl+Z deshace.', 'not in a composition': 'sueltos', 'not in a composition|one': 'suelto', 'Remove a copy from the composition first.': 'Primero quite una copia de la composición.', 'This module is used in several places': 'Este módulo se usa en varios lugares', 'stand-alone': 'independiente', 'Your changes can go to every copy, or only to this one.': 'Sus cambios pueden ir a todas las copias o solo a esta.', 'Change all copies': 'Cambiar todas las copias', 'Every composition updates': 'Se actualizan todas las composiciones', 'Only this copy': 'Solo esta copia', 'It becomes a new module': 'Pasa a ser un módulo nuevo', 'Save as a new module': 'Guardar como módulo nuevo', 'The copies keep the module as it was': 'Las copias conservan el módulo como estaba',
+    'In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.': 'En 3D: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo. Arrastre el espacio vacío para girar la vista.', 'in compositions': 'en composiciones', 'Space': 'Espacio', 'New space': 'Nuevo espacio', 'No walls yet': 'Aún sin paredes', 'Draw your first space': 'Dibuje su primer espacio', 'Draw the walls of a room, then place your modules along them. When a project has spaces, the cut list counts what they hold.': 'Dibuje las paredes de un cuarto y luego coloque sus módulos a lo largo de ellas. Cuando un proyecto tiene espacios, la lista de corte cuenta lo que contienen.', 'Delete this space?': '¿Eliminar este espacio?', 'Name of the space': 'Nombre del espacio', 'Plan': 'Plano', 'Draw walls': 'Dibujar paredes', 'Drawing: tap the corners': 'Dibujando: toque las esquinas', 'Tap the corners of the room: the walls snap straight. Tap the first corner to close it.': 'Toque las esquinas del cuarto: las paredes quedan rectas. Toque la primera esquina para cerrarlo.', 'Drag the modules along the wall. Dimensions in mm': 'Arrastre los módulos a lo largo de la pared. Medidas en mm', 'Drag the modules along the wall. Dimensions in cm': 'Arrastre los módulos a lo largo de la pared. Medidas en cm', 'Draw the walls on the plan, then open a wall (its tab above) to place modules on it.': 'Dibuje las paredes en el plano y luego abra una pared (su pestaña arriba) para colocar módulos en ella.', 'The whole room. Open a wall to place or move its modules.': 'El cuarto completo. Abra una pared para colocar o mover sus módulos.', 'in this space': 'en este espacio', 'Tap a module to put it on this wall, on the floor after the others. Drag it where it goes; it snaps to the wall’s ends, the floor and the other modules.': 'Toque un módulo para ponerlo en esta pared, en el piso después de los demás. Arrástrelo a su lugar; se ajusta a los extremos de la pared, al piso y a los otros módulos.', 'This module cannot be built.': 'Este módulo no se puede construir.', 'It does not fit on the floor of this wall: placed at its end; move it where it goes.': 'No cabe en el piso de esta pared: quedó al final; muévalo a su lugar.', 'Delete this wall': 'Eliminar esta pared', 'Delete the last wall': 'Eliminar la última pared', 'This wall closes the room: its length follows the others.': 'Esta pared cierra el cuarto: su largo sigue a las demás.', 'Remove from the wall': 'Quitar de la pared', 'Mirror left ↔ right': 'Espejo izquierda ↔ derecha', 'Height': 'Alto', 'own count': 'cantidad', 'How this list is counted': 'Cómo se cuenta esta lista', 'Spaces': 'Espacios', 'Compositions outside spaces': 'Composiciones fuera de espacios', 'By their own count': 'Por su cantidad', 'Counted through their space (not again on their own):': 'Se cuentan dentro de su espacio (no otra vez por separado):', 'the cut list uses this number': 'la lista de corte usa este número', 'This module is in a space: the spaces give its number.': 'Este módulo está en un espacio: los espacios dan su número.', 'module': 'módulo', 'Delete this picture': 'Eliminar esta imagen', 'Delete this picture?': '¿Eliminar esta imagen?', 'It cannot be undone.': 'No se puede deshacer.', 'Deleting single pictures needs the server update (cloud deploy).': 'Para eliminar imágenes sueltas hace falta actualizar el servidor (cloud deploy).', 'Suggest changes to the app': 'Sugerir cambios a la app', 'note': 'nota', 'notes': 'notas', 'My account': 'Mi cuenta', 'Compose|tab': 'Compos.', 'Cut|tab': 'Corte', 'Plan|tab': 'Plan', 'Manual|tab': 'Manual', '3D is for viewing: tap a door or drawer to open it. Switch to 2D to add, move or edit modules.': 'El 3D es solo para ver: toque una puerta o gaveta para abrirla. Cambie a 2D para agregar, mover o editar módulos.', 'Switch to 2D': 'Cambiar a 2D', 'Switch to 2D to add modules.': 'Cambie a 2D para agregar módulos.', 'Right-click a module for Edit, Duplicate, Mirror, Make independent. Ctrl+Z undoes.': 'Clic derecho en un módulo: Editar, Duplicar, Espejo, Independizar. Ctrl+Z deshace.', 'not in a composition': 'sueltos', 'not in a composition|one': 'suelto', 'Remove a copy from the composition first.': 'Primero quite una copia de la composición.', 'This module is used in several places': 'Este módulo se usa en varios lugares', 'stand-alone': 'independiente', 'Your changes can go to every copy, or only to this one.': 'Sus cambios pueden ir a todas las copias o solo a esta.', 'Change all copies': 'Cambiar todas las copias', 'Every composition updates': 'Se actualizan todas las composiciones', 'Only this copy': 'Solo esta copia', 'It becomes a new module': 'Pasa a ser un módulo nuevo', 'Save as a new module': 'Guardar como módulo nuevo', 'The copies keep the module as it was': 'Las copias conservan el módulo como estaba',
     'Compositions': 'Composiciones', 'New composition': 'Nueva composición', 'module placed': 'módulo colocado', 'modules placed': 'módulos colocados', 'Start your first composition': 'Empiece su primera composición', 'Place the modules that go together (a kitchen wall, a closet…). Modules you do not place stay stand-alone; the same module can be placed many times.': 'Coloque los módulos que van juntos (una pared de cocina, un clóset…). Los módulos que no coloque quedan independientes; el mismo módulo se puede colocar muchas veces.', 'Rename': 'Renombrar', 'Delete this composition?': '¿Eliminar esta composición?', 'Its modules stay in the project.': 'Sus módulos siguen en el proyecto.', 'Name of the composition': 'Nombre de la composición', 'Rename this composition': 'Renombrar esta composición', 'Project modules': 'Módulos del proyecto', 'placed': 'colocado(s)', 'Tap a module to place a copy here. The same module can go in many times; the cut list counts every copy.': 'Toque un módulo para colocar una copia aquí. El mismo módulo puede ir muchas veces; la lista de corte cuenta cada copia.', 'Remove from this composition': 'Quitar de esta composición', 'This composition is empty. Add the modules to place here; the same module can go in many times.': 'Esta composición está vacía. Agregue los módulos a colocar aquí; el mismo módulo puede ir muchas veces.', 'Panels over modules': 'Paneles sobre módulos', 'Panels over modules: top, back and sides…': 'Paneles sobre módulos: tope, panel trasero y laterales…', 'Tap the modules the panels go over (on every wall they cover), then Next.': 'Toque los módulos que cubren los paneles (en cada pared que cubren) y luego Siguiente.', 'Tap the modules the panels go over, then Next.': 'Toque los módulos que cubren los paneles y luego Siguiente.',
     'Mirror left ↔ right': 'Espejo izquierda ↔ derecha', 'Mirror top ↔ bottom': 'Espejo arriba ↔ abajo', 'Move': 'Mover', 'Duplicate (another copy)': 'Duplicar (otra copia)', 'Make independent': 'Hacer independiente', 'Made independent: it is a module of its own now.': 'Ahora es un módulo independiente.', 'Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.': 'Moviendo: haga clic para soltarlo, Esc para cancelar. Mantenga Alt para subirlo o bajarlo.', 'Right-click a module for Edit, Duplicate, Mirror, Make independent (3D: also Move; drag to turn the view). Ctrl+Z undoes.': 'Clic derecho en un módulo: Editar, Duplicar, Espejo, Hacer independiente (en 3D también Mover; arrastre para girar la vista). Ctrl+Z deshace.',
     'It does not build': 'No se puede construir', 'warning': 'aviso', 'warnings': 'avisos', 'and hardware': 'y herrajes', 'Saving…': 'Guardando…', 'Not connected to your account yet.': 'Todavía no hay conexión con su cuenta.', 'Could not save to your account: ': 'No se pudo guardar en su cuenta: ',
@@ -210,16 +210,74 @@
     return (s.layouts || []).reduce(function (a, l) { return a + l.items.filter(function (it) { return it.mid === mid; }).length; }, 0);
   }
   function ownOf(m) { return m.own != null ? m.own : (m.solo != null ? m.solo : (m.qty || 1)); }
-  function totalOf(s, m) { return Math.max(ownOf(m), placedOf(s, m.id)); }
+  // Spaces (0.3.146): where each module's units come from. A module in a space counts what the spaces
+  // hold (placed alone, or inside a composition placed there) plus the compositions that are in no
+  // space; its own count is not added. A module in no space keeps the composition rule (own count,
+  // compositions use it first). A composition placed in a space counts only through the space.
+  function countMap(s) {
+    var inSp = {}, S = {}, C = {};
+    var add = function (o, mid, label, n) { (o[mid] = o[mid] || {})[label] = ((o[mid] || {})[label] || 0) + n; };
+    (s.spaces || []).forEach(function (sp) {
+      (sp.items || []).forEach(function (it) {
+        if (it.mid) { add(S, it.mid, sp.name, 1); }
+        else if (it.lid) {
+          var l = (s.layouts || []).find(function (x) { return x.id === it.lid; });
+          if (!l) { return; }
+          inSp[l.id] = true;
+          l.items.forEach(function (li) { add(S, li.mid, sp.name, 1); });
+        }
+      });
+    });
+    (s.layouts || []).forEach(function (l) { if (!inSp[l.id]) { l.items.forEach(function (li) { add(C, li.mid, l.name, 1); }); } });
+    return { S: S, C: C, inSp: inSp };
+  }
+  function sumOf(o) { return o ? Object.keys(o).reduce(function (a, k) { return a + o[k]; }, 0) : 0; }
+  function totalOf(s, m, cm) {
+    cm = cm || countMap(s);
+    if (cm.S[m.id]) { return sumOf(cm.S[m.id]) + sumOf(cm.C[m.id]); }
+    return Math.max(ownOf(m), placedOf(s, m.id));
+  }
+  // where a module's number comes from: [[label, n, kind]] (kind: space / comp / own)
+  function sourcesOf(s, m, cm) {
+    cm = cm || countMap(s);
+    var out = [], S = cm.S[m.id], C = cm.C[m.id];
+    Object.keys(S || {}).forEach(function (k) { out.push([k, S[k], 'space']); });
+    Object.keys(C || {}).forEach(function (k) { out.push([k, C[k], 'comp']); });
+    if (!S) { var extra = Math.max(ownOf(m), placedOf(s, m.id)) - sumOf(C); if (extra > 0) { out.push([t('own count'), extra, 'own']); } }
+    return out;
+  }
+  // the box over the cut list, the cutting plan and the manual: how this list is counted
+  function countBox(s) {
+    if (!s.modules.length) { return ''; }
+    var cm = countMap(s), sp = {}, cp = {}, own = [];
+    s.modules.forEach(function (m) {
+      if (m.comp) { return; }
+      sourcesOf(s, m, cm).forEach(function (x) {
+        if (x[2] === 'space') { sp[x[0]] = (sp[x[0]] || 0) + x[1]; }
+        else if (x[2] === 'comp') { cp[x[0]] = (cp[x[0]] || 0) + x[1]; }
+        else { own.push(esc(m.params.name || presetLabel(m.params.type)) + ' ×' + x[1]); }
+      });
+    });
+    var mods = function (n) { return n + ' ' + t(n === 1 ? 'module' : 'modules'); };
+    var line = function (label, o) { var k = Object.keys(o); return k.length ? '<li><b>' + esc(label) + ':</b> ' + k.map(function (x) { return esc(x) + ' (' + mods(o[x]) + ')'; }).join(', ') + '</li>' : ''; };
+    var hasSp = (s.spaces || []).length;
+    var skipped = hasSp ? (s.layouts || []).filter(function (l) { return cm.inSp[l.id]; }).map(function (l) { return esc(l.name); }) : [];
+    return '<div class="countbox"><b class="cb-h">' + esc(t('How this list is counted')) + '</b><ul>' +
+      line(t('Spaces'), sp) + line(hasSp ? t('Compositions outside spaces') : t('Compositions'), cp) +
+      (own.length ? '<li><b>' + esc(t('By their own count')) + ':</b> ' + own.join(', ') + '</li>' : '') +
+      (skipped.length ? '<li class="cb-note">' + esc(t('Counted through their space (not again on their own):')) + ' ' + skipped.join(', ') + '</li>' : '') +
+      '</ul></div>';
+  }
   function soloOf(m) { return m.solo != null ? m.solo : (m.qty || 1); }   // units not in any composition
   function syncQty(s) {
     if (!s.layouts) { return; }
+    var cm = countMap(s);
     s.modules.forEach(function (m) {
       var n = placedOf(s, m.id);
       // before 0.3.123 the count was stand-alone units + copies placed: the total stays what it was
       if (m.own == null) { m.own = (m.solo != null ? m.solo : (m.qty || 1)) + n; }
       if (Math.max(m.own, n) < 1) { m.own = 1; }           // a module always counts at least once
-      var q = Math.max(m.own, n);
+      var q = cm.S[m.id] ? totalOf(s, m, cm) : Math.max(m.own, n);
       m.solo = q - n;
       if (q > 1) { m.qty = q; } else { delete m.qty; }
     });
@@ -244,6 +302,12 @@
     var ids = {};
     s.modules.forEach(function (m) { ids[m.id] = true; });
     s.layouts.forEach(function (l) { l.items = l.items.filter(function (it) { return ids[it.mid]; }); l.comps = l.comps || []; });
+    // spaces keep only what still exists (a module or a composition removed is gone from them too)
+    if (s.spaces) {
+      var lids = {};
+      s.layouts.forEach(function (l) { lids[l.id] = true; });
+      s.spaces.forEach(function (sp) { sp.items = (sp.items || []).filter(function (it) { return it.mid ? ids[it.mid] : lids[it.lid]; }); });
+    }
     // pieces made by "Panels over modules" live in one composition only: gone from it, gone
     var drop = s.modules.filter(function (m) { return m.comp && !placedOf(s, m.id); });
     if (drop.length) { s.modules = s.modules.filter(function (m) { return drop.indexOf(m) < 0; }); }
@@ -505,6 +569,7 @@
     download: '<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>',
     upload: '<path d="M12 15V4M8 8l4-4 4 4M5 20h14"/>',
     layout: '<path d="M3 20h18M5 20V10h5v10M12 20V6h7v14"/>',
+    space: '<path d="M4 20V5h16v15"/><path d="M4 20h16M8 20v-5h4v5"/>',
     mods: '<rect x="4" y="4" width="7" height="16" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
     sheet: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 12h18M11 4v16"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
@@ -563,6 +628,7 @@
       if (p[2] === 'renders') { return renderGallery(s); }
       if (p[2] === 'opt') { return renderOpt(s, false); }
       if (p[2] === 'compose') { return p[3] ? window.PPCompose.render(s, p[3]) : window.PPCompose.list(s); }
+      if (p[2] === 'spaces') { return p[3] ? window.PPSpaces.render(s, p[3]) : window.PPSpaces.list(s); }
       return renderSite(s);
     }
     if (p[0] === 'newsite') { location.replace('#/'); return; }
@@ -1020,9 +1086,10 @@
     if (!s) { return ''; }
     var sec = p[2] || '';
     var modsOn = !sec || sec === 'm' || sec === 'new' || sec === 'pick';
-    if (!desk() && sec && sec !== 'compose' && sec !== 'cut' && sec !== 'opt' && sec !== 'manual' && sec !== 'renders') { return ''; }
+    if (!desk() && sec && sec !== 'compose' && sec !== 'spaces' && sec !== 'cut' && sec !== 'opt' && sec !== 'manual' && sec !== 'renders') { return ''; }
     var base = '#/site/' + encodeURIComponent(s.id), ph = !desk();
-    var tabs = [['', 'mods', 'Modules', modsOn], ['/compose', 'layout', ph ? 'Compose|tab' : 'Composition', sec === 'compose'], ['/cut', 'cut', 'Cut|tab', sec === 'cut'],
+    var tabs = [['', 'mods', 'Modules', modsOn], ['/compose', 'layout', ph ? 'Compose|tab' : 'Composition', sec === 'compose'],
+      ['/spaces', 'space', 'Spaces', sec === 'spaces'], ['/cut', 'cut', 'Cut|tab', sec === 'cut'],
       ['/opt', 'sheet', 'Plan|tab', sec === 'opt'], ['/manual', 'doc', 'Manual|tab', sec === 'manual'], ['/renders', 'camera', 'Renders', sec === 'renders']];
     return '<nav class="ptabs" aria-label="' + esc(t('Project')) + '">' + tabs.map(function (x) {
       return '<a class="ptab' + (x[3] ? ' on' : '') + '" href="' + base + x[0] + '"' + (x[3] ? ' aria-current="page"' : '') + '>' + menuIcon(x[1]) + '<span>' + esc(t(x[2])) + '</span></a>';
@@ -2796,6 +2863,7 @@
     body.scrollTop = scrollY;
     body.querySelectorAll('[data-qty]').forEach(function (b) {
       b.onclick = function () {
+        if (E.mod && countMap(E.site).S[E.mod.id]) { toast(t('This module is in a space: the spaces give its number.')); return; }
         var n = E.mod ? placedOf(E.site, E.mod.id) : 0, v = E.qty + Number(b.getAttribute('data-qty'));
         if (v < n) { toast(t('Remove a copy from the composition first.')); return; }   // the compositions use them
         E.qty = Math.max(1, Math.min(99, v));
@@ -3239,6 +3307,10 @@
   }
   // under How many: how many of them the compositions use, and how many are left on their own
   function qtyNote() {
+    var cm = E.mod ? countMap(E.site) : null;
+    if (cm && cm.S[E.mod.id]) {
+      return esc(sourcesOf(E.site, E.mod, cm).map(function (x) { return x[0] + ' ' + x[1]; }).join(' + ')) + ' · ' + esc(t('the cut list uses this number'));
+    }
     var n = E.mod ? placedOf(E.site, E.mod.id) : 0;
     if (!n) { return ''; }
     var loose = E.qty - n;
@@ -3400,6 +3472,7 @@
 
   // ------------------------------------------------------------------ screens: cut list
   function projectData(s, withParts) {
+    normSite(s);   // the counts (spaces, compositions, own) are up to date before the list is made
     var r = Engine.call('project', { modules: s.modules, codes_state: s.codes_state || null, lang: lang, names: prefs.names, opt: prefs.opt, with_parts: !!withParts });
     if (JSON.stringify(r.codes_state) !== JSON.stringify(s.codes_state || null)) { s.codes_state = r.codes_state; persist(); }
     return r;
@@ -3415,9 +3488,17 @@
       byCode[r.code].rows.push(r);
     });
     var rowRefs = [], modRefs = [];
-    var html = order.map(function (c) {
+    var codes = codesOf(s), cm = countMap(s), byBase = {};
+    s.modules.forEach(function (m) { if (codes[m.id]) { byBase[codes[m.id]] = m; } });
+    var tagOf = function (c) {   // on a module's first section: where its number comes from
+      var m = byBase[c];
+      if (!m) { return ''; }
+      var src = sourcesOf(s, m, cm), tot = src.reduce(function (a, x) { return a + x[1]; }, 0);
+      return src.length ? '<span class="srctag">×' + tot + ' · ' + esc(src.map(function (x) { return x[0] + (src.length > 1 ? ' ' + x[1] : ''); }).join(' + ')) + '</span>' : '';
+    };
+    var html = countBox(s) + order.map(function (c) {
       var g = byCode[c], mi = modRefs.push(g) - 1, allOn = g.rows.every(fullEdges);
-      return '<section class="cut-mod"><h3><span class="code">' + esc(c) + '</span>' + esc(g.name) +
+      return '<section class="cut-mod"><h3><span class="code">' + esc(c) + '</span>' + esc(g.name) + tagOf(c) +
         '<button type="button" class="eb all mod' + (allOn ? ' on' : '') + '" data-ebmod="' + mi + '" aria-pressed="' + allOn + '" title="' +
         esc(t(allOn ? 'Remove edge banding from every panel of this module' : 'Edge band every side of every panel of this module')) + '">' +
         esc(t('Edge banding')) + ': ' + esc(t('All')) + '</button></h3><table class="cut-tab"><tbody>' +
@@ -3689,6 +3770,7 @@
     show(
       '<header class="top"><button type="button" class="icon-btn" id="back" aria-label="' + esc(t('Back')) + '">‹</button>' +
       '<h1>' + esc(t('Project manual')) + '<span class="sub">' + esc(s.name) + '</span></h1></header>' +
+      countBox(s).replace('class="countbox"', 'class="countbox cb-man"') +
       '<div class="manpage" id="manHost"><p class="meta-line">' + esc(t('Loading…')) + '</p></div>' +
       '<div class="dock"><button type="button" class="btn primary" id="manPrint">' + esc(t('Print / save PDF')) + '</button></div>'
     );
@@ -3815,7 +3897,7 @@
     if (!d) { body.innerHTML = '<div class="empty"><h2>' + esc(t('No modules yet')) + '</h2></div>'; return; }
     var R = window.PPReports, ctx = { t: t, show: L, units: U(), es: lang === 'es', settings: { opt: prefs.opt } };
     var tc = R.totalCost(d, ctx);
-    var html = '<div class="cards stats">' +
+    var html = countBox(s) + '<div class="cards stats">' +
       '<div class="stat"><b>' + d.sheets + '</b><span>' + esc(t(d.sheets === 1 ? 'sheet' : 'sheets')) + '</span></div>' +
       '<div class="stat"><b>' + fmt(d.tape_m) + ' m</b><span>' + esc(t('edge tape')) + ' (+' + fmt(d.settings.tape_extra) + ' %)</span></div>' +
       (tc ? '<div class="stat"><b>' + esc(R.money(tc, ctx)) + '</b><span>' + esc(t('Estimated cost')) + '</span></div>' : '') +
@@ -4134,7 +4216,7 @@
   // Helpers for the composition view (web/compose.js).
   window.PPApp = {
     t: t, esc: esc, fmt: fmt, L: L, LU: LU, U: U, show: show, go: go, menu: menu, toast: toast, openPad: openPad,
-    persist: function () { persist(); }, saveNow: saveNow, codesOf: codesOf, normSite: normSite, editFrom: function (o) { editFrom = o; }, mirroredBuild: mirroredBuild, placedOf: placedOf, suggestItem: suggestItem, syncQty: syncQty, soloOf: soloOf, totalOf: totalOf, copyLeaves: copyLeaves, touch: function (x) { touch(x); }, codeSort: codeSort, dimsOf: dimsOf, matInfo: matInfo,
+    persist: function () { persist(); }, saveNow: saveNow, codesOf: codesOf, normSite: normSite, editFrom: function (o) { editFrom = o; }, mirroredBuild: mirroredBuild, placedOf: placedOf, suggestItem: suggestItem, countMap: countMap, countBox: countBox, syncQty: syncQty, soloOf: soloOf, totalOf: totalOf, copyLeaves: copyLeaves, touch: function (x) { touch(x); }, codeSort: codeSort, dimsOf: dimsOf, matInfo: matInfo,
     viewer: ensureViewer, vtTip: vtTip, sideLabel: sideLabel, has3d: function () { ensureViewer(); return has3d; }, dimsShown: dimsShown, openRender: openRender, openShare: openShare, shareRefresh: shareRefresh,
     loadPref: load, savePref: save, uid: uid, menuItemHtml: menuItemHtml, version: VERSION, build: BUILD, checkUpdate: checkUpdate, ask: ask, vtBtn: vtBtn, setOpenBtn: setOpenBtn, diagBtn: diagBtn, wireDiag: wireDiag, lang: function () { return lang; }, site: site, uk: uk,
     prefsOpt: function () { return prefs.opt; }, shareFile: shareFile, pickFile: pickFile,
