@@ -1,13 +1,13 @@
 {
-  "version": "0.3.131",
-  "date": "2026-12-18",
-  "title": "Manual: loose panels on one simple page",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.131.rbz",
+  "version": "0.3.132",
+  "date": "2026-12-19",
+  "title": "Share link: 2D from every side, pictures on the phone",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.132.rbz",
   "notes": [
-    "A loose panel's page in the manual (plugin and PanelPro Web) no longer shows six views and door / drawer / hinge counts: it shows its length, width,…"
+    "The 2D drawing has Front, Right, Back and Left, each with its width and height. The 3D view lost its Front button (2D shows the front). On the phone a…"
   ],
-  "title_es": "Manual: paneles sueltos en una página simple",
+  "title_es": "Enlace compartido: 2D de todos los lados, imágenes en el teléfono",
   "notes_es": [
-    "La página de un panel suelto en el manual (plugin y PanelPro Web) ya no muestra seis vistas ni conteos de puertas, gavetas y bisagras: muestra su largo,…"
+    "El dibujo 2D tiene Frente, Derecha, Atrás e Izquierda, cada uno con su ancho y alto. La vista 3D ya no tiene el botón Frente (el 2D muestra el frente). En…"
   ]
 }
