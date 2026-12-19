@@ -1,13 +1,13 @@
 {
-  "version": "0.3.125",
+  "version": "0.3.126",
   "date": "2026-12-18",
-  "title": "PanelPro Web: a tablet layout",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.125.rbz",
+  "title": "PanelPro Web: project tabs",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.126.rbz",
   "notes": [
-    "On a tablet (a wide touch screen) the app has its own touch layout instead of a squeezed computer screen: a slim strip of icons with short names instead of…"
+    "Every project screen has the project's sections as tabs under its title — Modules, Composition, Cut list, Plan, Manual and Renders — on the phone, the…"
   ],
-  "title_es": "PanelPro Web: diseño para tableta",
+  "title_es": "PanelPro Web: pestañas del proyecto",
   "notes_es": [
-    "En una tableta (pantalla táctil ancha) la aplicación tiene su propio diseño táctil en lugar de una pantalla de computadora apretada: una franja delgada de…"
+    "Cada pantalla del proyecto tiene sus secciones como pestañas bajo el título — Módulos, Composición, Corte, Plan, Manual y Renders — en el teléfono, la…"
   ]
 }

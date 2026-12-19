@@ -70,17 +70,8 @@
     var out = '<div class="dk-brand"><span class="dk-mark"><i></i><i></i><i></i></span><span><b>CS<span class="acc">Partners</span></b> · Panel Pro</span></div>';
     if (sp) { out += '<button type="button" class="dk-space" id="dkSpace"><small>' + esc(t('Projects')) + '</small><span>' + esc(sp.name) + '</span><em>▾</em></button>'; }
     out += '<nav class="dk-navs">' + navItem('#/', 'home', 'Dashboard', !p[0]) +
-      navItem('#/projects', 'projects', 'Projects', p[0] === 'projects' || (p[0] === 'site' && !site));
-    if (site) {
-      var base = '#/site/' + encodeURIComponent(site.id);
-      out += '<div class="dk-proj"><div class="dk-proj-name" title="' + esc(site.name) + '">' + esc(site.name) + '</div>' +
-        navItem(base, 'modules', 'Modules', !p[2] || p[2] === 'm' || p[2] === 'new' || p[2] === 'pick', true) +
-        navItem(base + '/compose', 'compose', 'Composition', p[2] === 'compose', true) +
-        navItem(base + '/cut', 'cut', 'Cut list', p[2] === 'cut', true) +
-        navItem(base + '/opt', 'opt', 'Cutting plan', p[2] === 'opt', true) +
-        navItem(base + '/manual', 'doc', 'Project manual', p[2] === 'manual', true) +
-        navItem(base + '/renders', 'gallery', 'Renders', p[2] === 'renders', true) + '</div>';
-    }
+      navItem('#/projects', 'projects', 'Projects', p[0] === 'projects' || p[0] === 'site');
+    // the open project's sections are tabs under its title (0.3.126), not in the sidebar
     out += navItem('#/materials', 'materials', 'Materials', p[0] === 'materials');
     out += navItem('#/hardware', 'hardware', 'Accessories', p[0] === 'hardware');
     out += navItem('#/catalog', 'modules', 'Module catalog', p[0] === 'catalog');

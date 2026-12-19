@@ -1599,3 +1599,20 @@ body.desk.tab .cpick-row b { white-space: normal; overflow-wrap: anywhere; line-
 body.desk.tab .cpick-row small { white-space: normal; line-height: 1.25; }
 body.desk.tab .cpick-row .cpick-n { order: 5; margin-left: 36px; }
 body.desk.tab .cpanel { width: 320px; }
+/* ---- project tabs (0.3.126): the project's sections under its title, on phone, tablet and computer */
+.top.has-ptabs { flex-wrap: wrap; padding-bottom: 0; row-gap: 0; }
+.ptabs { flex: 0 0 calc(100% + 16px); margin: 2px -8px 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: #fff; border-bottom: 1px solid var(--line); }
+.ptab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; padding: 6px 2px 5px; color: var(--muted); text-decoration: none;
+  font-size: 11px; font-weight: 600; border-bottom: 3px solid transparent; white-space: nowrap; min-width: 0; }
+.ptab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.ptab .mi { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ptab.on { color: var(--ink); border-bottom-color: var(--tape-deep); }
+.ptab:active { background: #f4f6f7; }
+body.ptabs-on:not(.desk) .compose { height: calc(100vh - 48px - 55px - var(--safe-t)); }
+/* computer and tablet: a row of tabs with the icon beside the name, under the title bar */
+body.desk .top.has-ptabs { padding-bottom: 0; }
+body.desk .ptabs { flex: 0 0 calc(100% + 32px); margin: 6px -16px 0; display: flex; gap: 2px; padding: 0 12px; background: #fff; }
+body.desk .ptab { flex-direction: row; gap: 7px; min-height: 42px; padding: 6px 14px 5px; font-size: 13.5px; flex: none; }
+body.desk .ptab .mi { width: 18px; height: 18px; }
+body.desk .ptab:hover { color: var(--ink); background: #f6f8f8; }
+body.desk.tab .ptab { min-height: 48px; padding: 6px 16px 5px; font-size: 14px; }

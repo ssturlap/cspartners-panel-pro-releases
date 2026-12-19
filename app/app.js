@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.125';
-  var BUILD = '7a2d6c4a51';
+  var VERSION = '0.3.126';
+  var BUILD = '3d0985376e';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -63,7 +63,7 @@
     'Sheets (estimate incl. 15% waste)': 'Tableros (estimado con 15% de desperdicio)', 'Toe kick bars (4 m)': 'Barras de zócalo (4 m)',
     'bars': 'barras', 'bar': 'barra', 'pieces': 'piezas', 'Saved': 'Guardado', 'Added to the site': 'Agregado a la obra',
     'Deleted': 'Eliminado', 'Delete this site and its modules?': '¿Eliminar esta obra y sus módulos?',
-    'In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.': 'En 3D: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo. Arrastre el espacio vacío para girar la vista.', 'in compositions': 'en composiciones', '3D is for viewing: tap a door or drawer to open it. Switch to 2D to add, move or edit modules.': 'El 3D es solo para ver: toque una puerta o gaveta para abrirla. Cambie a 2D para agregar, mover o editar módulos.', 'Switch to 2D': 'Cambiar a 2D', 'Switch to 2D to add modules.': 'Cambie a 2D para agregar módulos.', 'Right-click a module for Edit, Duplicate, Mirror, Make independent. Ctrl+Z undoes.': 'Clic derecho en un módulo: Editar, Duplicar, Espejo, Independizar. Ctrl+Z deshace.', 'not in a composition': 'sueltos', 'not in a composition|one': 'suelto', 'Remove a copy from the composition first.': 'Primero quite una copia de la composición.', 'This module is used in several places': 'Este módulo se usa en varios lugares', 'stand-alone': 'independiente', 'Your changes can go to every copy, or only to this one.': 'Sus cambios pueden ir a todas las copias o solo a esta.', 'Change all copies': 'Cambiar todas las copias', 'Every composition updates': 'Se actualizan todas las composiciones', 'Only this copy': 'Solo esta copia', 'It becomes a new module': 'Pasa a ser un módulo nuevo', 'Save as a new module': 'Guardar como módulo nuevo', 'The copies keep the module as it was': 'Las copias conservan el módulo como estaba',
+    'In 3D: drag a module to move it along the floor, hold Alt while dragging to raise or lower it. Drag the empty space to turn the view.': 'En 3D: arrastre un módulo para moverlo por el piso; mantenga Alt mientras arrastra para subirlo o bajarlo. Arrastre el espacio vacío para girar la vista.', 'in compositions': 'en composiciones', 'Compose|tab': 'Compos.', 'Cut|tab': 'Corte', 'Plan|tab': 'Plan', 'Manual|tab': 'Manual', '3D is for viewing: tap a door or drawer to open it. Switch to 2D to add, move or edit modules.': 'El 3D es solo para ver: toque una puerta o gaveta para abrirla. Cambie a 2D para agregar, mover o editar módulos.', 'Switch to 2D': 'Cambiar a 2D', 'Switch to 2D to add modules.': 'Cambie a 2D para agregar módulos.', 'Right-click a module for Edit, Duplicate, Mirror, Make independent. Ctrl+Z undoes.': 'Clic derecho en un módulo: Editar, Duplicar, Espejo, Independizar. Ctrl+Z deshace.', 'not in a composition': 'sueltos', 'not in a composition|one': 'suelto', 'Remove a copy from the composition first.': 'Primero quite una copia de la composición.', 'This module is used in several places': 'Este módulo se usa en varios lugares', 'stand-alone': 'independiente', 'Your changes can go to every copy, or only to this one.': 'Sus cambios pueden ir a todas las copias o solo a esta.', 'Change all copies': 'Cambiar todas las copias', 'Every composition updates': 'Se actualizan todas las composiciones', 'Only this copy': 'Solo esta copia', 'It becomes a new module': 'Pasa a ser un módulo nuevo', 'Save as a new module': 'Guardar como módulo nuevo', 'The copies keep the module as it was': 'Las copias conservan el módulo como estaba',
     'Compositions': 'Composiciones', 'New composition': 'Nueva composición', 'module placed': 'módulo colocado', 'modules placed': 'módulos colocados', 'Start your first composition': 'Empiece su primera composición', 'Place the modules that go together (a kitchen wall, a closet…). Modules you do not place stay stand-alone; the same module can be placed many times.': 'Coloque los módulos que van juntos (una pared de cocina, un clóset…). Los módulos que no coloque quedan independientes; el mismo módulo se puede colocar muchas veces.', 'Rename': 'Renombrar', 'Delete this composition?': '¿Eliminar esta composición?', 'Its modules stay in the project.': 'Sus módulos siguen en el proyecto.', 'Name of the composition': 'Nombre de la composición', 'Rename this composition': 'Renombrar esta composición', 'Project modules': 'Módulos del proyecto', 'placed': 'colocado(s)', 'Tap a module to place a copy here. The same module can go in many times; the cut list counts every copy.': 'Toque un módulo para colocar una copia aquí. El mismo módulo puede ir muchas veces; la lista de corte cuenta cada copia.', 'Remove from this composition': 'Quitar de esta composición', 'This composition is empty. Add the modules to place here; the same module can go in many times.': 'Esta composición está vacía. Agregue los módulos a colocar aquí; el mismo módulo puede ir muchas veces.', 'Panels over modules': 'Paneles sobre módulos', 'Panels over modules: top, back and sides…': 'Paneles sobre módulos: tope, panel trasero y laterales…', 'Tap the modules the panels go over (on every wall they cover), then Next.': 'Toque los módulos que cubren los paneles (en cada pared que cubren) y luego Siguiente.', 'Tap the modules the panels go over, then Next.': 'Toque los módulos que cubren los paneles y luego Siguiente.',
     'Mirror left ↔ right': 'Espejo izquierda ↔ derecha', 'Mirror top ↔ bottom': 'Espejo arriba ↔ abajo', 'Move': 'Mover', 'Duplicate (another copy)': 'Duplicar (otra copia)', 'Make independent': 'Hacer independiente', 'Made independent: it is a module of its own now.': 'Ahora es un módulo independiente.', 'Moving: click to put it down, Esc to cancel. Hold Alt to raise or lower it.': 'Moviendo: haga clic para soltarlo, Esc para cancelar. Mantenga Alt para subirlo o bajarlo.', 'Right-click a module for Edit, Duplicate, Mirror, Make independent (3D: also Move; drag to turn the view). Ctrl+Z undoes.': 'Clic derecho en un módulo: Editar, Duplicar, Espejo, Hacer independiente (en 3D también Mover; arrastre para girar la vista). Ctrl+Z deshace.',
     'It does not build': 'No se puede construir', 'warning': 'aviso', 'warnings': 'avisos', 'and hardware': 'y herrajes', 'Saving…': 'Guardando…', 'Not connected to your account yet.': 'Todavía no hay conexión con su cuenta.', 'Could not save to your account: ': 'No se pudo guardar en su cuenta: ',
@@ -505,6 +505,8 @@
     download: '<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>',
     upload: '<path d="M12 15V4M8 8l4-4 4 4M5 20h14"/>',
     layout: '<path d="M3 20h18M5 20V10h5v10M12 20V6h7v14"/>',
+    mods: '<rect x="4" y="4" width="7" height="16" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+    sheet: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 12h18M11 4v16"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     cut: '<circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.2 8.5L20 17M8.2 15.5L20 7"/>',
     camera: '<path d="M3 8.5h4l1.6-2.5h6.8L17 8.5h4V19H3z"/><circle cx="12" cy="13.5" r="3.5"/>',
@@ -1000,10 +1002,29 @@
     b.setAttribute('aria-pressed', String(!!opened)); b.title = l; b.setAttribute('aria-label', l);
   }
   function desk() { return !!(window.PPDesk && window.PPDesk.on()); }
+  // The project's sections as tabs under its title, on every screen of the project (phone, tablet
+  // and computer; 0.3.126). Editing a module on the phone keeps the whole screen.
+  function projTabs() {
+    var p = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+    var s = p[0] === 'site' ? site(p[1]) : null;
+    if (!s) { return ''; }
+    var sec = p[2] || '';
+    var modsOn = !sec || sec === 'm' || sec === 'new' || sec === 'pick';
+    if (!desk() && sec && sec !== 'compose' && sec !== 'cut' && sec !== 'opt' && sec !== 'manual' && sec !== 'renders') { return ''; }
+    var base = '#/site/' + encodeURIComponent(s.id), ph = !desk();
+    var tabs = [['', 'mods', 'Modules', modsOn], ['/compose', 'layout', ph ? 'Compose|tab' : 'Composition', sec === 'compose'], ['/cut', 'cut', 'Cut|tab', sec === 'cut'],
+      ['/opt', 'sheet', 'Plan|tab', sec === 'opt'], ['/manual', 'doc', 'Manual|tab', sec === 'manual'], ['/renders', 'camera', 'Renders', sec === 'renders']];
+    return '<nav class="ptabs" aria-label="' + esc(t('Project')) + '">' + tabs.map(function (x) {
+      return '<a class="ptab' + (x[3] ? ' on' : '') + '" href="' + base + x[0] + '"' + (x[3] ? ' aria-current="page"' : '') + '>' + menuIcon(x[1]) + '<span>' + esc(t(x[2])) + '</span></a>';
+    }).join('') + '</nav>';
+  }
   function show(html) {
     screen = $('#screen');
     if (desk()) { screen.innerHTML = window.PPDesk.wrap(html); window.PPDesk.after(screen); }
     else { screen.innerHTML = html; }
+    var tb = projTabs(), top = tb && screen.querySelector('header.top');
+    document.body.classList.toggle('ptabs-on', !!top);
+    if (top) { top.classList.add('has-ptabs'); top.insertAdjacentHTML('beforeend', tb); }
     screen.hidden = false;
     document.documentElement.lang = lang;
   }
@@ -1719,12 +1740,7 @@
           '<span class="grow"><span class="t1' + (m.qty > 1 ? ' hasqx' : '') + '"><span class="nm">' + esc(m.params.name || presetLabel(m.params.type)) + '</span>' + (m.qty > 1 ? '<span class="qx">× ' + m.qty + '</span>' : '') + '</span>' +
           '<span class="t2 dims">' + dimsOf(m.params) + '</span></span></button></div>';
       }).join('') + '</div>' +
-      // project tools: icon tiles with a one-line label (the full name on hover / for screen readers)
-      '<div class="tool-tiles">' + [['compBtn', 'layout', 'Composition', 'Composition'], ['cutBtn', 'cut', lang === 'es' ? 'Corte' : 'Cut list', 'Cut list'],
-        ['galBtn', 'camera', 'Renders', 'Renders'], ['shareBtn', 'share', 'Share', 'Share with your client']].map(function (b) {
-        return '<button type="button" class="tool-tile" id="' + b[0] + '" title="' + esc(t(b[3])) + '" aria-label="' + esc(t(b[3])) + '">' +
-          menuIcon(b[1]) + '<span>' + esc(t(b[2])) + '</span></button>';
-      }).join('') + '</div>'
+      ''
         : '<div class="empty"><h2>' + esc(t('No modules yet')) + '</h2><p>' + esc(t('Add the first module for this site.')) + '</p></div>') +
       '</div>' +
       '<div class="dock"><button type="button" class="btn primary" id="addMod">' + esc(t('Add module')) + '</button></div>'
@@ -1770,7 +1786,7 @@
   }
   function siteMenu(s) {
       menu(s.name, [
-        { label: t('Project manual'), icon: 'doc', run: function () { makeManual(s); } },
+        { label: t('3D view for your client (link)'), icon: 'globe', run: function () { openRender.shareNext = true; go('#/site/' + encodeURIComponent(s.id) + '/compose'); } },
         { label: t('Project file (copy of the data, for PanelPro or SketchUp)'), icon: 'download', run: function () { shareSite(s); } },
         { label: t('Rename site'), icon: 'edit', run: function () { renderNewSite(s); } },
         window.PPCloud && window.PPCloud.on && (window.PPCloud.hasCompanies() || window.PPCloud.space().kind === 'company') ? { label: window.PPCloud.t('Move to a company…'), icon: 'move', run: function () { window.PPCloud.moveSite(s); } } : null,
