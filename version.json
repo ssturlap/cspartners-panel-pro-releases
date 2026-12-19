@@ -1,13 +1,21 @@
 {
-  "version": "0.3.147",
+  "version": "0.3.148",
   "date": "2026-12-19",
-  "title": "PanelPro Web: composition pictures show the materials",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.147.rbz",
+  "title": "PanelPro Web: Spaces — sketch the room, type the sizes",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.148.rbz",
   "notes": [
-    "Composition cards: the picture is drawn again with each board's material once its texture has loaded, instead of staying in plain colours."
+    "A new space starts with a choice: a ready shape (rectangle, L or U), a hand sketch, or tapping the corners.",
+    "Sketch by hand: drag your finger around the room in one stroke. It becomes straight walls, near-square and 45° corners become exact, and ending where you…",
+    "Tap a wall and the number pad opens: type its real length and the room adjusts. Walls not measured yet take up the difference, so in a rectangle the…",
+    "Tap a corner to type its inside angle (any angle): the wall after it turns, for angled walls.",
+    "If the measurements cannot close the room, a red note says which wall is off. \"Draw again\" starts the room over."
   ],
-  "title_es": "PanelPro Web: las imágenes de composiciones muestran los materiales",
+  "title_es": "PanelPro Web: Espacios — bosqueje el cuarto, escriba las medidas",
   "notes_es": [
-    "Tarjetas de composición: la imagen se dibuja de nuevo con el material de cada tablero cuando su textura termina de cargar, en vez de quedar en colores lisos."
+    "Un espacio nuevo empieza con una elección: una forma lista (rectángulo, L o U), un bosquejo a mano, o tocar las esquinas.",
+    "Bosquejar a mano: arrastre el dedo alrededor del cuarto en un solo trazo. Se vuelve paredes rectas, las esquinas casi en escuadra y a 45° quedan exactas, y…",
+    "Toque una pared y se abre el teclado: escriba su largo real y el cuarto se ajusta. Las paredes aún sin medir toman la diferencia, así en un rectángulo la…",
+    "Toque una esquina para escribir su ángulo interior (cualquier ángulo): la pared siguiente gira, para paredes en ángulo.",
+    "Si las medidas no pueden cerrar el cuarto, una nota roja dice qué pared no cuadra. \"Dibujar de nuevo\" empieza el cuarto otra vez."
   ]
 }

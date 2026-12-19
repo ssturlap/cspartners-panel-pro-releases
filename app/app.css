@@ -1822,3 +1822,18 @@ body.desk .top .avatar-btn { display: none; }
 .spc .cview .vt.on { background: var(--ink); color: #fff; }
 .spc .csvg { display: block; }
 body.desk .spc .sp-addm { display: none; }
+/* spaces: the start screen, the sketch, corners */
+.spc .sp-start { position: absolute; inset: 44px 0 0; z-index: 4; display: flex; align-items: flex-start; justify-content: center; overflow: auto; background: rgba(255,255,255,.94); padding: 18px 14px; }
+.sp-start-in { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+.sp-start-in h3 { margin: 6px 0 0; font-size: 14px; color: var(--ink); }
+.sp-start-in .btn { width: 100%; }
+.sp-shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sp-shapes button { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 6px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.sp-shapes button:active { background: #fdf3cf; border-color: #d9a900; }
+.sp-shapes svg { width: 100%; max-width: 86px; height: 56px; }
+.sp-shapes polygon { fill: #fdf3cf; stroke: #1d2a30; stroke-width: 260; stroke-linejoin: miter; }
+.sp-ink { fill: none; stroke: #d9a900; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.sp-chit { fill: transparent; cursor: pointer; }
+.sp-corner.on { fill: var(--tape); }
+.sp-unit { margin-left: 4px; font-weight: 700; }
+.sp-warn { margin: 4px 0 8px; padding: 8px 10px; border-radius: 8px; background: #fdecea; color: #8a1c12; font-size: 13px; }
