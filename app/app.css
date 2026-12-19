@@ -1894,3 +1894,13 @@ body:not(.desk) .spc .sp-peek { width: 150px; bottom: 56px; }
 .spc .view-tools { top: 52px; right: 8px; flex-direction: column; }
 body.desk .spc .sp-acts { max-width: calc(100% - 140px); }
 body:not(.desk) .spc .view-tools { top: 96px; }
+/* phone: the chosen module's buttons wrap (no sideways scroll), compact */
+.spc .sp-acts .sp-short { display: none; }
+@media (max-width: 700px) {
+  .spc .sp-acts { flex-wrap: wrap; overflow-x: visible; justify-content: center; gap: 6px; }
+  .spc .sp-acts .sp-aname { flex: 0 0 100%; max-width: none; text-align: center; }
+  .spc .sp-acts button { height: 32px; padding: 0 11px; font-size: 13px; }
+  .spc .sp-acts .sp-long { display: none; }
+  .spc .sp-acts .sp-short { display: inline; }
+}
+body:not(.desk) .spc .view-tools { top: auto; bottom: 64px; left: 8px; right: auto; }

@@ -1,17 +1,15 @@
 {
-  "version": "0.3.157",
+  "version": "0.3.158",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Spaces — Render and Share",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.157.rbz",
+  "title": "PanelPro Web: Spaces — phone buttons all in view",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.158.rbz",
   "notes": [
-    "Spaces have the same Render (AI) and Share 3D view buttons as Composition (right side of the plan and of the 3D view).",
-    "Render starts from the room's 3D view (it switches there if you are on the plan), with every module in the space.",
-    "Share makes a client link to the room's furniture (without the see-through walls); the link keeps up with your changes to the space."
+    "Phone: the chosen module's buttons wrap onto a second line instead of scrolling sideways, smaller and with shorter labels (\"Edit\"), so all of them are in view.",
+    "Phone: the Render and Share buttons sit at the bottom left, clear of those buttons and of the 3D peek."
   ],
-  "title_es": "PanelPro Web: Espacios — Render y Compartir",
+  "title_es": "PanelPro Web: Espacios — botones del teléfono a la vista",
   "notes_es": [
-    "Los espacios tienen los mismos botones Render (IA) y Compartir vista 3D que Composición (a la derecha del plano y de la vista 3D).",
-    "Render parte de la vista 3D del cuarto (cambia a ella si está en el plano), con todos los módulos del espacio.",
-    "Compartir crea un enlace para el cliente con los muebles del cuarto (sin las paredes transparentes); el enlace se mantiene al día con sus cambios en el espacio."
+    "Teléfono: los botones del módulo elegido pasan a una segunda línea en vez de deslizarse de lado, más pequeños y con nombres cortos (\"Editar\"), así se ven todos.",
+    "Teléfono: los botones Render y Compartir están abajo a la izquierda, sin tapar esos botones ni la vista 3D pequeña."
   ]
 }

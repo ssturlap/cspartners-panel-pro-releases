@@ -260,7 +260,7 @@
       h = '<span class="sp-aname">' + (cur.lid ? '⧉ ' : '') + esc(itemName(cur)) + '</span>' +
         '<button type="button" data-pa="pos">' + esc(t('Position')) + '…</button>' +
         (cur.lid ? '' : '<button type="button" data-pa="mx" aria-pressed="' + !!cur.mx + '">⇆ ' + esc(t('Mirror')) + '</button>') +
-        '<button type="button" data-pa="edit">' + esc(t(cur.lid ? 'Edit composition' : 'Edit module')) + '</button>' +
+        '<button type="button" data-pa="edit"><span class="sp-long">' + esc(t(cur.lid ? 'Edit composition' : 'Edit module')) + '</span><span class="sp-short">' + esc(t('Edit')) + '</span></button>' +
         (onPlan ? '<button type="button" data-pa="openw">' + esc(t('Open wall')) + '</button>' : '') +
         '<button type="button" class="dang" data-pa="rm">' + esc(t('Remove')) + '</button>' +
         '<button type="button" data-pa="unsel" aria-label="' + esc(t('Close')) + '">✕</button>';
