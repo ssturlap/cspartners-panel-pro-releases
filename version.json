@@ -1,17 +1,13 @@
 {
-  "version": "0.3.173",
+  "version": "0.3.174",
   "date": "2026-12-20",
-  "title": "Stove placeholder",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.173.rbz",
+  "title": "Base type names swapped",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.174.rbz",
   "notes": [
-    "New kitchen module \"Stove (placeholder, 6 burners)\": it keeps the stove's width, height and depth in a run so the modules around it leave the right space.…",
-    "It shows as a free-standing range in 3D: oven door with a window, knobs and a cooktop with 4, 5 or 6 burners (Module › Stove).",
-    "Countertops and run panels from a composition stop at the stove."
+    "Box › Base type: the two plinth names were the wrong way round. \"Separate plinth frame\" is now the frame of its own the module sits on (recessed front,…"
   ],
-  "title_es": "Marcador de estufa",
+  "title_es": "Nombres de base corregidos",
   "notes_es": [
-    "Nuevo módulo de cocina \"Estufa (marcador de espacio, 6 hornillas)\": guarda el ancho, alto y fondo de la estufa en un tramo para que los módulos a su lado…",
-    "Se ve como una estufa de piso en 3D: puerta de horno con vidrio, perillas y tope con 4, 5 o 6 hornillas (Módulo › Estufa).",
-    "Los topes y paneles de una composición se detienen en la estufa."
+    "Caja › Tipo de base: los dos nombres de zócalo estaban invertidos. \"Bastidor de zócalo separado\" es ahora el bastidor propio sobre el que se apoya el módulo…"
   ]
 }

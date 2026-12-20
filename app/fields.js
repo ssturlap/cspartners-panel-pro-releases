@@ -188,7 +188,7 @@
       ['rear_stretcher_orient', 'Rear stretcher orientation', 'sel', [['flat', 'Flat'], ['on_edge', 'On edge (vertical)']], function (p) { return p.top_type === 'stretchers' && p.rear_stretcher; }],
       ['rear_stretcher_w', 'Rear stretcher width', 'len', function (p) { return p.top_type === 'stretchers' && p.rear_stretcher; }],
       ['#', 'Base / toe kick'],
-      ['kick_type', 'Base type', 'sel', [['legs', 'Adjustable legs (toe kick bought, not cut)'], ['integral', 'Notched sides (integral kick)'], ['plinth', 'Separate plinth frame'], ['frame', 'Toe kick frame'], ['none', 'None (sits on floor / wall-hung)']]],
+      ['kick_type', 'Base type', 'sel', [['legs', 'Adjustable legs (toe kick bought, not cut)'], ['integral', 'Notched sides (integral kick)'], ['plinth', 'Toe kick frame'], ['frame', 'Separate plinth frame'], ['none', 'None (sits on floor / wall-hung)']]],
       ['kick_h', 'Toe kick height', 'len', function (p) { return p.kick_type !== 'none'; }],
       ['kick_setback', 'Toe kick setback (0 = flush plinth)', 'len', function (p) { return p.kick_type !== 'none' && p.kick_type !== 'frame'; }],
       ['kick_setback', 'Front recess', 'len', function (p) { return p.kick_type === 'frame'; }],
