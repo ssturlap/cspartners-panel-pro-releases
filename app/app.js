@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.172';
-  var BUILD = '4df7a4611b';
+  var VERSION = '0.3.173';
+  var BUILD = 'ee2fae8516';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -2843,7 +2843,7 @@
     // a loose panel has no box, fronts or drawers: only its own settings and materials; other
     // sections show only when something in them applies to this module (Layout and Materials always)
     var tabs = E.params.desk && !ped ? TABS.filter(function (x) { return x[0] === 'module' || x[0] === 'desk'; })
-      : p.slab ? TABS.filter(function (x) { return x[0] === 'module'; })
+      : p.slab || p.appliance ? TABS.filter(function (x) { return x[0] === 'module'; })
       : p.panel || p.bed ? TABS.filter(function (x) { return x[0] === 'module' || x[0] === 'materials'; })
       : TABS.filter(function (x) { return x[0] !== 'desk' && (x[0] === 'module' || x[0] === 'layout' || x[0] === 'materials' || tabPieces(x, p).length); });
     var deskRoot = E.params.desk && !ped;

@@ -347,7 +347,7 @@
     'Gap at each side of the fridge': 'Holgura a cada lado de la nevera', 'Gap above the fridge': 'Holgura sobre la nevera',
     'Fridge size': 'Medidas de la nevera', 'Fridge width': 'Ancho de la nevera', 'Fridge height': 'Alto de la nevera', 'Fridge depth': 'Fondo de la nevera',
     'Fit module to fridge': 'Ajustar el módulo a la nevera', 'Module sized to the fridge: ': 'Módulo ajustado a la nevera: ',
-    'Kitchen — Fridge enclosure': 'Cocina — Mueble de nevera',
+    'Kitchen — Fridge enclosure': 'Cocina — Mueble de nevera', 'Kitchen — Stove (placeholder, 6 burners)': 'Cocina — Estufa (marcador de espacio, 6 hornillas)', 'Stove': 'Estufa', 'Burners': 'Hornillas',
     'Kitchen — Panel (overpanel, end panel, filler)': 'Cocina — Panel (sobrepanel, terminal, relleno)',
     'Panel': 'Panel', 'Kind of panel': 'Tipo de panel', 'Top / overpanel (lies flat over modules)': 'Sobrepanel (acostado sobre los módulos)',
     'End panel (stands at the side)': 'Panel terminal (de pie, al costado)', 'Filler (closes a gap at the front)': 'Relleno (cierra un hueco al frente)',

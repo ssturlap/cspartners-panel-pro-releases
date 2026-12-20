@@ -13,6 +13,7 @@
   var PANEL = function (p) { return !!p.panel; };
   var BED = function (p) { return !!p.bed; };
   var NOTBED = function (p) { return !p.bed && !p.slab; };
+  var STOVE = function (p) { return p.appliance === 'stove'; };   // a stove placeholder (nothing cut)
   var SLAB = function (p) { return !!p.slab; };             // a loose stone piece (made by a composition)
   var NOTSTONELESS = function (p) { return !p.bed && !p.panel && !p.slab && !p.in_desk && !p.desk; };
   var DESK = function (p) { return !!p.desk; };
@@ -71,7 +72,7 @@
     module: [
       ['name', 'Name', 'text'],
       ['width', 'Width', 'len', NOTBED],
-      ['inner_w', 'Inner width (between the sides)', 'len', function (p) { return NOTBED(p) && !p.desk; }],
+      ['inner_w', 'Inner width (between the sides)', 'len', function (p) { return NOTBED(p) && !p.desk && !STOVE(p); }],
       ['height', 'Height (carcass)', 'len', function (p) { return NOTBED(p) && !p.desk && !p.in_desk; }],
       ['height', 'Height (floor to the top of the desktop)', 'len', DESK],
       ['depth', 'Depth (box, without fronts)', 'len', function (p) { return NOTBED(p) && !p.desk && !p.in_desk; }],
@@ -120,6 +121,8 @@
       ['corner_nb_depth', 'Depth of the module on the other wall', 'len', ctx(HAS.corner, function (p) { return p.corner && p.corner !== 'none'; })],
       ['corner_clear', 'Clearance strip (holds the other module away)', 'len', ctx(HAS.corner, function (p) { return p.corner && p.corner !== 'none'; })],
       ['corner_div_w', 'Hinge divider depth', 'len', ctx(HAS.corner, function (p) { return p.corner && p.corner !== 'none'; })],
+      ['#', 'Stove', STOVE],
+      ['stove_burners', 'Burners', 'sel', [['4', '4'], ['5', '5'], ['6', '6']], STOVE],
       ['#', 'Fridge size', FRIDGE],
       ['fridge_w', 'Fridge width', 'len', FRIDGE],
       ['fridge_h', 'Fridge height', 'len', FRIDGE],

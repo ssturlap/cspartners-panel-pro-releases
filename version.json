@@ -1,17 +1,17 @@
 {
-  "version": "0.3.172",
+  "version": "0.3.173",
   "date": "2026-12-20",
-  "title": "Fridge module: sized from the fridge, fridge in 3D",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.172.rbz",
+  "title": "Stove placeholder",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.173.rbz",
   "notes": [
-    "Fridge module: \"Fridge size\" comes first: type the fridge width, height and depth and the gaps at the sides and above it.",
-    "New switch \"Size the module from the fridge\": while on, the module width, height and depth follow the fridge, the gaps and the top cabinet (on for new…",
-    "The fridge shows in 3D (look only, not cut): French doors over a freezer drawer, double door side by side, over and under, single door, or hidden."
+    "New kitchen module \"Stove (placeholder, 6 burners)\": it keeps the stove's width, height and depth in a run so the modules around it leave the right space.…",
+    "It shows as a free-standing range in 3D: oven door with a window, knobs and a cooktop with 4, 5 or 6 burners (Module › Stove).",
+    "Countertops and run panels from a composition stop at the stove."
   ],
-  "title_es": "Mueble de nevera: medido desde la nevera, nevera en 3D",
+  "title_es": "Marcador de estufa",
   "notes_es": [
-    "Mueble de nevera: \"Medidas de la nevera\" va primero: escriba el ancho, alto y fondo de la nevera y las holguras a los lados y arriba.",
-    "Nuevo interruptor \"Ajustar el módulo a la nevera automáticamente\": encendido, el ancho, alto y fondo del módulo siguen la nevera, las holguras y el módulo…",
-    "La nevera se ve en 3D (solo imagen, no se corta): puertas francesas sobre gaveta congeladora, dos puertas lado a lado, arriba y abajo, una puerta, o sin…"
+    "Nuevo módulo de cocina \"Estufa (marcador de espacio, 6 hornillas)\": guarda el ancho, alto y fondo de la estufa en un tramo para que los módulos a su lado…",
+    "Se ve como una estufa de piso en 3D: puerta de horno con vidrio, perillas y tope con 4, 5 o 6 hornillas (Módulo › Estufa).",
+    "Los topes y paneles de una composición se detienen en la estufa."
   ]
 }
