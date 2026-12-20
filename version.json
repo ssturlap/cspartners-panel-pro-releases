@@ -1,15 +1,17 @@
 {
-  "version": "0.3.171",
+  "version": "0.3.172",
   "date": "2026-12-20",
-  "title": "Fridge module: full-depth top cabinet",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.171.rbz",
+  "title": "Fridge module: sized from the fridge, fridge in 3D",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.172.rbz",
   "notes": [
-    "Fridge module: new switch \"Top cabinet full depth (same as the sides)\". While on, the top cabinet is as deep as the module and the depth box is hidden.",
-    "\"Fit module to fridge\" uses the fridge depth when the top cabinet is full depth."
+    "Fridge module: \"Fridge size\" comes first: type the fridge width, height and depth and the gaps at the sides and above it.",
+    "New switch \"Size the module from the fridge\": while on, the module width, height and depth follow the fridge, the gaps and the top cabinet (on for new…",
+    "The fridge shows in 3D (look only, not cut): French doors over a freezer drawer, double door side by side, over and under, single door, or hidden."
   ],
-  "title_es": "Mueble de nevera: módulo superior a fondo completo",
+  "title_es": "Mueble de nevera: medido desde la nevera, nevera en 3D",
   "notes_es": [
-    "Mueble de nevera: nuevo interruptor \"Fondo completo del módulo superior (igual a los costados)\". Encendido, el módulo superior toma todo el fondo del módulo…",
-    "\"Ajustar módulo a la nevera\" usa el fondo de la nevera cuando el módulo superior es de fondo completo."
+    "Mueble de nevera: \"Medidas de la nevera\" va primero: escriba el ancho, alto y fondo de la nevera y las holguras a los lados y arriba.",
+    "Nuevo interruptor \"Ajustar el módulo a la nevera automáticamente\": encendido, el ancho, alto y fondo del módulo siguen la nevera, las holguras y el módulo…",
+    "La nevera se ve en 3D (solo imagen, no se corta): puertas francesas sobre gaveta congeladora, dos puertas lado a lado, arriba y abajo, una puerta, o sin…"
   ]
 }

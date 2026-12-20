@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.171** — Fridge module: full-depth top cabinet  
-Download [cspartners_panel_pro_0.3.171.rbz](releases/cspartners_panel_pro_0.3.171.rbz) and install it in SketchUp:
+**Latest: 0.3.172** — Fridge module: sized from the fridge, fridge in 3D  
+Download [cspartners_panel_pro_0.3.172.rbz](releases/cspartners_panel_pro_0.3.172.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.172 | [cspartners_panel_pro_0.3.172.rbz](releases/cspartners_panel_pro_0.3.172.rbz) |
 | 0.3.171 | [cspartners_panel_pro_0.3.171.rbz](releases/cspartners_panel_pro_0.3.171.rbz) |
 | 0.3.170 | [cspartners_panel_pro_0.3.170.rbz](releases/cspartners_panel_pro_0.3.170.rbz) |
 | 0.3.169 | [cspartners_panel_pro_0.3.169.rbz](releases/cspartners_panel_pro_0.3.169.rbz) |
