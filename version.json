@@ -1,13 +1,13 @@
 {
-  "version": "0.3.169",
+  "version": "0.3.170",
   "date": "2026-12-20",
-  "title": "PanelPro Web: the Layout tab fits its panel",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.169.rbz",
+  "title": "Stone top sits between tall decorative sides",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.170.rbz",
   "notes": [
-    "Computer and tablet: with two or more columns, the Layout tab (the column picture, Columns and rows | Nooks, Add column) ran past the right edge. It now…"
+    "When a decorative side panel rises above the stone top (for example 1500 mm up for a bar), the stone now sits between the panels, from their inner faces,…"
   ],
-  "title_es": "PanelPro Web: la pestaña Distribución cabe en su panel",
+  "title_es": "El tope de piedra queda entre costados decorativos altos",
   "notes_es": [
-    "Computadora y tableta: con dos o más columnas, la pestaña Distribución (el dibujo de columnas, Columnas y filas | Nooks, Agregar columna) se salía por el…"
+    "Cuando un costado decorativo sube más arriba que el tope de piedra (por ejemplo 1500 mm para un bar), la piedra ahora queda entre los costados, desde sus…"
   ]
 }
