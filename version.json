@@ -1,13 +1,13 @@
 {
-  "version": "0.3.168",
+  "version": "0.3.169",
   "date": "2026-12-20",
-  "title": "PanelPro Web: every module in view when adding one",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.168.rbz",
+  "title": "PanelPro Web: the Layout tab fits its panel",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.169.rbz",
   "notes": [
-    "Add module: every category shows open with its module pictures, instead of one at a time. Tap a category title to fold it away; the app remembers which ones…"
+    "Computer and tablet: with two or more columns, the Layout tab (the column picture, Columns and rows | Nooks, Add column) ran past the right edge. It now…"
   ],
-  "title_es": "PanelPro Web: todos los módulos a la vista al agregar uno",
+  "title_es": "PanelPro Web: la pestaña Distribución cabe en su panel",
   "notes_es": [
-    "Agregar módulo: todas las categorías se muestran abiertas con las imágenes de sus módulos, en vez de una a la vez. Toque el título de una categoría para…"
+    "Computadora y tableta: con dos o más columnas, la pestaña Distribución (el dibujo de columnas, Columnas y filas | Nooks, Agregar columna) se salía por el…"
   ]
 }

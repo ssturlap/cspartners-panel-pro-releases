@@ -1915,3 +1915,8 @@ body:not(.desk) .spc .view-tools { top: auto; bottom: 64px; left: 8px; right: au
 body.desk .top.home-top { display: none; }
 /* more room above the logo in the side strip */
 body.desk.tab .dk-brand { padding-top: 18px; }
+/* the layout editor (Distribución) in the narrow side panel: shrink to it, never past it (0.3.169) */
+body.desk .ed2 .lay2w { grid-template-columns: minmax(0, 1fr); }
+body.desk .ed2 .lay2-l, body.desk .ed2 .lay2-l > * { min-width: 0; }
+body.desk .ed2 .col-head { flex-wrap: wrap; row-gap: 6px; }
+body.desk .ed2 .col-head > b { white-space: nowrap; }
