@@ -540,7 +540,21 @@
       });
       if (below !== null && w.z0 - below > EPS) { vdim(w.x0 + inset + fs2 * 2.6, below, w.z0, fs2, 'd-gap'); }
     });
-    vdim(e.x0 - row * 0.9, e.z0, e.z1, fs * 1.1, 'd-all');
+    // a second line beside the overall height: each module's height and the gaps between them, floor up
+    var chain = false;
+    if (onFloor()) {
+      var ws = C.items.map(world), zs = [e.z0, e.z1];
+      ws.forEach(function (v) { [v.z0, v.z1].forEach(function (z) { if (z > e.z0 + EPS && z < e.z1 - EPS && !zs.some(function (q) { return Math.abs(q - z) <= EPS; })) { zs.push(z); } }); });
+      zs.sort(function (a, b) { return a - b; });
+      if (zs.length > 2) {
+        chain = true;
+        for (var zi = 0; zi < zs.length - 1; zi++) {
+          var zm = (zs[zi] + zs[zi + 1]) / 2, full = ws.some(function (v) { return v.z0 < zm && v.z1 > zm; });
+          vdim(e.x0 - row * 0.4, zs[zi], zs[zi + 1], fs2, full ? '' : 'd-gap');
+        }
+      }
+    }
+    vdim(e.x0 - row * (chain ? 1.3 : 0.9), e.z0, e.z1, fs * 1.1, 'd-all');
     return '<g class="cdims" style="--halo:' + (3.5 * k).toFixed(2) + 'px">' + out.join('') + '</g>';
   }
 

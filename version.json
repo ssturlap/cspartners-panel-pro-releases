@@ -1,13 +1,13 @@
 {
-  "version": "0.3.175",
+  "version": "0.3.176",
   "date": "2026-12-20",
-  "title": "Gap between stacked modules",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.175.rbz",
+  "title": "Height of each module beside the overall height",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.176.rbz",
   "notes": [
-    "PanelPro Web › Composition (front, back and side views): when a module sits above another without touching it, a dashed dimension line shows the space…"
+    "PanelPro Web › Composition (front, back and side views): a second dimension line beside the overall height gives the height of each module stacked up the…"
   ],
-  "title_es": "Separación entre módulos apilados",
+  "title_es": "Altura de cada módulo junto a la altura total",
   "notes_es": [
-    "PanelPro Web › Composición (vistas de frente, atrás y laterales): cuando un módulo está encima de otro sin tocarlo, una cota punteada muestra la separación…"
+    "PanelPro Web › Composición (vistas de frente, atrás y laterales): una segunda cota junto a la altura total da la altura de cada módulo apilado y las…"
   ]
 }
