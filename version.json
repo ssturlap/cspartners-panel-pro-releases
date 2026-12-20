@@ -1,13 +1,15 @@
 {
-  "version": "0.3.170",
+  "version": "0.3.171",
   "date": "2026-12-20",
-  "title": "Stone top sits between tall decorative sides",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.170.rbz",
+  "title": "Fridge module: full-depth top cabinet",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.171.rbz",
   "notes": [
-    "When a decorative side panel rises above the stone top (for example 1500 mm up for a bar), the stone now sits between the panels, from their inner faces,…"
+    "Fridge module: new switch \"Top cabinet full depth (same as the sides)\". While on, the top cabinet is as deep as the module and the depth box is hidden.",
+    "\"Fit module to fridge\" uses the fridge depth when the top cabinet is full depth."
   ],
-  "title_es": "El tope de piedra queda entre costados decorativos altos",
+  "title_es": "Mueble de nevera: módulo superior a fondo completo",
   "notes_es": [
-    "Cuando un costado decorativo sube más arriba que el tope de piedra (por ejemplo 1500 mm para un bar), la piedra ahora queda entre los costados, desde sus…"
+    "Mueble de nevera: nuevo interruptor \"Fondo completo del módulo superior (igual a los costados)\". Encendido, el módulo superior toma todo el fondo del módulo…",
+    "\"Ajustar módulo a la nevera\" usa el fondo de la nevera cuando el módulo superior es de fondo completo."
   ]
 }

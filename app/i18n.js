@@ -342,7 +342,7 @@
     'Plastic kick, stainless look (16 mm, 100 or 150 high, not in the cut list)': 'Zócalo plástico aspecto inox (16 mm, 100 o 150 de alto, fuera de la lista de corte)',
     'Fridge enclosure': 'Mueble de nevera', 'Back behind the fridge': 'Respaldo detrás de la nevera',
     'Full back (floor to top)': 'Respaldo completo (del piso arriba)', 'None (only the top cabinet back)': 'Ninguno (solo el respaldo del módulo superior)',
-    'Top cabinet height': 'Alto del módulo superior', 'Top cabinet depth (front flush with the sides)': 'Fondo del módulo superior (al ras del frente de los costados)',
+    'Top cabinet height': 'Alto del módulo superior', 'Top cabinet full depth (same as the sides)': 'Fondo completo del módulo superior (igual a los costados)', 'Top cabinet depth (front flush with the sides)': 'Fondo del módulo superior (al ras del frente de los costados)',
     'Gap at each side of the fridge': 'Holgura a cada lado de la nevera', 'Gap above the fridge': 'Holgura sobre la nevera',
     'Fridge size': 'Medidas de la nevera', 'Fridge width': 'Ancho de la nevera', 'Fridge height': 'Alto de la nevera', 'Fridge depth': 'Fondo de la nevera',
     'Fit module to fridge': 'Ajustar el módulo a la nevera', 'Module sized to the fridge: ': 'Módulo ajustado a la nevera: ',
