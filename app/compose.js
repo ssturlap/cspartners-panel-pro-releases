@@ -531,6 +531,14 @@
       }
       var under = C.items.some(function (o) { if (o === it) { return false; } var v = world(o); return v.x0 < w.x1 - EPS && v.x1 > w.x0 + EPS && v.z1 <= w.z0 + EPS && v.z1 > e.z0 + EPS; });
       if (w.z0 > EPS && !under) { vdim(w.x0 + inset + fs2 * 2.6, e.z0, w.z0, fs2, 'd-gap'); }
+      // the space between this module and the nearest one under it (e.g. a wall cabinet over a base)
+      var below = null;
+      C.items.forEach(function (o) {
+        if (o === it) { return; }
+        var v = world(o);
+        if (v.x0 < w.x1 - EPS && v.x1 > w.x0 + EPS && v.z1 <= w.z0 + EPS && (!below || v.z1 > below)) { below = v.z1; }
+      });
+      if (below !== null && w.z0 - below > EPS) { vdim(w.x0 + inset + fs2 * 2.6, below, w.z0, fs2, 'd-gap'); }
     });
     vdim(e.x0 - row * 0.9, e.z0, e.z1, fs * 1.1, 'd-all');
     return '<g class="cdims" style="--halo:' + (3.5 * k).toFixed(2) + 'px">' + out.join('') + '</g>';

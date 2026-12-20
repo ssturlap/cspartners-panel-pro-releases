@@ -1,13 +1,13 @@
 {
-  "version": "0.3.174",
+  "version": "0.3.175",
   "date": "2026-12-20",
-  "title": "Base type names swapped",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.174.rbz",
+  "title": "Gap between stacked modules",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.175.rbz",
   "notes": [
-    "Box › Base type: the two plinth names were the wrong way round. \"Separate plinth frame\" is now the frame of its own the module sits on (recessed front,…"
+    "PanelPro Web › Composition (front, back and side views): when a module sits above another without touching it, a dashed dimension line shows the space…"
   ],
-  "title_es": "Nombres de base corregidos",
+  "title_es": "Separación entre módulos apilados",
   "notes_es": [
-    "Caja › Tipo de base: los dos nombres de zócalo estaban invertidos. \"Bastidor de zócalo separado\" es ahora el bastidor propio sobre el que se apoya el módulo…"
+    "PanelPro Web › Composición (vistas de frente, atrás y laterales): cuando un módulo está encima de otro sin tocarlo, una cota punteada muestra la separación…"
   ]
 }
