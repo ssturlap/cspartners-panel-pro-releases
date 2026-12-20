@@ -1,15 +1,13 @@
 {
-  "version": "0.3.167",
+  "version": "0.3.168",
   "date": "2026-12-20",
-  "title": "PanelPro Web: no public gallery; share a module as a file",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.167.rbz",
+  "title": "PanelPro Web: every module in view when adding one",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.168.rbz",
   "notes": [
-    "The public gallery is gone: no Gallery in the side menu, no Public gallery box when adding a module, no gallery tab in Materials, no share-to-gallery…",
-    "A module's ⋯ menu has Share as a file…: it makes a small file with that module. Whoever opens it in PanelPro (Open a project file) gets the module in My…"
+    "Add module: every category shows open with its module pictures, instead of one at a time. Tap a category title to fold it away; the app remembers which ones…"
   ],
-  "title_es": "PanelPro Web: sin galería pública; compartir un módulo como archivo",
+  "title_es": "PanelPro Web: todos los módulos a la vista al agregar uno",
   "notes_es": [
-    "La galería pública ya no está: sin Galería en el menú lateral, sin el cuadro Galería pública al agregar un módulo, sin la pestaña de galería en Materiales,…",
-    "El menú ⋯ de un módulo tiene Compartir como archivo…: crea un archivo pequeño con ese módulo. Quien lo abra en PanelPro (Abrir un archivo de proyecto)…"
+    "Agregar módulo: todas las categorías se muestran abiertas con las imágenes de sus módulos, en vez de una a la vez. Toque el título de una categoría para…"
   ]
 }

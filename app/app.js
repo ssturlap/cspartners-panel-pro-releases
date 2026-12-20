@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.167';
-  var BUILD = '79b07bbe3b';
+  var VERSION = '0.3.168';
+  var BUILD = '946fd7c909';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -1938,37 +1938,40 @@
     );
     // pictures of the open section, one at a time (keeps the phone responsive)
     var drawQ = [];
-    function drawPics(sec) {
-      drawQ = Array.prototype.slice.call(sec.querySelectorAll('img.wait[data-pk]'));
+    var drawing = false;
+    function drawPics(sec) {   // several sections open: their pictures join one queue, drawn one by one
+      Array.prototype.slice.call(sec.querySelectorAll('img.wait[data-pk]')).forEach(function (im) { if (drawQ.indexOf(im) < 0) { drawQ.push(im); } });
+      if (drawing) { return; }
+      drawing = true;
       (function next() {
         var img = drawQ.shift();
-        if (!img || !img.isConnected) { return; }
-        var url = presetThumb(img.getAttribute('data-pk'));
-        if (url) { img.src = url; img.classList.remove('wait'); }
+        if (!img) { drawing = false; return; }
+        if (img.isConnected && img.classList.contains('wait')) {
+          var url = presetThumb(img.getAttribute('data-pk'));
+          if (url) { img.src = url; img.classList.remove('wait'); }
+        }
         setTimeout(next, 0);
       })();
     }
-    function openSec(id, scroll) {
-      screen.querySelectorAll('section.acc').forEach(function (sec) {
-        var on = sec.getAttribute('data-acc') === id;
-        sec.classList.toggle('open', on);
-        sec.querySelector('.acc-h').setAttribute('aria-expanded', String(on));
-        if (on) {
-          drawPics(sec);
-          if (scroll) { setTimeout(function () { var r = sec.getBoundingClientRect(); window.scrollTo({ top: window.scrollY + r.top - 64, behavior: 'smooth' }); }, 280); }
-        }
-      });
-      save('panelpro.web.pickOpen', id || '');
+    // every category shows open with its modules (0.3.168); a tap on a title folds just that one, and the
+    // folded ones are remembered
+    var closed = load('panelpro.web.pickClosed', []);
+    function setSec(sec, on) {
+      sec.classList.toggle('open', on);
+      sec.querySelector('.acc-h').setAttribute('aria-expanded', String(on));
+      if (on) { drawPics(sec); }
     }
+    screen.querySelectorAll('section.acc').forEach(function (sec) { setSec(sec, closed.indexOf(sec.getAttribute('data-acc')) < 0); });
     screen.querySelectorAll('[data-acch]').forEach(function (h) {
       h.onclick = function () {
         if (h.disabled) { return; }
-        var id = h.getAttribute('data-acch');
-        openSec(h.parentNode.classList.contains('open') ? null : id, true);
+        var id = h.getAttribute('data-acch'), sec = h.parentNode, on = !sec.classList.contains('open');
+        setSec(sec, on);
+        closed = closed.filter(function (x) { return x !== id; });
+        if (!on) { closed.push(id); }
+        save('panelpro.web.pickClosed', closed);
       };
     });
-    var last = load('panelpro.web.pickOpen', '');
-    if (last && screen.querySelector('[data-acc="' + last.replace(/"/g, '\\"') + '"]')) { openSec(last, false); }
     if (G) {
       (G.gallery.cached('modules') ? Promise.resolve(G.gallery.cached('modules')) : G.gallery.load('modules')).then(function (list) {
         var el = $('#galCards'); if (!el) { return; }
