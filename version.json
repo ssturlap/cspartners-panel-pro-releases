@@ -1,15 +1,13 @@
 {
-  "version": "0.3.163",
+  "version": "0.3.164",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Home without a title bar, more room above the logo",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.163.rbz",
+  "title": "PanelPro Web: Settings and Companies full width",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.164.rbz",
   "notes": [
-    "Computer and tablet: Home no longer has the title bar; the welcome card starts at the top.",
-    "Tablet: more room above the PanelPro logo in the side menu."
+    "Computer and tablet: Settings, Companies and a company's page use the full width like the other screens."
   ],
-  "title_es": "PanelPro Web: Inicio sin barra de título, más espacio sobre el logo",
+  "title_es": "PanelPro Web: Ajustes y Empresas a todo lo ancho",
   "notes_es": [
-    "Computadora y tableta: Inicio ya no tiene la barra de título; la tarjeta de bienvenida empieza arriba.",
-    "Tableta: más espacio sobre el logo de PanelPro en el menú lateral."
+    "Computadora y tableta: Ajustes, Empresas y la página de cada empresa usan todo el ancho como las demás pantallas."
   ]
 }

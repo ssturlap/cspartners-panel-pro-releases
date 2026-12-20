@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.163';
-  var BUILD = 'a00760725b';
+  var VERSION = '0.3.164';
+  var BUILD = 'bcccfde437';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -3983,7 +3983,7 @@
     show(
       '<header class="top"><button type="button" class="icon-btn" id="back" aria-label="' + esc(t('Back')) + '">‹</button><h1>' + esc(t('Settings')) +
         (CL ? '<span class="sub">' + esc(CL.space().name) + '</span>' : '') + '</h1></header>' +
-      '<div class="page">' +
+      '<div class="page page-wide">' +
       (CL ? '<div class="box fields"><h3 class="grp">' + esc(CL.t('Account')) + '</h3><div class="frow-f"><span class="flbl">' + esc(CL.user().email + ' · ' + CL.planLine()) + '</span>' +
             '<button type="button" class="valbtn" id="acctBtn">›</button></div>' +
             (CL.canEdit() ? '' : '<p class="warn-line">' + esc(CL.t('Only admins change company materials and settings.')) + '</p>') + '</div>' : '') +

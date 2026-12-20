@@ -544,7 +544,7 @@
 
   // ---- companies
   function renderCompanies() {
-    A.show(header(t('Companies')) + '<div class="page">' +
+    A.show(header(t('Companies')) + '<div class="page page-wide">' +
       invitesHtml() +
       (companies.length ? '<div class="list">' + companies.map(function (c) {
         var role = (c.admins || []).indexOf(user.uid) >= 0 ? t('admin') : t('member');
@@ -592,7 +592,7 @@
     var admin = (c.admins || []).indexOf(user.uid) >= 0;
     var mem = Object.keys(c.members || {}).map(function (uid) { return Object.assign({ uid: uid }, c.members[uid]); })
       .sort(function (a, b) { return (a.role === 'admin' ? 0 : 1) - (b.role === 'admin' ? 0 : 1) || (a.name || '').localeCompare(b.name || ''); });
-    A.show(header(c.name, t('Company'), admin ? '<button type="button" class="icon-btn" id="moreBtn" aria-label="⋯">⋯</button>' : '') + '<div class="page">' +
+    A.show(header(c.name, t('Company'), admin ? '<button type="button" class="icon-btn" id="moreBtn" aria-label="⋯">⋯</button>' : '') + '<div class="page page-wide">' +
       '<button type="button" class="btn primary" id="coWork" style="width:100%;margin-bottom:12px">' + esc(t('Work in') + ' ' + c.name) + '</button>' +
       '<div class="box fields"><h3 class="grp">' + esc(t('Members')) + '</h3>' + mem.map(function (m) {
         var isAd = (c.admins || []).indexOf(m.uid) >= 0;
