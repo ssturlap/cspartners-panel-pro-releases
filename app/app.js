@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.165';
-  var BUILD = '96f003f770';
+  var VERSION = '0.3.166';
+  var BUILD = '776c163b4b';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -1738,7 +1738,7 @@
   }
   function wireDeskMods(s) {
     $('#wsAdd').onclick = function () { go('#/site/' + encodeURIComponent(s.id) + '/pick'); };
-    $('#projMore').onclick = function () { siteMenu(s); };
+    var pm = $('#projMore'); if (pm) { pm.onclick = function () { siteMenu(s); }; }   // not on every screen: a missing one stopped the rest (0.3.166)
     screen.querySelectorAll('[data-wsmod]').forEach(function (b) {
       b.onclick = function () {
         var to = '#/site/' + encodeURIComponent(s.id) + '/m/' + encodeURIComponent(b.getAttribute('data-wsmod'));
@@ -1765,7 +1765,8 @@
     if (first) { go('#/site/' + encodeURIComponent(s.id) + '/m/' + encodeURIComponent(first.id), true); return; }
     var DT = window.PPDesk.t;
     show('<header class="top"><button type="button" class="icon-btn" id="back" aria-label="' + esc(t('Back')) + '">‹</button><h1>' + esc(s.name) +
-      (s.client ? '<span class="sub">' + esc(s.client) + '</span>' : '') + '</h1></header>' +
+      (s.client ? '<span class="sub">' + esc(s.client) + '</span>' : '') + '</h1>' +
+      '<button type="button" class="icon-btn" id="projMore" aria-label="' + esc(t('More')) + '" style="margin-left:auto">⋯</button></header>' +
       '<div class="ws">' + deskModsHtml(s, null) + '<div class="ws-empty"><div class="empty"><h2>' + esc(DT('No modules yet')) + '</h2><p>' + esc(t('Add the first module for this site.')) + '</p>' +
       '<button type="button" class="btn primary" id="wsAdd2">+ ' + esc(DT('Add module')) + '</button></div></div></div>');
     $('#back').onclick = function () { go('#/projects'); };

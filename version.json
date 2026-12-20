@@ -1,13 +1,13 @@
 {
-  "version": "0.3.165",
-  "date": "2026-12-19",
-  "title": "PanelPro Web: Companies in your profile menu",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.165.rbz",
+  "version": "0.3.166",
+  "date": "2026-12-20",
+  "title": "PanelPro Web: Add module in an empty project works",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.166.rbz",
   "notes": [
-    "Computer and tablet: Companies is no longer in the side menu. Tap your photo at the bottom of the side menu: My account, Companies (and Suggest changes when…"
+    "Computer and tablet: in a project with no modules yet, the yellow + Add module in the middle of the page did nothing (a step before it stopped on a missing…"
   ],
-  "title_es": "PanelPro Web: Empresas en el menú de su perfil",
+  "title_es": "PanelPro Web: Agregar módulo en un proyecto vacío funciona",
   "notes_es": [
-    "Computadora y tableta: Empresas ya no está en el menú lateral. Toque su foto abajo en el menú lateral: Mi cuenta, Empresas (y Sugerir cambios cuando su…"
+    "Computadora y tableta: en un proyecto sin módulos, el botón amarillo + Agregar módulo en el centro de la página no hacía nada (un paso anterior se detenía…"
   ]
 }
