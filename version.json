@@ -1,15 +1,13 @@
 {
-  "version": "0.3.177",
+  "version": "0.3.178",
   "date": "2026-12-20",
-  "title": "Real-looking stone tops, black marble",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.177.rbz",
+  "title": "Stone pictures: safety fix",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.178.rbz",
   "notes": [
-    "Stone tops show the stone itself instead of a flat colour: white marble with grey veins, black marble with white veins, grey and black granite (3D views,…",
-    "New stone: Black marble (module stone top, loose stone pieces and composition tops)."
+    "Stone pictures are only put on the stone materials, and never stop a module from drawing."
   ],
-  "title_es": "Topes de piedra realistas, mármol negro",
+  "title_es": "Imágenes de piedra: corrección",
   "notes_es": [
-    "Los topes de piedra muestran la piedra en lugar de un color plano: mármol blanco con vetas grises, mármol negro con vetas blancas, granito gris y negro…",
-    "Nueva piedra: Mármol negro (tope de piedra del módulo, piezas de piedra sueltas y topes de composición)."
+    "Las imágenes de piedra solo se ponen en los materiales de piedra y nunca impiden dibujar un módulo."
   ]
 }
