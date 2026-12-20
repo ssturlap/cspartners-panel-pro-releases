@@ -1,13 +1,13 @@
 {
-  "version": "0.3.164",
+  "version": "0.3.165",
   "date": "2026-12-19",
-  "title": "PanelPro Web: Settings and Companies full width",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.164.rbz",
+  "title": "PanelPro Web: Companies in your profile menu",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.165.rbz",
   "notes": [
-    "Computer and tablet: Settings, Companies and a company's page use the full width like the other screens."
+    "Computer and tablet: Companies is no longer in the side menu. Tap your photo at the bottom of the side menu: My account, Companies (and Suggest changes when…"
   ],
-  "title_es": "PanelPro Web: Ajustes y Empresas a todo lo ancho",
+  "title_es": "PanelPro Web: Empresas en el menú de su perfil",
   "notes_es": [
-    "Computadora y tableta: Ajustes, Empresas y la página de cada empresa usan todo el ancho como las demás pantallas."
+    "Computadora y tableta: Empresas ya no está en el menú lateral. Toque su foto abajo en el menú lateral: Mi cuenta, Empresas (y Sugerir cambios cuando su…"
   ]
 }

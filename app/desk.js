@@ -77,11 +77,10 @@
     out += navItem('#/catalog', 'modules', 'Module catalog', p[0] === 'catalog');
     if (C) {
       out += navItem('#/gallery', 'gallery', 'Public gallery', p[0] === 'gallery');
-      out += navItem('#/companies', 'companies', 'Companies', p[0] === 'companies' || p[0] === 'company');
     }
     out += navItem('#/settings', 'settings', 'Settings', p[0] === 'settings') + '</nav>';
     if (u) {
-      out += '<a class="dk-user' + (p[0] === 'account' || p[0] === 'plans' || p[0] === 'dev' ? ' on' : '') + '" href="#/account">' +
+      out += '<a class="dk-user' + (p[0] === 'account' || p[0] === 'plans' || p[0] === 'dev' || p[0] === 'companies' || p[0] === 'company' ? ' on' : '') + '" href="#/account">' +
         (u.photoURL ? '<img alt="" src="' + esc(u.photoURL) + '" referrerpolicy="no-referrer">' : '<i>' + esc((u.displayName || u.email || '?')[0]) + '</i>') +
         '<span><b>' + esc(u.displayName || u.email) + '</b><small>' + esc(C.planLine()) + '</small></span></a>';
     }
@@ -107,14 +106,18 @@
     if (top) { dockInto(top, body); }
     var sp = screen.querySelector('#dkSpace');
     if (sp) { sp.onclick = function () { cloud().spaceMenu(); }; }
-    // the avatar: a small menu — My account, and Suggest changes to the app (when the account may)
+    // the avatar: a small menu — My account, Companies (no longer in the side menu, 0.3.165), and
+    // Suggest changes to the app (when the account may)
     var av = screen.querySelector('.dk-user');
     if (av) {
       av.onclick = function (e) {
         var sug = A.suggestItem && A.suggestItem();
-        if (!sug) { return; }
         e.preventDefault();
-        A.menu(null, [{ label: A.t('My account'), icon: 'user', run: function () { location.hash = '#/account'; } }, sug], { x: e.clientX, y: e.clientY });
+        A.menu(null, [
+          { label: A.t('My account'), icon: 'user', run: function () { location.hash = '#/account'; } },
+          { label: cloud().t('Companies'), icon: 'building', run: function () { location.hash = '#/companies'; } },
+          sug
+        ].filter(Boolean), { x: e.clientX, y: e.clientY });
       };
     }
     var up = screen.querySelector('#dkUpd');
