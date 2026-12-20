@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.176';
-  var BUILD = '242cfd22a8';
+  var VERSION = '0.3.177';
+  var BUILD = '060d71dbeb';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -136,11 +136,12 @@
   var COLORS = {
     'PanelPro Carcass': '#ece8de', 'PanelPro Back': '#cdc6b8', 'PanelPro Fronts': '#96a8ba', 'PanelPro Face Frame': '#b08458',
     'PanelPro Drawer Box': '#dec496', 'PanelPro Top': '#7d6854', 'PanelPro Kick': '#464646', 'PanelPro Glass': '#8c643e',
-    'PanelPro Black Aluminium': '#202022', 'PanelPro Kick Stainless': '#c4c6c8', 'PanelPro Metal': '#969ba0', 'PanelPro Mattress': '#f3f1ec', 'PanelPro Mattress Trim': '#7d8794', 'PanelPro Slat Roll': '#e2cea8', 'PanelPro Strap': '#82878c', 'PanelPro Fridge': '#ced0d2', 'PanelPro Fridge Body': '#3a3c3f', 'PanelPro Stone White Marble': '#eceae4', 'PanelPro Stone Grey Granite': '#80807e', 'PanelPro Stone Black Granite': '#262628',
+    'PanelPro Black Aluminium': '#202022', 'PanelPro Kick Stainless': '#c4c6c8', 'PanelPro Metal': '#969ba0', 'PanelPro Mattress': '#f3f1ec', 'PanelPro Mattress Trim': '#7d8794', 'PanelPro Slat Roll': '#e2cea8', 'PanelPro Strap': '#82878c', 'PanelPro Fridge': '#ced0d2', 'PanelPro Fridge Body': '#3a3c3f', 'PanelPro Stone White Marble': '#eceae4', 'PanelPro Stone Grey Granite': '#80807e', 'PanelPro Stone Black Granite': '#262628', 'PanelPro Stone Black Marble': '#1e1e20',
     'PanelPro Pull Black': '#232325', 'PanelPro Pull Stainless': '#c0c2c4', 'PanelPro Pull Aluminium': '#aab0b8', 'PanelPro Pull Gold': '#c4a052'
   };
   function matInfo(name) {
     if (!name) { return null; }
+    var st = window.PPFields && window.PPFields.stoneInfo(name); if (st) { return st; }
     var lib = window.PPMaterials && window.PPMaterials.info(name);
     if (lib) { return lib; }
     if (COLORS[name]) { return { color: COLORS[name], alpha: name === 'PanelPro Glass' ? 0.45 : 1 }; }
@@ -645,7 +646,7 @@
   // versions, all kept with the project. A photo of the room can be put behind the 3D view to place
   // the furniture in it. Needs the signed-in account (cloud on).
   var MAT_KEYS = ['mat_carcass', 'mat_front', 'mat_top', 'mat_skin', 'mat_back', 'mat_frame', 'mat_drawer', 'mat_kick', 'mat_inner', 'mat_end'];
-  var STONE_NAMES = { marble_white: 'White marble', granite_grey: 'Grey granite', granite_black: 'Black granite' };
+  var STONE_NAMES = { marble_white: 'White marble', granite_grey: 'Grey granite', granite_black: 'Black granite', marble_black: 'Black marble' };
   function renderMaterials(list) {
     var names = [];
     (list || []).forEach(function (p) {

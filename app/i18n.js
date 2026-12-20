@@ -291,7 +291,7 @@
     'left': 'izquierdo', 'right': 'derecho', 'Same as the fronts': 'Igual que los frentes', 'empty = same as the panels': 'vacío = igual que los paneles',
     'The modules’ own stone tops are switched off (this top replaces them).': 'Se apagan los topes de piedra propios de los módulos (este tope los reemplaza).', 'Show a granite / marble top (picture only, not cut)': 'Mostrar un tope de granito / mármol (solo imagen, no se corta)',
     'Slab': 'Losa', 'Single 2 cm slab': 'Losa simple de 2 cm', '4 cm (doubled, double bullnose)': '4 cm (doble, canto doble media caña)',
-    'Stone': 'Piedra', 'White marble': 'Mármol blanco', 'Grey granite': 'Granito gris', 'Black granite': 'Granito negro',
+    'Stone': 'Piedra', 'White marble': 'Mármol blanco', 'Grey granite': 'Granito gris', 'Black granite': 'Granito negro', 'Black marble': 'Mármol negro',
     'Front overhang measured from': 'Vuelo frontal medido desde', 'The fronts (doors / drawers)': 'Los frentes (puertas / cajones)', 'The carcass': 'El casco',
     'Stone overhang — front': 'Vuelo de la piedra — frente', 'Stone overhang — left': 'Vuelo de la piedra — izquierda',
     'Stone overhang — right': 'Vuelo de la piedra — derecha', 'Stone overhang — back': 'Vuelo de la piedra — atrás',

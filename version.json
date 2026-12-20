@@ -1,13 +1,15 @@
 {
-  "version": "0.3.176",
+  "version": "0.3.177",
   "date": "2026-12-20",
-  "title": "Height of each module beside the overall height",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.176.rbz",
+  "title": "Real-looking stone tops, black marble",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.177.rbz",
   "notes": [
-    "PanelPro Web › Composition (front, back and side views): a second dimension line beside the overall height gives the height of each module stacked up the…"
+    "Stone tops show the stone itself instead of a flat colour: white marble with grey veins, black marble with white veins, grey and black granite (3D views,…",
+    "New stone: Black marble (module stone top, loose stone pieces and composition tops)."
   ],
-  "title_es": "Altura de cada módulo junto a la altura total",
+  "title_es": "Topes de piedra realistas, mármol negro",
   "notes_es": [
-    "PanelPro Web › Composición (vistas de frente, atrás y laterales): una segunda cota junto a la altura total da la altura de cada módulo apilado y las…"
+    "Los topes de piedra muestran la piedra en lugar de un color plano: mármol blanco con vetas grises, mármol negro con vetas blancas, granito gris y negro…",
+    "Nueva piedra: Mármol negro (tope de piedra del módulo, piezas de piedra sueltas y topes de composición)."
   ]
 }

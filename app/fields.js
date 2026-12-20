@@ -144,7 +144,7 @@
       ['slab_l', 'Length', 'len', SLAB],
       ['slab_w', 'Depth (top) or height (backsplash / trim)', 'len', SLAB],
       ['stone_t', 'Slab', 'sel', [['20', 'Single 2 cm slab'], ['40', '4 cm (doubled, double bullnose)']], function (p) { return p.slab && p.slab_kind === 'top'; }],
-      ['stone_look', 'Stone', 'sel', [['marble_white', 'White marble'], ['granite_grey', 'Grey granite'], ['granite_black', 'Black granite']], SLAB],
+      ['stone_look', 'Stone', 'sel', [['marble_white', 'White marble'], ['granite_grey', 'Grey granite'], ['granite_black', 'Black granite'], ['marble_black', 'Black marble']], SLAB],
       ['#', 'Panel', PANEL],
       ['panel_kind', 'Kind of panel', 'sel', [['top', 'Top / overpanel (lies flat over modules)'], ['bottom', 'Underpanel (lies flat under wall cabinets)'], ['side', 'End panel (stands at the side)'], ['filler', 'Filler (closes a gap at the front)'], ['crown', 'Crown (strip on edge on top, up to the ceiling)'], ['back', 'Back cover']], PANEL],
       ['panel_info', '', 'info', PANEL],
@@ -229,7 +229,7 @@
       ['#', 'Stone top', NOTSTONELESS],
       ['stone', 'Show a granite / marble top (picture only, not cut)', 'bool', NOTSTONELESS],
       ['stone_t', 'Slab', 'sel', [['20', 'Single 2 cm slab'], ['40', '4 cm (doubled, double bullnose)']], STONE],
-      ['stone_look', 'Stone', 'sel', [['marble_white', 'White marble'], ['granite_grey', 'Grey granite'], ['granite_black', 'Black granite']], STONE],
+      ['stone_look', 'Stone', 'sel', [['marble_white', 'White marble'], ['granite_grey', 'Grey granite'], ['granite_black', 'Black granite'], ['marble_black', 'Black marble']], STONE],
       ['stone_ref', 'Front overhang measured from', 'sel', [['fronts', 'The fronts (doors / drawers)'], ['carcass', 'The carcass']], STONE],
       ['stone_oh_front', 'Stone overhang — front', 'len', STONE],
       ['stone_oh_left', 'Stone overhang — left', 'len', STONE],
@@ -489,7 +489,17 @@
     });
   }
 
+  // stone tops (look only): a picture of the stone, 1200 mm across (ui/stone/, both apps)
+  var STONE_TEX = { 'PanelPro Stone White Marble': 'marble_white', 'PanelPro Stone Black Marble': 'marble_black',
+    'PanelPro Stone Grey Granite': 'granite_grey', 'PanelPro Stone Black Granite': 'granite_black' };
+  var STONE_AVG = { marble_white: '#eceae4', marble_black: '#1e1e20', granite_grey: '#80807e', granite_black: '#262628' };
+  function stoneInfo(name) {
+    var k = STONE_TEX[name];
+    return k ? { color: '#ffffff', avg: STONE_AVG[k], alpha: 1, thumb: 'stone/' + k + '.jpg', tex_w: 1200, tex_h: 1200 } : null;
+  }
+
   window.PPFields = {
+    stoneInfo: stoneInfo,
     MAT_LINKS: MAT_LINKS, LINK_KEY: LINK_KEY, LINK_LABEL: LINK_LABEL, matLink: matLink, setMatLink: setMatLink, followMats: followMats,
     SECTIONS: SECTIONS, NAMED_COND: NAMED_COND, cond: cond, YES: YES, SKIN: SKIN, DECO: DECO, FRIDGE: FRIDGE, PANEL: PANEL,
     FRONTS: FRONTS, OLD_FRONTS: OLD_FRONTS, INTERIORS: INTERIORS, HINGES: HINGES, COUNTED: COUNTED,

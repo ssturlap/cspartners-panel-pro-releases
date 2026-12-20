@@ -36,7 +36,7 @@
     '@media (max-width:480px){.cp-row>span.cp-l{min-width:100%}.cp input.cp-n{width:62px}.cp-card>label.cp-head small{display:none}}'
   ].join('\n');
 
-  var LOOKS = [['marble_white', 'White marble'], ['granite_grey', 'Grey granite'], ['granite_black', 'Black granite']];
+  var LOOKS = [['marble_white', 'White marble'], ['granite_grey', 'Grey granite'], ['granite_black', 'Black granite'], ['marble_black', 'Black marble']];
   var EB = [['front', 'One long edge (the one in view)'], ['long', 'Both long edges'], ['all', 'All four edges'], ['none', 'None']];
   var TOP0 = { type: 'stone', t: 20, look: 'marble_white', front: 'doors', front_oh: 20, back_oh: 0, back: 'none', max_l: 3000, mat: '', eb: 'front' };
 

@@ -2,8 +2,8 @@
 
 Parametric cabinet and furniture modules for SketchUp.
 
-**Latest: 0.3.176** — Height of each module beside the overall height  
-Download [cspartners_panel_pro_0.3.176.rbz](releases/cspartners_panel_pro_0.3.176.rbz) and install it in SketchUp:
+**Latest: 0.3.177** — Real-looking stone tops, black marble  
+Download [cspartners_panel_pro_0.3.177.rbz](releases/cspartners_panel_pro_0.3.177.rbz) and install it in SketchUp:
 *Extensions › Extension Manager › Install Extension…*, then restart SketchUp.
 
 **User guide:** [English](docs/USER_GUIDE.md) · [Español](docs/GUIA_DE_USO.md)
@@ -15,6 +15,7 @@ and offer to install new versions.
 
 | Version | File |
 |---|---|
+| 0.3.177 | [cspartners_panel_pro_0.3.177.rbz](releases/cspartners_panel_pro_0.3.177.rbz) |
 | 0.3.176 | [cspartners_panel_pro_0.3.176.rbz](releases/cspartners_panel_pro_0.3.176.rbz) |
 | 0.3.175 | [cspartners_panel_pro_0.3.175.rbz](releases/cspartners_panel_pro_0.3.175.rbz) |
 | 0.3.174 | [cspartners_panel_pro_0.3.174.rbz](releases/cspartners_panel_pro_0.3.174.rbz) |
