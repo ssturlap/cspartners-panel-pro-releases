@@ -1,13 +1,15 @@
 {
-  "version": "0.3.166",
+  "version": "0.3.167",
   "date": "2026-12-20",
-  "title": "PanelPro Web: Add module in an empty project works",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.166.rbz",
+  "title": "PanelPro Web: no public gallery; share a module as a file",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.167.rbz",
   "notes": [
-    "Computer and tablet: in a project with no modules yet, the yellow + Add module in the middle of the page did nothing (a step before it stopped on a missing…"
+    "The public gallery is gone: no Gallery in the side menu, no Public gallery box when adding a module, no gallery tab in Materials, no share-to-gallery…",
+    "A module's ⋯ menu has Share as a file…: it makes a small file with that module. Whoever opens it in PanelPro (Open a project file) gets the module in My…"
   ],
-  "title_es": "PanelPro Web: Agregar módulo en un proyecto vacío funciona",
+  "title_es": "PanelPro Web: sin galería pública; compartir un módulo como archivo",
   "notes_es": [
-    "Computadora y tableta: en un proyecto sin módulos, el botón amarillo + Agregar módulo en el centro de la página no hacía nada (un paso anterior se detenía…"
+    "La galería pública ya no está: sin Galería en el menú lateral, sin el cuadro Galería pública al agregar un módulo, sin la pestaña de galería en Materiales,…",
+    "El menú ⋯ de un módulo tiene Compartir como archivo…: crea un archivo pequeño con ese módulo. Quien lo abra en PanelPro (Abrir un archivo de proyecto)…"
   ]
 }

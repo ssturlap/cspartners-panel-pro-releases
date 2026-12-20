@@ -781,9 +781,9 @@
         '<div id="dvPlans">' + plans.map(function (k, i) { return planRow(k, c.paypal.plans[k], i); }).join('') + '</div>' +
         '<button type="button" class="btn small" id="dvAddPlan" style="width:100%;margin-top:6px">' + esc(t('+ Plan')) + '</button></div>' +
       '<div class="box fields"><h3 class="grp">' + esc(t('Tier switches')) + '</h3><table class="tiers"><tr><th></th>' +
-        ['web', 'plugin', 'materials', 'gallery'].map(function (f) { return '<th>' + esc(t(f)) + '</th>'; }).join('') + '</tr>' +
+        ['web', 'plugin', 'materials'].map(function (f) { return '<th>' + esc(t(f)) + '</th>'; }).join('') + '</tr>' +
         ['web', 'lite', 'full'].map(function (tr) {
-          return '<tr><th>' + TIER_NAME[tr] + '</th>' + ['web', 'plugin', 'materials', 'gallery'].map(function (f) {
+          return '<tr><th>' + TIER_NAME[tr] + '</th>' + ['web', 'plugin', 'materials'].map(function (f) {
             return '<td><input type="checkbox" data-tier="' + tr + ':' + f + '"' + (c.tiers[tr][f] ? ' checked' : '') + '></td>';
           }).join('') + '</tr>';
         }).join('') + '</table></div>' +
@@ -849,7 +849,7 @@
     if (!canWeb()) { renderPlans(); return true; }
     if (!space || !started) { A.showLoading(t('Loading your data…')); return true; }
     if (p[0] === 'companies') { renderCompanies(); return true; }
-    if (p[0] === 'gallery') { renderGalleryPage(); return true; }
+    if (p[0] === 'gallery') { A.go('#/', true); return true; }   // the public gallery was dropped (0.3.167)
     if (p[0] === 'company' && p[1]) { renderCompany(p[1]); return true; }
     return false;
   }

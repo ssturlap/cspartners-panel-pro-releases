@@ -329,7 +329,7 @@
   function tabs(on) {
     return '<div class="mat-tabs" role="tablist"><button type="button" data-mt="mine" class="' + (on === 'mine' ? 'on' : '') + '">' + esc(cloud() ? cloud().t('My list') : t('Material list')) + '</button>' +
       '<button type="button" data-mt="cat" class="' + (on === 'cat' ? 'on' : '') + '">' + esc(t('PanelPro catalog')) + '</button>' +
-      (cloud() ? '<button type="button" data-mt="gal" class="' + (on === 'gal' ? 'on' : '') + '">' + esc(cloud().t('Public gallery')) + '</button>' : '') + '</div>';
+      '</div>';   // no public gallery tab (0.3.167)
   }
   function wireTabs() {
     document.querySelectorAll('[data-mt]').forEach(function (b) {
@@ -482,7 +482,7 @@
           '<label class="switch"><input type="checkbox" id="mDef"' + (e.default ? ' checked' : '') + '><span></span></label></div>' +
         '<div class="frow-f stack"><span class="flbl">' + esc(t('Notes')) + '</span><textarea class="text-in" id="mNotes" rows="3">' + esc(e.notes || '') + '</textarea></div>' +
       '</div>' +
-      (cloud() ? '<button type="button" class="btn small" id="mShare" style="width:100%;margin-top:8px">' + esc(cloud().t(e.gallery_id ? 'Remove from public gallery' : 'Share to public gallery')) + '</button>' +
+      (false ? '<button type="button" class="btn small" id="mShare" style="width:100%;margin-top:8px">' + esc(cloud().t(e.gallery_id ? 'Remove from public gallery' : 'Share to public gallery')) + '</button>' +
                  '<p class="meta-line">' + esc(cloud().t('Prices stay private: only the texture, sheet size and thicknesses are shared.')) + '</p>' : '') +
       '<button type="button" class="btn danger" id="mDel" style="width:100%;margin:8px 0 24px">' + esc(t('Delete material')) + '</button>' +
       '</div>'
@@ -689,7 +689,7 @@
     cloudTape: function (tp) { data.tape = Object.assign({ roll_price: 0, roll_m: 0 }, tp); stamp++; },
     tape: function () { return data.tape; },
     route: function (p) {
-      if (p[1] === 'gallery' && cloud()) { return renderGallery(); }
+      if (p[1] === 'gallery') { A.go('#/materials', true); return; }   // the public gallery was dropped (0.3.167)
       if (p[1] === 'catalog') { return renderCatalog(); }
       if (p[1]) { var e = byId(p[1]); if (e) { return renderEdit(e); } }
       return renderList();

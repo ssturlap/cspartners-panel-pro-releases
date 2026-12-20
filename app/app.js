@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.166';
-  var BUILD = '776c163b4b';
+  var VERSION = '0.3.167';
+  var BUILD = '79b07bbe3b';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -31,7 +31,7 @@
     'Add to site': 'Agregar a la obra', 'Save changes': 'Guardar cambios', 'Duplicate': 'Duplicar', 'Delete module': 'Eliminar módulo',
     'Open all': 'Abrir todo', 'Sizes': 'Medidas',
     'View': 'Ver', 'Show doors': 'Mostrar puertas', 'Show drawer fronts': 'Mostrar frentes de gaveta', 'Show drawer boxes': 'Mostrar cajas de gaveta',
-    'Mirror (left ↔ right)': 'Reflejar (izquierda ↔ derecha)', 'Mirrored': 'Reflejado', 'Save as my preset…': 'Guardar como mi preset…',
+    'Mirror (left ↔ right)': 'Reflejar (izquierda ↔ derecha)', 'Mirrored': 'Reflejado', 'Save as my preset…': 'Guardar como mi preset…', 'Share as a file…': 'Compartir como archivo…', 'Send this file: whoever opens it in PanelPro (Open a project file) gets the module in My presets.': 'Envíe este archivo: quien lo abra en PanelPro (Abrir un archivo de proyecto) recibe el módulo en Mis presets.', 'Added to My presets — find it when you add a module.': 'Agregado a Mis presets — lo encuentra al agregar un módulo.',
     'Update my preset “': 'Actualizar mi preset «', 'Preset updated': 'Preset actualizado', 'Apply a finish set…': 'Aplicar un juego de acabados…',
     'Save these materials as a finish set…': 'Guardar estos materiales como juego de acabados…', 'Preset name': 'Nombre del preset',
     'Saved as my preset: ': 'Guardado como mi preset: ', 'Units': 'Unidades', 'Delete this preset?': '¿Eliminar este preset?',
@@ -1923,7 +1923,7 @@
         }).join(''));
       });
     }
-    var G = window.PPCloud && window.PPCloud.on ? window.PPCloud : null;
+    var G = null;   // the public gallery was dropped (0.3.167): modules stay in house, shared within a company
     if (G) { html += section('gallery', G.t('Public gallery'), '…', '<p class="meta-line">…</p>').replace('<div class="cards">', '<div class="cards" id="galCards">'); }
     html += cats.map(function (c) {
       var list = info.presets.filter(function (p) { return p.category === c; });
@@ -2240,11 +2240,15 @@
       if (!name) { return; }
       prefs.finishes[name] = Engine.call('finish', { params: E.params }); savePrefs(); toast(t('Saved'));
     } });
-    if (mod && window.PPCloud && window.PPCloud.on) {
+    if (false) {   // no public gallery (0.3.167)
       var G = window.PPCloud;
       items.push(mod.gallery_id
         ? { label: G.t('Remove from public gallery'), icon: 'globe', run: function () { G.gallery.unshareModule(mod); } }
         : { label: G.t('Share to public gallery'), icon: 'globe', run: function () { G.gallery.shareModule(mod, presetTitle(mod.preset || ''), moduleThumb(mod)).catch(function (e) { toast(e.code || e.message); }); } });
+    }
+    if (mod || E.params) {
+      // no public gallery: a module is shared as a file; whoever opens it gets it in My presets (0.3.167)
+      items.push({ label: t('Share as a file…'), icon: 'share', run: function () { shareModuleFile(); } });
     }
     if (mod) {
       items.push({ label: t('Duplicate'), icon: 'copy', run: function () { duplicateModule(); } });
@@ -2260,6 +2264,18 @@
   }
 
   var CATS = ['Kitchen', 'Closet', 'Bath', 'Furniture', 'Bed', 'Other'];
+  function shareModuleFile() {
+    var name = (E.params.name || t('Module')).trim(), cat = 'Other';
+    try {
+      var pk = E.presetKey || (E.mod && E.mod.preset) || '';
+      if (/^user:/.test(pk) && prefs.book[pk.slice(5)]) { cat = prefs.book[pk.slice(5)].category || cat; }
+      else { var pr = ((info && info.presets) || []).find(function (x) { return x.key === pk; }); if (pr && CATS.indexOf(pr.category) >= 0) { cat = pr.category; } }
+    } catch (e) { /* keep Other */ }
+    var one = Engine.call('presets_save', { book: {}, name: name, category: cat, params: E.params });
+    var doc = Engine.call('presets_export', { book: one.book });
+    shareFile(fileName(name) + '.panelpro-module.json', JSON.stringify(doc, null, 2), 'application/json');
+    toast(t('Send this file: whoever opens it in PanelPro (Open a project file) gets the module in My presets.'));
+  }
   function savePresetFlow() {
     var name = (prompt(t('Preset name'), E.params.name || '') || '').trim();
     if (!name) { return; }
@@ -4072,7 +4088,7 @@
     try {
       var r = Engine.call('presets_import', { book: prefs.book, data: JSON.parse(text) });
       prefs.book = r.book; savePrefs();
-      toast(t('Imported presets: ') + r.added);
+      toast(r.added === 1 ? t('Added to My presets — find it when you add a module.') : t('Imported presets: ') + r.added);
       if (/settings/.test(location.hash)) { renderSettings(); }
     } catch (e) { toast(t('This file is not a PanelPro presets file.')); }
   }

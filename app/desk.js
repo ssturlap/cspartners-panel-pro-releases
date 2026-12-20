@@ -76,7 +76,6 @@
     out += navItem('#/hardware', 'hardware', 'Accessories', p[0] === 'hardware');
     out += navItem('#/catalog', 'modules', 'Module catalog', p[0] === 'catalog');
     if (C) {
-      out += navItem('#/gallery', 'gallery', 'Public gallery', p[0] === 'gallery');
     }
     out += navItem('#/settings', 'settings', 'Settings', p[0] === 'settings') + '</nav>';
     if (u) {
