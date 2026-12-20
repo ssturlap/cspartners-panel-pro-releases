@@ -129,6 +129,7 @@
     if (!side || !top || !brand || !navs) { return; }
     var tabs = top.querySelector('.ptabs'), tr = top.getBoundingClientRect(), sr = side.getBoundingClientRect();
     var barH = tabs ? tabs.getBoundingClientRect().top - tr.top : tr.height;
+    if (tr.height < 20) { barH = 112; tr = sr; }   // a screen without a title bar (Home): the logo keeps its own height
     brand.style.height = Math.round(barH) + 'px';
     brand.style.marginTop = Math.round(tr.top - sr.top) + 'px';
     navs.style.marginTop = '0px';

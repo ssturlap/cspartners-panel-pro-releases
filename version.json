@@ -1,19 +1,15 @@
 {
-  "version": "0.3.162",
+  "version": "0.3.163",
   "date": "2026-12-19",
-  "title": "Renders: start from the live 3D view, only this item's renders, spaces render right",
-  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.162.rbz",
+  "title": "PanelPro Web: Home without a title bar, more room above the logo",
+  "rbz": "https://raw.githubusercontent.com/ssturlap/cspartners-panel-pro-releases/main/releases/cspartners_panel_pro_0.3.163.rbz",
   "notes": [
-    "PanelPro Web: the render window opens on the live 3D view of the module, composition or space it came from (a bar at the bottom: setting, notes, Render,…",
-    "The film strip shows only the renders of that module, composition or space. All of the project's renders stay in the project's Renders section.",
-    "Spaces: the picture sent to the AI has solid walls, without the walls that stand between the camera and the room. Before, see-through walls in front made…",
-    "Server (needs the cloud update, ruby tools/cloud_deploy.rb): the render list says where each render was made; until then, renders are matched by their title."
+    "Computer and tablet: Home no longer has the title bar; the welcome card starts at the top.",
+    "Tablet: more room above the PanelPro logo in the side menu."
   ],
-  "title_es": "Renders: desde la vista 3D en vivo, solo los renders de ese elemento, espacios bien renderizados",
+  "title_es": "PanelPro Web: Inicio sin barra de título, más espacio sobre el logo",
   "notes_es": [
-    "PanelPro Web: la ventana de render abre sobre la vista 3D en vivo del módulo, composición o espacio desde donde se abrió (una barra abajo: ambiente, notas,…",
-    "La tira de imágenes muestra solo los renders de ese módulo, composición o espacio. Todos los renders del proyecto siguen en la sección Renders del proyecto.",
-    "Espacios: la imagen que se envía a la IA tiene paredes sólidas, sin las paredes que quedan entre la cámara y el cuarto. Antes, las paredes transparentes al…",
-    "Servidor (necesita la actualización de la nube, ruby tools/cloud_deploy.rb): la lista de renders dice dónde se hizo cada uno; mientras tanto, los renders se…"
+    "Computadora y tableta: Inicio ya no tiene la barra de título; la tarjeta de bienvenida empieza arriba.",
+    "Tableta: más espacio sobre el logo de PanelPro en el menú lateral."
   ]
 }

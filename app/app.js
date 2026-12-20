@@ -7,8 +7,8 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.3.162';
-  var BUILD = 'b79f3bf9dd';
+  var VERSION = '0.3.163';
+  var BUILD = 'a00760725b';
   var STORE = 'panelpro.web.sites.v1';
   var LANG_KEY = 'panelpro.web.lang';
   var FILE_FORMAT = 'panelpro-site';
@@ -1269,7 +1269,7 @@
     var cloud = window.PPCloud && window.PPCloud.on ? window.PPCloud : null;
     var recent = sites.slice().sort(function (a, b) { return a.updated < b.updated ? 1 : -1; }).slice(0, 8);
     show(
-      '<header class="top"><h1>' + esc(t('Dashboard')) + (cloud && !desk() ? '<button type="button" class="space-chip" id="spaceBtn">' + esc(cloud.space().name) + ' ▾</button>' : '') + '</h1>' +
+      '<header class="top home-top"><h1>' + esc(t('Dashboard')) + (cloud && !desk() ? '<button type="button" class="space-chip" id="spaceBtn">' + esc(cloud.space().name) + ' ▾</button>' : '') + '</h1>' +
       (desk() ? '' : '<button type="button" class="text-btn" id="langBtn" aria-label="' + esc(t('Language')) + '">' + (lang === 'es' ? 'EN' : 'ES') + '</button>') +
       '<button type="button" class="avatar-btn" id="moreBtn" aria-label="' + esc(t('Account')) + '">' + avatarHtml(cloud) + '</button></header>' +
       '<div class="page page-wide dash">' + heroHtml(cloud) + (cloud ? cloud.invitesHtml() : '') +

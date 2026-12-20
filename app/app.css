@@ -1911,3 +1911,7 @@ body:not(.desk) .spc .view-tools { top: auto; bottom: 64px; left: 8px; right: au
 .sp-modal input.sp-kfocus { border: 2px solid #1d2a30; background: #fffdf3; box-shadow: 0 0 0 3px rgba(243,198,35,.45); }
 .sp-modal input[readonly] { caret-color: transparent; cursor: pointer; }
 .sp-modal .meta-line { margin: 0; }
+/* computer / tablet: Home needs no title bar (the welcome card says it all; the avatar lives in the side strip) */
+body.desk .top.home-top { display: none; }
+/* more room above the logo in the side strip */
+body.desk.tab .dk-brand { padding-top: 18px; }
